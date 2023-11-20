@@ -21,14 +21,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
                         top: top,
                     },
                     (newWindow) => {
+                        console.log("Hi from background.js");
                         console.log("New window created:", newWindow);
                         walletExtensionWindow = newWindow;
-                        let assetId = message.content.id;
-                        console.log("asset id is :",assetId)
-                        const fromBackground= async()=>{
-                            await chrome.runtime.sendMessage({ type: "FROM_BACKGROUND_TO_FRONTEND"})
-                        }
-                       
+
                         // Add an event listener to handle window closure
                         chrome.windows.onRemoved.addListener((closedWindowId) => {
                             if (walletExtensionWindow && closedWindowId === walletExtensionWindow.id) {

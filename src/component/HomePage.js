@@ -27,8 +27,7 @@ export default function Sign(props) {
   };
   
   useEffect(() => {
-    handleCreateAsset();
-    
+    handleCreateAsset();   
       chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         if (message.type === "FORM_SEND_TO_POPUP") {
           let assetId = message.content.id;

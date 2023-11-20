@@ -7,18 +7,7 @@ import bcrypt from 'bcryptjs';
 export default function Login() {
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
-  const navigate = useNavigate();
-  useEffect(() => {
-    chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-      if (message.type === "FORM_SEND_TO_POPUP") {
-        let assetId = message.content.id;
-        let assetDigest =  message.content.assetDigest;
-        console.log("Content from frontend in 2nd page:", assetId);
-      }
-    });
-  }, []);
-  
-  
+  const navigate = useNavigate();  
   const handlePasswordChange = (event) => {
     setPassword(event.target.value);
   };
@@ -40,6 +29,11 @@ export default function Login() {
       const isMatch = await bcrypt.compare(password, storedPassword);
   
       if (isMatch) {
+        chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+          if(message.type === "FORM_SEND_TO_POPUP"){
+              navigate('/HomePage');
+         }
+         });
         // Passwords match, navigate to the Homepage
         navigate('/HomePage');
       } else {
