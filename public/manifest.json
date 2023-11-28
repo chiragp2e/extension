@@ -1,21 +1,24 @@
 {
-  "manifest_version": 3,
+  "manifest_version": 2,
   "name": "Kalp-Wallet",
   "version": "1.0",
   "description": "React extension",
-  "permissions": ["scripting",
-        "activeTab",
-        "notifications",
-        "tabs",
-        "bookmarks",
-        "cookies",
-        "storage",
-        "scripting",
-        "identity"],
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "notifications",
+    "tabs",
+    "bookmarks",
+    "cookies",
+    "storage",
+    "scripting",
+    "identity"
+  ],
   "background": {
-    "service_worker": "background.js"
+    "scripts": ["background.js"],
+    "persistent": false
   },
-  "action": {
+  "browser_action": {
     "default_popup": "index.html",
     "default_icon": {
       "16": "icon-128.png",
@@ -24,14 +27,14 @@
     }
   },
   "icons": {
-      "16": "icon-128.png",
-      "48": "p2epro.jpg",
-      "128": "logo512.png"
+    "16": "icon-128.png",
+    "48": "p2epro.jpg",
+    "128": "logo512.png"
   },
   "content_scripts": [
-        {
-            "matches": ["http://localhost:3000/"],
-            "js": [ "contentScript.js" ]
-        }
-    ]
+    {
+      "matches": ["http://localhost:3000/"],
+      "js": ["contentScript.js"]
+    }
+  ]
 }

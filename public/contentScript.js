@@ -13,22 +13,28 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     window.postMessage({ type: "FROM_EXTENSION_ASSET", message: `New asset created: ${message.data}`}, "*");
   }
 });
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.type === "SIMPLE_MESSAGE") {
+    console.log("Received message in background script:", message);
+  }
+});
 async function handleEvent(event) {
   if (event.source === window && event.data.type === "OPEN_WALLET"){
     await chrome.runtime.sendMessage({type: "SEND_TO_POPUP"})
   } else if(event.source === window && event.data.type === "FORM_DATA") {  
-  const invokerid = event.data.data.invokerid;
-  const assetDigest = event.data.data.assetDigest;
-  console.log("invokerId:", invokerid);
-  console.log("assetDigest:", assetDigest);
+  const fullData =event.data.data;
+  const id =event.data.data.assetDigest
+  const assetDigest =event.data.data.assetDigest
+  console.log("full data :", fullData);
 
   // Use Promise.all to open the wallet and send the data simultaneously
   await Promise.all([
     chrome.runtime.sendMessage({
       type: "FORM_SEND_TO_POPUP",
       content: {
-          id: invokerid,
-          assetDigest: assetDigest
+          fullData,
+          id,
+          assetDigest
       }
   }),
       chrome.runtime.sendMessage({ type: "SEND_TO_POPUP" })        

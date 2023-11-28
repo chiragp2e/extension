@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import CryptoJS from 'crypto-js';
 import "../css/Signup.css";
 import bcrypt from 'bcryptjs';
+import randomstring from "randomstring"
 
 export default function Signup() {
   const [userName, setUserName] = useState('');
@@ -12,6 +13,13 @@ export default function Signup() {
   const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
   const saltRounds = 10;
+
+  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.type === "SIMPLE_MESSAGE") {
+      console.log("Received message in background script:", message);
+    }
+  });
+
 
   useEffect(() => {
 
@@ -32,9 +40,8 @@ export default function Signup() {
 
     chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       if (message.type === "FORM_SEND_TO_POPUP") {
-        let assetId = message.content.id;
-        let assetDigest =  message.content.assetDigest;
-        console.log("Content from frontend in 1st page:", assetId);
+        let fullData = message.content.fullData;
+        console.log("Content from frontend in 1st page:", fullData);
       }
     });
 
@@ -46,7 +53,7 @@ export default function Signup() {
   const callAPI = async (enrollmentId, secret) => {
     const endpoint = 'http://165.22.223.151:3000/v1/pki/register';
     const headers = {
-      'Authorization': '2f08c4f64b3a22f5428f71471c3e4d705bcdbd39659ad3e6c8450a87e892abc3',
+      'Authorization': 'f5b1aca0717e01d0dbca408d281e9e5145250acb146ff9f0844d53e95aab30b5',
       'Content-Type': 'application/json'
     };
     const body = {
@@ -81,7 +88,7 @@ export default function Signup() {
 
         const endpoint = 'http://165.22.223.151:3000/v1/pki/enroll';
         const headers = {
-          'Authorization': '2f08c4f64b3a22f5428f71471c3e4d705bcdbd39659ad3e6c8450a87e892abc3',
+          'Authorization': 'f5b1aca0717e01d0dbca408d281e9e5145250acb146ff9f0844d53e95aab30b5',
           'Content-Type': 'application/json'
         };
         const body = {
@@ -106,18 +113,35 @@ export default function Signup() {
             console.log(` serial is :${serial}`)
             localStorage.setItem('publicCertificate', pubcert);
 
+
+            function convertToRandomAlphanumeric(inputString, length) {
+              const alphanumericChars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+              let alphanumericString = '';
+            
+              for (let i = 0; i < length; i++) {
+                const randomIndex = Math.floor(Math.random() * alphanumericChars.length);
+                alphanumericString += alphanumericChars.charAt(randomIndex);
+              }
+            
+              return alphanumericString;
+            }
+            
+            const originalString = secret;
+            const randomAlphanumericString = convertToRandomAlphanumeric(originalString, 16);
+            console.log(`Original String: ${originalString}`);
+            console.log(`Random Alphanumeric String: ${randomAlphanumericString}`);
+
             const derivedKey = CryptoJS.PBKDF2(secret, 'salt', {
               keySize: 256 / 64,
               iterations: 2
             }).toString()
-            const derivediv = CryptoJS.PBKDF2(secret, 'salt', {
+            const derivediv = CryptoJS.PBKDF2(randomAlphanumericString, 'salt', {
               keySize: 256 / 128,
               iterations: 1
             }).toString()
-            console.log(`derivedKey  is :${derivedKey}`)
-            console.log(`derivediv is : ${derivediv}`)
             const key = CryptoJS.enc.Utf8.parse(derivedKey);
             const iv = CryptoJS.enc.Utf8.parse(derivediv);
+            console.log(`iv is ${derivediv}`)
             let plaintext = privateKey;
             function encryptAESCBC(plaintext, key, iv) {
               const cipher = CryptoJS.AES.encrypt(plaintext, key, { iv: iv });
@@ -136,14 +160,29 @@ export default function Signup() {
       }
       }
        else {
-        const errorData = await response.json(); // Get error data from API response
+        const errorData = await response.json(); 
         console.log('Error Object:', JSON.stringify(errorData));
-        const err = JSON.stringify(errorData)
-        setErrorMessage(err); // Show error message if API response is not successful
+          const err = JSON.stringify(errorData);
+          let formattedErrorMessage = err.replace(/enrollmentid/g, 'Name').replace(/secret/g, 'Password');
+          formattedErrorMessage = formattedErrorMessage.replace(/\$min/g, '8 characters');
+          formattedErrorMessage = formattedErrorMessage.replace(/'s/g, '');
+          formattedErrorMessage = formattedErrorMessage.replace(/["{}]/g, '');
+
+          const errorParts = formattedErrorMessage.split(',');
+
+          const formattedErrors = errorParts.map((error, index) => {
+            // Removing 'Name:' and 'Password:' prefixes and capitalizing the first letter
+            let formattedError = error.split(':')[1]; // Get the part after ':'
+            formattedError = formattedError.charAt(0).toUpperCase() + formattedError.slice(1);
+            return `${index + 1}) ${formattedError.trim()}`;
+          });
+
+          const joinedErrors = formattedErrors.join('\n');
+          setErrorMessage(joinedErrors);
       }
     } catch (error) {
       console.error('Error:', error);
-      setErrorMessage('Failed to register. Please try again.'); // Show error message for other errors
+      setErrorMessage('Failed to register. Please try again.'); 
     }
   };
 
@@ -200,7 +239,9 @@ export default function Signup() {
           <div className="d-flex justify-content-center align-items-center">
             <button type="submit" className="btn btn-primary">Submit</button>
           </div>
-          {errorMessage && <p className="error">{errorMessage}</p>}
+          {errorMessage && errorMessage.split('\n').map((error, index) => (
+            <p key={index} className="error">{error}</p>
+          ))}
         </form>
       </div>
     </>

@@ -10,6 +10,7 @@
    const [isSocketOpen, setIsSocketOpen] = useState(false);
    const [id, setId] = useState(null);
    const [assetDigest, setAssetDigest] = useState(null);
+   const [fullData, setfullData] = useState(null);
    const [loading, setLoading] = useState(false);
  
    const navigate = useNavigate();
@@ -22,6 +23,7 @@
       if (message.type === "FORM_SEND_TO_POPUP") {
         let assetId = message.content.id;
         let assetDigest =  message.content.assetDigest;
+        let fullData = message.content.fullData;
         console.log("Content from frontend in 4th page:", assetId);
       }
     });
@@ -58,34 +60,48 @@
      if (message.type === "FORM_SEND_TO_POPUP") {
        let assetId = message.content.id;
        let assetDigest =  message.content.assetDigest;
+       let fullData = message.content.fullData;
        console.log("Content from background script:", assetId);
+       console.log("Content from background script for full data :", fullData);
        setId(assetId)
        setAssetDigest(assetDigest)
+       setfullData(fullData)
      }
    });
-   
+   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.type === "FORM_SEND_TO_POPUP") {
+      let fullData = message.content.fullData;
+      console.log("Content from frontend in 1st page:", fullData);
+    }
+  });
  
  // Get the current array of assets from local storage (or initialize an empty array)
    const privateKey = localStorage.getItem('privateKey');
    const iv = localStorage.getItem('iv');
    const key = localStorage.getItem('key');
-   const sendMessage = async() => {
+   const sendMessage = async() => { 
     handleClick()
      const myId = id
      console.log(`asset Id : ${myId}`)
      console.log(`asset Digest : ${assetDigest}`)
+     console.log(`asset Digest : ${JSON.stringify(fullData)}`);
      if (socket && socket.readyState === WebSocket.OPEN) {      
-         const messageObject = {
-           chainCodeName: "kyc",
-           channelName: "kalptantra",
-           //privateKey: "kGwDZsocKIzGeoQaaxDtnOl9NbmAPJP6bBV8bRLtqCMneYzUz+/DNqw0OL32awR1M7Ucc9pim5aEEYElwtER31moqWVbzfj9sjW69GC903GLOA3NM3E1rmtYFvppdE4eP7EbMCxe4PK9iw6uAGL0J9YOgcxf9XVeEP5HoLC3xmt8SZv3vXyCv2Toa4P7xLqGuP1L3TH6yfbOEkyMxrRBqSOSq2QEEaujI4nAvdAKckV4sZX7aOth3zjpjsVxlUZgiEfXME2BcAn3r6i2/VfE63NoiFbcm+foSNCPKqtOqeBPAx79uj5wRL+Xa691ITYciL4vg/YdxNiyqg6cwyFpVg==",
-           //privateKey: privateKey,
-           privateKey:`${iv}tz0ETjQAJLGJScOeNqbht/1n75T+Piq6rms01q4G5VYd1DisPJVTmMAKH8EJ8hRRSQV9dreMdKxPIEbxM1UsT5PNn5KfzjrTIiU2dK6aIMTOsdoCCyUP4JqGxkPoTzroT4SFDRH/XXiVClPGtZGROBt0Dn5SoyHNsqd5li/Z39fpriQiUWSJW9XoXu13ZSg5ryA+UQ1avatTcf0+8KnGZ15hRwRpo44Kz+dHjYOEImBms35KUw/LDBwjhq4TcqnyndktNpwcfWsyQZkLa8e1tT3SGG49lWE/TvRPTAN7BlWKowe+uKTEnZO9+xdzQshy`,
-          //  iv:iv,
-           key:key,
-           transactionName: "CreateKyc",
-           transactionType: "submit",
-           transactionParams: [myId,assetDigest, "5"],
+      
+         const messageObject = {      
+          //chainCodeName : myipr   
+          //store serial or invoker id 
+          chainCodeName: "kyc",
+          channelName: "kalptantra",
+          //privateKey: privateKey,
+          //privateKey:"d3435c789edf7211nvr8lOQz0Tsnd+TMyYzf5Kc0CDkeg9ho73ALTOUWmaEogyP8GbphMGIWXpehqhYVWEBAqeIetcEy1ahdmOFwGyk6K8dOnStrC2UE/JEgEvJUbsiEFA/JXL0ArRnfzAQrsr2M3bt+lXdRrz2mHqOSkVqGwX/zW37WpzZ/DFOeMRn9qG1VXddO3jB+RaavFoLTRc44V8B09RXBO+WcZ9oTTRKZglQOrRI1yDmXg7fuSTxx+tkNnjiNdS21F3XTlQFT9yuU9KEmxMpYpJlZon04s8LYVxPruFlaIVxEav2Wamzi01vLV0aX2rWgJVdbyxIE",
+          privateKey:`${iv}${privateKey}`,
+          // iv:iv,
+          key:key,
+          key:"636f5f27842b22ee5c3e06891f643d0c",
+          transactionName: "CreateKyc",
+          //chainCodeName:
+          transactionType: "submit",
+          transactionParams: [myId,assetDigest, "5"],
          };
          socket.send(JSON.stringify(messageObject));
      } else {

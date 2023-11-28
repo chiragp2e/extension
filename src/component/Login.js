@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import "../css/Login.css";
 import bcrypt from 'bcryptjs';
+import CryptoJS from 'crypto-js';
 
 export default function Login() {
   const [password, setPassword] = useState('');
@@ -31,13 +32,21 @@ export default function Login() {
       if (isMatch) {
         chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           if(message.type === "FORM_SEND_TO_POPUP"){
+            const derivedKey = CryptoJS.PBKDF2(password, 'salt', {
+              keySize: 256 / 64,
+              iterations: 2
+            }).toString()
+            localStorage.setItem('key', derivedKey);
               navigate('/HomePage');
          }
          });
-        // Passwords match, navigate to the Homepage
+         const derivedKey = CryptoJS.PBKDF2(password, 'salt', {
+          keySize: 256 / 64,
+          iterations: 2
+        }).toString()
+        localStorage.setItem('key', derivedKey);
         navigate('/HomePage');
       } else {
-        // Passwords don't match, show error message
         setErrorMessage('Incorrect password. Please try again.');
       }
     } catch (error) {

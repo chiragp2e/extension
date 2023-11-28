@@ -1,8 +1,16 @@
-console.log("backgroundjs 3");
+console.log("background.js 3");
 let walletExtensionWindow = null;
-
+  chrome.runtime.onSuspend.addListener(function() {
+    localStorage.removeItem('key');
+  });
+  
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (message.type === "SEND_TO_POPUP") {
+        chrome.tabs.query({}, (tabs) => {
+            tabs.forEach((tab) => {
+              chrome.tabs.sendMessage(tab.id, { type: "SIMPLE_MESSAGE",  content: "This is a simple message from the background script!" });
+            });
+        });
         if (walletExtensionWindow && !walletExtensionWindow.closed) {
             chrome.windows.update(walletExtensionWindow.id, { focused: true });
         } else {
@@ -56,4 +64,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 
 
-  
+const myMessage = {
+    type: "SIMPLE_MESSAGE",
+    content: "This is a simple message from the background script!"
+};
+
+// Log the created message
+console.log("Created message:", myMessage);

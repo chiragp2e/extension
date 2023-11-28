@@ -4,6 +4,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import "../css/HomePage.css"
 
 export default function Sign(props) {
+  const [alert, setAlert] = useState("Connected");
+  const setAllertFunction = () =>{
+    setAlert("Disconnected")
+    localStorage.removeItem('key');
+    navigate('/Login');
+  }
   
   window.sendMessageToBackground("POPUP_TO_BACKGROUND", "Wallet Connected: WAllet ID : 123 ");
   const navigate = useNavigate();
@@ -41,6 +47,10 @@ export default function Sign(props) {
   //<button type="button" className="btn btn-outline-success ml-2" onClick={createKey} style={{ margin: '20px  7rem' }}>Enter Key</button>
   return (
     <div className="mb-3">
+    <div class="form-check form-switch">
+    <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckChecked" checked onClick={setAllertFunction}/>
+    <label class="form-check-label" for="flexSwitchCheckChecked">{alert}</label>
+  </div>
     <h1 style={{ margin: '20px  6rem' }}>Kalp Wallet</h1>
     <div className="wallet-logo">Kalp</div>
     <div class="card" style={{ width: '20rem',height: '12rem' }}>
