@@ -38,8 +38,9 @@ const iv = CryptoJS.enc.Utf8.parse(randomAlphanumericString);
 console.log(`iv is ${iv}`)
 
 
-const plaintext ="-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgVpn/2Kt1w8lfPnuDVfq5XIWIMXu22Rx06KcwAlEdJG2hRANCAASc6y2j7t2O1usLrEyYcfQKqgDBeWkn1NOPBF9W8uW9jezUAF2jgLOYi6D68e+RbTyQQtme2fuJ4I9VPHEvI5wL\n-----END PRIVATE KEY-----"
-//const plaintext ="-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgBIvYM3D9cRijONL3Tbe2MYybREAJv6yTzCuWyxN9sDChRANCAASpogWIqTXnX0tDmMtdqkQFoczV9U1N3RhiWvrOkULX2lfze3eUKn5//mzdQ9hI/CBUGvk2vxBIVoiD97vsfzSf\n-----END PRIVATE KEY-----"
+//const plaintext ="-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgVpn/2Kt1w8lfPnuDVfq5XIWIMXu22Rx06KcwAlEdJG2hRANCAASc6y2j7t2O1usLrEyYcfQKqgDBeWkn1NOPBF9W8uW9jezUAF2jgLOYi6D68e+RbTyQQtme2fuJ4I9VPHEvI5wL\n-----END PRIVATE KEY-----"
+//const plaintext = "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg0/PQBFimZu3NPcLUIPx1LbjoVA8GTaHkX/j8QqxIBzShRANCAAQgpt/KbLh0v2FDCsLRZIgVqZ97v8hNS5aDu4Bwl/otKxiUf1lOPTDvz/6biUfaGZMbD0ZK0CCHXrhtO/k2RxlQ\n-----END PRIVATE KEY-----"
+const plaintext = "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgIMazKAzsCISnDcOWb5Hz7fa1O+LtG5GV/3wfNYFAnO+hRANCAAR2MGEzIjPumDG1NdpKugdnc6zMgRW+3yDBntj/ArrA9FgPseGjIsdxf0o0tHYtmQ6T0E4kQnTlEKBcb3ZPQrOx\n-----END PRIVATE KEY-----"
 function encryptAESCBC(plaintext, key, iv) {
     const cipher = CryptoJS.AES.encrypt(plaintext, key, { iv: iv });
     const ciphertext = cipher.toString();

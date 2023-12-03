@@ -23,10 +23,14 @@ async function handleEvent(event) {
     await chrome.runtime.sendMessage({type: "SEND_TO_POPUP"})
   } else if(event.source === window && event.data.type === "FORM_DATA") {  
   const fullData =event.data.data;
-  const id =event.data.data.assetDigest
-  const assetDigest =event.data.data.assetDigest
-  console.log("full data :", fullData);
+  const id =event.data.id
+  const assetDigest =event.data.assetDigest
+  const name =event.data.name
 
+  console.log("full data :", fullData);
+  console.log("assetDigest assetDigest is :", assetDigest);
+  console.log("eventdata id is :", id);
+  console.log("eventdata name is  :", name);
   // Use Promise.all to open the wallet and send the data simultaneously
   await Promise.all([
     chrome.runtime.sendMessage({
@@ -34,7 +38,8 @@ async function handleEvent(event) {
       content: {
           fullData,
           id,
-          assetDigest
+          assetDigest,
+          name
       }
   }),
       chrome.runtime.sendMessage({ type: "SEND_TO_POPUP" })        

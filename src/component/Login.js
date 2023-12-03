@@ -1,6 +1,7 @@
 /* global chrome */
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect ,useContext} from 'react';
 import { useNavigate } from 'react-router-dom';
+import noteContext from '../context/noteContext';
 import "../css/Login.css";
 import bcrypt from 'bcryptjs';
 import CryptoJS from 'crypto-js';
@@ -12,7 +13,7 @@ export default function Login() {
   const handlePasswordChange = (event) => {
     setPassword(event.target.value);
   };
-
+  
   const handleLoginClick = async () => {
     try {
       if (!password) {

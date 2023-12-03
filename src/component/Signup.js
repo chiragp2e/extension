@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import CryptoJS from 'crypto-js';
 import "../css/Signup.css";
+import noteContext from '../context/noteContext';
 import bcrypt from 'bcryptjs';
 import randomstring from "randomstring"
 
@@ -13,13 +14,7 @@ export default function Signup() {
   const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
   const saltRounds = 10;
-
-  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    if (message.type === "SIMPLE_MESSAGE") {
-      console.log("Received message in background script:", message);
-    }
-  });
-
+   
 
   useEffect(() => {
 
@@ -38,18 +33,6 @@ export default function Signup() {
        });
     }, [navigate]);
 
-    chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-      if (message.type === "FORM_SEND_TO_POPUP") {
-        let fullData = message.content.fullData;
-        console.log("Content from frontend in 1st page:", fullData);
-      }
-    });
-
-    chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-      if (message.type === "FROM_BACKGROUND_TO_FRONTEND") {
-      console.log("get data from background")
-      }
-    });
   const callAPI = async (enrollmentId, secret) => {
     const endpoint = 'http://165.22.223.151:3000/v1/pki/register';
     const headers = {
@@ -106,12 +89,13 @@ export default function Signup() {
             const responseData = await response.json();
             const res = JSON.stringify(responseData);
             console.log(`data is :${res}`)
-            const { pubcert, privateKey,enrollmentid,serial } = responseData.message.response;
+            const { pubcert, privateKey,enrollmentid,serial} = responseData.message.response;
             console.log(`pubcert is :${pubcert}`)
             console.log(` privateKey is :${privateKey}`)
             console.log(` enrollmentid is :${enrollmentid}`)
             console.log(` serial is :${serial}`)
-            localStorage.setItem('publicCertificate', pubcert);
+            localStorage.setItem('cert', pubcert);
+            localStorage.setItem('enrollmentid', enrollmentid);
 
 
             function convertToRandomAlphanumeric(inputString, length) {

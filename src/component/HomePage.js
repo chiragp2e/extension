@@ -1,30 +1,27 @@
 /* global chrome */
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import "../css/HomePage.css"
 
-export default function Sign(props) {
+
+export default function Sign() {
   const [alert, setAlert] = useState("Connected");
+  const [responseMessage, setResponseMessage] = useState("No asset Created");
+  const navigate = useNavigate();
+
   const setAllertFunction = () =>{
     setAlert("Disconnected")
     localStorage.removeItem('key');
     navigate('/Login');
   }
-  
-  window.sendMessageToBackground("POPUP_TO_BACKGROUND", "Wallet Connected: WAllet ID : 123 ");
-  const navigate = useNavigate();
+ 
+
+  const enrollmentId = localStorage.getItem('enrollmentid')
+  window.sendMessageToBackground("POPUP_TO_BACKGROUND", enrollmentId);
+
   console.log("from frontend incoming")
-  const [responseMessage, setResponseMessage] = useState("No asset Created");
-  // const createKey = () =>{
-  //   navigate('/key');
-  // }
-  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    if (message.type === "FORM_SEND_TO_POPUP") {
-      let assetId = message.content.id;
-      let assetDigest =  message.content.assetDigest;
-      console.log("Content from frontend in 3rd page:", assetId);
-    }
-  });
+ 
+
   const handleCreateAsset = async () => {
     const itemsCreated = JSON.parse(localStorage.getItem('assets')) || [];
     console.log("All Items Created:", itemsCreated);
@@ -36,13 +33,11 @@ export default function Sign(props) {
     handleCreateAsset();   
       chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         if (message.type === "FORM_SEND_TO_POPUP") {
-          let assetId = message.content.id;
-          let assetDigest =  message.content.assetDigest;
-          console.log("Content from frontend in 3rd page:", assetId);
           navigate('/Asset');
         }
       });
   }, []);
+
   
   //<button type="button" className="btn btn-outline-success ml-2" onClick={createKey} style={{ margin: '20px  7rem' }}>Enter Key</button>
   return (
