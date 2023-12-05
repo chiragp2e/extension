@@ -16,7 +16,7 @@ export default function Sign() {
   }
  
 
-  const enrollmentId = localStorage.getItem('enrollmentid')
+  const enrollmentId = localStorage.getItem('enrollmentId')
   window.sendMessageToBackground("POPUP_TO_BACKGROUND", enrollmentId);
 
   console.log("from frontend incoming")

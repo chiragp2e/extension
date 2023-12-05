@@ -40,21 +40,6 @@
       setrringData();
     }, []); //
 
-    chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    if (message.type === "FORM_SEND_TO_POPUP") {
-      let fullData = message.content.fullData;
-      console.log("Content from frontend in Homepage page:", fullData);
-    }
-  });
-  
-   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    if (message.type === "FORM_SEND_TO_POPUP") {
-      let assetId = message.content.id;
-      let assetDigest =  message.content.assetDigest;
-      console.log("Content from frontend in 4th page:", assetId);
-
-    }
-  });
 
    useEffect(() => {
      const newSocket = new WebSocket('ws://localhost:5000/ws');
@@ -112,6 +97,8 @@
      };
 
    }, []); 
+
+
    chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
      if (message.type === "FORM_SEND_TO_POPUP") {
        let assetId = message.content.id;
@@ -119,9 +106,6 @@
        let fullData = message.content.fullData;
        console.log("Content from background script:", assetId);
        console.log("Content from background script for full data :", fullData);
-      //  setId(assetId)
-      //  setAssetDigest(assetDigest)
-      //  setfullData(fullData)
      }
    });
  

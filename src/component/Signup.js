@@ -8,32 +8,60 @@ import bcrypt from 'bcryptjs';
 import randomstring from "randomstring"
 
 export default function Signup() {
-  const [userName, setUserName] = useState('');
+  
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [socket, setSocket] = useState(null);
   const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
   const saltRounds = 10;
    
 
+  //useEffect use to call api . Over here we are calling our websocket 
   useEffect(() => {
 
     console.log("start 1st page ")
       // Check if the user has already created an account
-    const hasAccount = localStorage.getItem('Name') && localStorage.getItem('Password');
+    const hasAccount =  localStorage.getItem('Password');
       if (hasAccount) {
         navigate('/Login');
       }
-      chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-        if(message.type === "FORM_SEND_TO_POPUP"){
-          if (hasAccount) {
-            navigate('/Login');
-          }
-       }
-       });
+      const newSocket = new WebSocket('ws://localhost:5000/ws');
+      setSocket(newSocket);
+      newSocket.onopen = () => {
+      };
+      newSocket.onmessage = (event) => {
+        const response = JSON.parse(event.data); 
+        console.log(`actual response is ${JSON.stringify(response)}`);
+        const enrollmentId = response.enrollmentId; 
+        const preivateKey = response.preivateKey; 
+        const csr = response.csr; 
+        console.log(`enrollment id is : ${enrollmentId}`);
+        localStorage.setItem('enrollmentId', enrollmentId);
+        localStorage.setItem('csr', csr);
+        localStorage.setItem('preivateKey', preivateKey);
+      };
+      
+      return () => {
+        newSocket.close();
+      };
     }, [navigate]);
 
-  const callAPI = async (enrollmentId, secret) => {
+    //sendMessage call websocket which take keygen parameter 
+    const sendMessage = async() => { 
+        if (socket && socket.readyState === WebSocket.OPEN) {      
+            const messageObject = "keygen"
+            console.log(`finla messageobject is :${messageObject}`)
+            socket.send(messageObject);
+          }
+    }
+
+
+    //Now below we are calling our registeration api and also encrypting our private key by password
+  const callAPI = async (secret) => {
+    
+    const enrollmentId= localStorage.getItem('enrollmentId') 
+    console.log(`enroll is :${enrollmentId}`)
     const endpoint = 'http://165.22.223.151:3000/v1/pki/register';
     const headers = {
       'Authorization': 'f5b1aca0717e01d0dbca408d281e9e5145250acb146ff9f0844d53e95aab30b5',
@@ -57,47 +85,18 @@ export default function Signup() {
 
       if (response.ok) {
         navigate('/Login'); // Move to the next page upon successful API response
-        localStorage.setItem('Name', userName);
+       
         try {
           const salt = await bcrypt.genSalt(saltRounds);
           const hashedPassword = await bcrypt.hash(password, salt);
           console.log(`final encrypt password is :${hashedPassword}`)
           localStorage.setItem('Password', hashedPassword);
+        
         } catch (error) {
           console.error('Error hashing password:', error);
           throw new Error('Could not hash the password');
         }
-        // Store userName and password in local storage after successful API call
-
-        const endpoint = 'http://165.22.223.151:3000/v1/pki/enroll';
-        const headers = {
-          'Authorization': 'f5b1aca0717e01d0dbca408d281e9e5145250acb146ff9f0844d53e95aab30b5',
-          'Content-Type': 'application/json'
-        };
-        const body = {
-          "enrollmentid": userName,
-          "secret": password
-        };
-        try {
-          const response = await fetch(endpoint, {
-            method: 'POST',
-            headers: headers,
-            body: JSON.stringify(body)
-          });
-    
-          if (response.ok) {
-            const responseData = await response.json();
-            const res = JSON.stringify(responseData);
-            console.log(`data is :${res}`)
-            const { pubcert, privateKey,enrollmentid,serial} = responseData.message.response;
-            console.log(`pubcert is :${pubcert}`)
-            console.log(` privateKey is :${privateKey}`)
-            console.log(` enrollmentid is :${enrollmentid}`)
-            console.log(` serial is :${serial}`)
-            localStorage.setItem('cert', pubcert);
-            localStorage.setItem('enrollmentid', enrollmentid);
-
-
+        const privateKey = localStorage.getItem('preivateKey')
             function convertToRandomAlphanumeric(inputString, length) {
               const alphanumericChars = 'abcdefghijklmnopqrstuvwxyz0123456789';
               let alphanumericString = '';
@@ -131,6 +130,7 @@ export default function Signup() {
               const cipher = CryptoJS.AES.encrypt(plaintext, key, { iv: iv });
               const ciphertext = cipher.toString();
               console.log(`ciphertext : ${ciphertext}`)
+              localStorage.removeItem('preivateKey')
               localStorage.setItem('privateKey', ciphertext);
               localStorage.setItem('key', derivedKey);
               localStorage.setItem('iv', derivediv);
@@ -139,10 +139,6 @@ export default function Signup() {
             console.log('Private Key:', privateKey);
 
           }
-      }catch(error){
-        console.log(`error is :${error.message}`)
-      }
-      }
        else {
         const errorData = await response.json(); 
         console.log('Error Object:', JSON.stringify(errorData));
@@ -164,6 +160,13 @@ export default function Signup() {
           const joinedErrors = formattedErrors.join('\n');
           setErrorMessage(joinedErrors);
       }
+
+      //calling the websocket api over here (only for right now)
+      //if you get the error say ("required") it is because this is not the best way to deal with node api 
+      // and websocket api in a sigle button . 
+      //Just double click on it and you are good to go 
+      //below is temporary we will work on this 
+      await sendMessage()
     } catch (error) {
       console.error('Error:', error);
       setErrorMessage('Failed to register. Please try again.'); 
@@ -173,8 +176,8 @@ export default function Signup() {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    if (!userName.trim() || !password.trim()) {
-      setErrorMessage('Please enter both username and password.');
+    if (!password.trim()) {
+      setErrorMessage('Please enter  password.');
       return;
     }
 
@@ -184,13 +187,10 @@ export default function Signup() {
     }
 
     // Call the API with user inputs for enrollmentid and secret
-    callAPI(userName, password);
+    callAPI(password);
   };
 
-  const handleUserNameChange = (event) => {
-    setUserName(event.target.value);
-  };
-
+ 
   const handlePasswordChange = (event) => {
     setPassword(event.target.value);
   };
@@ -204,10 +204,6 @@ export default function Signup() {
       <div className="mb-3">
         <h1>Sign up</h1>
         <form onSubmit={handleSubmit}>
-          <div className="mb-3">
-            <label htmlFor="exampleInputEmail1" className="form-label">Name</label>
-            <input type="text" className="form-control" id="exampleInputEmail1" value={userName} onChange={handleUserNameChange} required/>
-          </div>
           <div className="mb-3">
             <label htmlFor="exampleInputPassword1" className="form-label">Password</label>
             <input type="password" className="form-control" id="exampleInputPassword1" value={password}
