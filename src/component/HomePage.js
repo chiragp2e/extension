@@ -37,7 +37,44 @@ export default function Sign() {
         }
       });
   }, []);
+  const downloadJSON = () => {
+    const Password = localStorage.getItem('Password')
+    const enrollmentId = localStorage.getItem('enrollmentId')
+    const privateKey = localStorage.getItem('privateKey')
+    const iv = localStorage.getItem('iv')
+    const csr = localStorage.getItem('csr')
+    const key = localStorage.getItem('key')
+    const data = {
+      Password: Password,
+      enrollmentId: enrollmentId,
+      privateKey: privateKey,
+      iv:iv,
+      csr:csr,
+      key:key
+    };
 
+    // Convert data to a JSON string
+    const jsonData = JSON.stringify(data, null, 2);
+
+    // Create a Blob containing the JSON data
+    const blob = new Blob([jsonData], { type: 'application/json' });
+
+    // Create a URL for the Blob object
+    const url = window.URL.createObjectURL(blob);
+
+    // Create a temporary anchor element
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'data.json');
+
+    // Programmatically trigger a click on the anchor element
+    document.body.appendChild(link);
+    link.click();
+
+    // Clean up: remove the temporary anchor and revoke the object URL
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
   
   //<button type="button" className="btn btn-outline-success ml-2" onClick={createKey} style={{ margin: '20px  7rem' }}>Enter Key</button>
   return (
@@ -45,6 +82,7 @@ export default function Sign() {
     <div class="form-check form-switch">
     <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckChecked" checked onClick={setAllertFunction}/>
     <label class="form-check-label" for="flexSwitchCheckChecked">{alert}</label>
+    <button onClick={downloadJSON}>Export Data</button>
   </div>
     <h1 style={{ margin: '20px  6rem' }}>Kalp Wallet</h1>
     <div className="wallet-logo">Kalp</div>

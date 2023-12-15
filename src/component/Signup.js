@@ -12,12 +12,11 @@ export default function Signup() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [socket, setSocket] = useState(null);
+  const [socketReady, setSocketReady] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
   const saltRounds = 10;
    
-
-  //useEffect use to call api . Over here we are calling our websocket 
   useEffect(() => {
 
     console.log("start 1st page ")
@@ -29,6 +28,8 @@ export default function Signup() {
       const newSocket = new WebSocket('ws://localhost:5000/ws');
       setSocket(newSocket);
       newSocket.onopen = () => {
+        setSocketReady(true); // WebSocket is ready
+        
       };
       newSocket.onmessage = (event) => {
         const response = JSON.parse(event.data); 
@@ -45,21 +46,19 @@ export default function Signup() {
       return () => {
         newSocket.close();
       };
+      
     }, [navigate]);
-
     //sendMessage call websocket which take keygen parameter 
     const sendMessage = async() => { 
         if (socket && socket.readyState === WebSocket.OPEN) {      
             const messageObject = "keygen"
             console.log(`finla messageobject is :${messageObject}`)
-            socket.send(messageObject);
-          }
+            await socket.send(messageObject);
     }
-
-
+  }
+  sendMessage()
     //Now below we are calling our registeration api and also encrypting our private key by password
   const callAPI = async (secret) => {
-    
     const enrollmentId= localStorage.getItem('enrollmentId') 
     console.log(`enroll is :${enrollmentId}`)
     const endpoint = 'http://165.22.223.151:3000/v1/pki/register';
@@ -160,19 +159,13 @@ export default function Signup() {
           const joinedErrors = formattedErrors.join('\n');
           setErrorMessage(joinedErrors);
       }
-
-      //calling the websocket api over here (only for right now)
-      //if you get the error say ("required") it is because this is not the best way to deal with node api 
-      // and websocket api in a sigle button . 
-      //Just double click on it and you are good to go 
-      //below is temporary we will work on this 
       await sendMessage()
     } catch (error) {
       console.error('Error:', error);
       setErrorMessage('Failed to register. Please try again.'); 
     }
   };
-
+    //useEffect use to call api . Over here we are calling our websocket 
   const handleSubmit = (event) => {
     event.preventDefault();
 
@@ -199,6 +192,8 @@ export default function Signup() {
     setConfirmPassword(event.target.value);
   };
 
+
+
   return (
     <>
       <div className="mb-3">
@@ -218,6 +213,7 @@ export default function Signup() {
           </div>
           <div className="d-flex justify-content-center align-items-center">
             <button type="submit" className="btn btn-primary">Submit</button>
+           
           </div>
           {errorMessage && errorMessage.split('\n').map((error, index) => (
             <p key={index} className="error">{error}</p>

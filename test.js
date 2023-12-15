@@ -50,8 +50,6 @@ const CryptoJS = require('crypto-js');
 // console.log(randomAlphanumericString)
 
 
-const CryptoJS = require('crypto-js');
-
 //this secret is your password .The password that user will give (later we will derived iv and key from password which willbe used to encrypt private key)
 const secret = "Password@123"
 
