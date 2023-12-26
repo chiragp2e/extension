@@ -38,19 +38,22 @@ export default function Sign() {
       });
   }, []);
   const downloadJSON = () => {
-    const Password = localStorage.getItem('Password')
+    
     const enrollmentId = localStorage.getItem('enrollmentId')
     const privateKey = localStorage.getItem('privateKey')
     const iv = localStorage.getItem('iv')
     const csr = localStorage.getItem('csr')
     const key = localStorage.getItem('key')
+    const secret = localStorage.getItem('secret')
+    const publicCertificate = localStorage.getItem('publicCertificate')
     const data = {
-      Password: Password,
       enrollmentId: enrollmentId,
       privateKey: privateKey,
       iv:iv,
       csr:csr,
-      key:key
+      key:key,
+      publicCertificate:publicCertificate,
+      secret:secret
     };
 
     // Convert data to a JSON string

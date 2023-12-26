@@ -35,12 +35,12 @@ export default function Signup() {
         const response = JSON.parse(event.data); 
         console.log(`actual response is ${JSON.stringify(response)}`);
         const enrollmentId = response.enrollmentId; 
-        const preivateKey = response.preivateKey; 
+        const privateKey = response.preivateKey; 
         const csr = response.csr; 
         console.log(`enrollment id is : ${enrollmentId}`);
         localStorage.setItem('enrollmentId', enrollmentId);
         localStorage.setItem('csr', csr);
-        localStorage.setItem('preivateKey', preivateKey);
+        localStorage.setItem('privateKey', privateKey);
       };
       
       return () => {
@@ -58,9 +58,45 @@ export default function Signup() {
   }
   sendMessage()
     //Now below we are calling our registeration api and also encrypting our private key by password
-  const callAPI = async (secret) => {
+  const callAPI = async () => {
     const enrollmentId= localStorage.getItem('enrollmentId') 
     console.log(`enroll is :${enrollmentId}`)
+
+    class WordEncryptor {
+      encryptWord(word) {
+          const baseCharacterSet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()_+-=[]{}|;:,.<>?0123456789';
+          const baseLength = baseCharacterSet.length;
+    
+          // Function to get a random character from a given character set
+          const getRandomChar = (charSet) => {
+              return charSet.charAt(Math.floor(Math.random() * charSet.length));
+          };
+    
+          // Randomly generate characters to meet encryption criteria
+          let encryptedString = '';
+          encryptedString += getRandomChar('ABCDEFGHIJKLMNOPQRSTUVWXYZ'); // Uppercase
+          encryptedString += getRandomChar('abcdefghijklmnopqrstuvwxyz'); // Lowercase
+          encryptedString += getRandomChar('!@#$%^&*+-='); // Special character
+          encryptedString += getRandomChar('0123456789'); // Number
+    
+          const remainingLength = Math.max(8 - 4, Math.floor(Math.random() * (16 - 4 + 1))); // Ensuring minimum length is 8
+    
+          for (let i = 0; i < remainingLength; i++) {
+              encryptedString += getRandomChar(baseCharacterSet);
+          }
+    
+          // Shuffle the characters to create a random string
+          encryptedString = encryptedString.split('').sort(() => Math.random() - 0.5).join('');
+          return encryptedString;
+      }
+    }
+    const privateKey = localStorage.getItem('privateKey')
+    const word = privateKey;
+    const encryptor = new WordEncryptor();
+    const encryptedWord = encryptor.encryptWord(word);
+    localStorage.setItem('secret',encryptedWord)
+    console.log(encryptedWord);
+
     const endpoint = 'http://165.22.223.151:3000/v1/pki/register';
     const headers = {
       'Authorization': 'f5b1aca0717e01d0dbca408d281e9e5145250acb146ff9f0844d53e95aab30b5',
@@ -69,12 +105,11 @@ export default function Signup() {
     const body = {
       "invokerid": "5239272AB9849607A2270191C1C549A6E40B8AB4",
       "enrollmentid": enrollmentId,
-      "secret": secret,
+      "secret": encryptedWord,
       "role": "client",
       "affiliation": "p2epro.clients",
       "maxenrollments": "-1"
     };
-
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -83,19 +118,16 @@ export default function Signup() {
       });
 
       if (response.ok) {
-        navigate('/Login'); // Move to the next page upon successful API response
-       
         try {
           const salt = await bcrypt.genSalt(saltRounds);
           const hashedPassword = await bcrypt.hash(password, salt);
           console.log(`final encrypt password is :${hashedPassword}`)
-          localStorage.setItem('Password', hashedPassword);
-        
+          localStorage.setItem('Password', hashedPassword);        
         } catch (error) {
           console.error('Error hashing password:', error);
           throw new Error('Could not hash the password');
         }
-        const privateKey = localStorage.getItem('preivateKey')
+        const privateKey = localStorage.getItem('privateKey')
             function convertToRandomAlphanumeric(inputString, length) {
               const alphanumericChars = 'abcdefghijklmnopqrstuvwxyz0123456789';
               let alphanumericString = '';
@@ -107,13 +139,12 @@ export default function Signup() {
             
               return alphanumericString;
             }
-            
-            const originalString = secret;
+            const originalString = password;
             const randomAlphanumericString = convertToRandomAlphanumeric(originalString, 16);
             console.log(`Original String: ${originalString}`);
             console.log(`Random Alphanumeric String: ${randomAlphanumericString}`);
 
-            const derivedKey = CryptoJS.PBKDF2(secret, 'salt', {
+            const derivedKey = CryptoJS.PBKDF2(password, 'salt', {
               keySize: 256 / 64,
               iterations: 2
             }).toString()
@@ -129,14 +160,14 @@ export default function Signup() {
               const cipher = CryptoJS.AES.encrypt(plaintext, key, { iv: iv });
               const ciphertext = cipher.toString();
               console.log(`ciphertext : ${ciphertext}`)
-              localStorage.removeItem('preivateKey')
+              localStorage.removeItem('privateKey')
               localStorage.setItem('privateKey', ciphertext);
               localStorage.setItem('key', derivedKey);
               localStorage.setItem('iv', derivediv);
             }
             encryptAESCBC(plaintext,key,iv)
             console.log('Private Key:', privateKey);
-
+            navigate('/Login');
           }
        else {
         const errorData = await response.json(); 
@@ -179,8 +210,8 @@ export default function Signup() {
       return;
     }
 
-    // Call the API with user inputs for enrollmentid and secret
-    callAPI(password);
+    
+    callAPI();
   };
 
  
