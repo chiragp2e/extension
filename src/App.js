@@ -9,6 +9,10 @@ import NoteState from "./context/NoteState.js";
 import { MemoryRouter as Router, Routes, Route, Link } from "react-router-dom";
 
 function App() {
+  window.myExtensionObject = {
+    data: "This is my extension's global object"
+  };
+  console.log(`window object is :  ${window.myExtensionObject}`)
   return (
     <>
       <NoteState>

@@ -5,7 +5,7 @@ import noteContext from "../context/noteContext";
 import "../css/Login.css";
 import bcrypt from "bcryptjs";
 import CryptoJS from "crypto-js";
-import axios from "axios"
+import axios from "axios";
 
 export default function Login() {
   const [password, setPassword] = useState("");
@@ -60,33 +60,39 @@ export default function Login() {
             const responseData = await response.json();
             const res = JSON.stringify(responseData);
             console.log(`data is :${res}`);
+            
             const { pubcert } = responseData.message.response;
             console.log(`public certificate is ${pubcert}`);
             localStorage.setItem("publicCertificate", pubcert);
-            // console.log(`kyc start`)
-            // const endpoint = "http://157.245.110.1:3000/v1/kyc/create";
-            // const headers = {
-            //   origin: "https://dev-myiprapi.p2eppl.com",
+
+            // const kycendpoint = "http://157.245.110.1:3000/v1/kyc/create";
+            // const kycheaders = {
+            //   Authorization:
+            //     "f5b1aca0717e01d0dbca408d281e9e5145250acb146ff9f0844d53e95aab30b5",
             //   "Content-Type": "application/json",
             // };
-            // console.log(`enrollmentId is ${enrollmentId}`)
-            // const body = {
+            // const kycbody = {
             //   invokerid: "73982BCA66ABBEC0B57D5C552907D0A8F78EEC34",
             //   userid: enrollmentId,
-            //   kycid: enrollmentId,
-            //   kychash: "14c5637b314270119c34b84bde543e70",
+            //   userid: enrollmentId,
+            //   kychash:"14c5637b314270119c34b84bde543e70"
             // };
-
             // try {
-            //   const response = await axios(endpoint, {
+            //   const response = await fetch(kycendpoint, {
             //     method: "POST",
-            //     headers: headers,
-            //     data: body,
+            //     headers: kycheaders,
+            //     body: JSON.stringify(kycbody),
             //   });
-            //   console.log(`status is ${response.status}`);
-            //   navigate("/HomePage");
-            // } catch (error) {
-            //   console.error("Error occurred:", error.message);
+            //   if(response.ok){
+            //     const responseData = await response.json();
+            //     console.log(`resposne is ${responseData}`)
+            //     navigate("/HomePage");
+            //   }
+            //   else{
+            //     console.log("something went wrong")
+            //   }
+            // }catch(error){
+            //   console.log(error.message)
             // }
             navigate("/HomePage");
           } else {

@@ -49,3 +49,42 @@ async function handleEvent(event) {
   }
 }  
 window.addEventListener("message", handleEvent);
+
+
+
+
+
+
+
+
+
+
+// window.addEventListener("message", function(event) {
+//   const receivedMessage = event.data;
+
+//   // Check if it's a message from a DApp to the extension
+//   if (receivedMessage.source === "Sender Window") {
+//     const action = receivedMessage.action;
+//     const data = receivedMessage.data;
+
+//     if (action === "OPEN_WALLET") {
+//       console.log("Opening wallet for user:", data.userId);
+//     } else {
+//       // Handle unknown or unhandled actions
+//       console.log("Unknown action:", action);
+//     }
+//   }
+// });
+
+
+// // Request the global object from the background script
+// chrome.runtime.sendMessage({ action: 'getGlobalObject' }, function (response) {
+//   const globalObject = response.globalObject;
+
+//   // Expose the globalObject to the webpage's window object
+//   window.extensionGlobalObject = globalObject;
+
+//   // You can also dispatch a custom event to notify the webpage's frontend
+//   const event = new CustomEvent('extensionGlobalObjectReady', { detail: globalObject });
+//   window.dispatchEvent(event);
+// });

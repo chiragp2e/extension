@@ -34,7 +34,8 @@ export default function Start() {
                         iv: parsedData.iv,
                         key: parsedData.key,
                         publicCertificate: parsedData.publicCertificate,
-                        secret: parsedData.secret
+                        secret: parsedData.secret,
+                        assets:parsedData.assets
                     };
                     console.log('Structured File Contents:', structuredData);
 
@@ -45,7 +46,8 @@ export default function Start() {
                         iv,
                         key,
                         publicCertificate,
-                        secret
+                        secret,
+                        assets
                     } = structuredData;
 
                     const endpoint = 'http://165.22.223.151:3000/v1/pki/isuserenrolled';
@@ -71,6 +73,7 @@ export default function Start() {
                         localStorage.setItem('key', key);
                         localStorage.setItem('publicCertificate', publicCertificate);
                         localStorage.setItem('secret', secret);
+                        localStorage.setItem('assets', assets);
                         navigate('/Signup');
                     } else {
                         setErrorMessage("Invalid data. Please select a valid JSON file.");

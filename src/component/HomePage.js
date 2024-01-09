@@ -46,6 +46,7 @@ export default function Sign() {
     const key = localStorage.getItem('key')
     const secret = localStorage.getItem('secret')
     const publicCertificate = localStorage.getItem('publicCertificate')
+    const assets =  localStorage.getItem('assets')
     const data = {
       enrollmentId: enrollmentId,
       privateKey: privateKey,
@@ -53,7 +54,8 @@ export default function Sign() {
       csr:csr,
       key:key,
       publicCertificate:publicCertificate,
-      secret:secret
+      secret:secret,
+      assets:assets
     };
 
     // Convert data to a JSON string

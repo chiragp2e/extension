@@ -1,3 +1,24 @@
+let globalObject = {
+  // Define properties or methods for your global object
+  message: "Hello from the extension!",
+  // You can add more properties or methods here
+};
+
+// Listen for requests from content scripts to access the global object
+chrome.runtime.onMessage.addListener(function (request, sender, sendResponse) {
+  if (request.action === 'getGlobalObject') {
+    sendResponse({ globalObject });
+  }
+});
+
+// Inject content script on every page load
+chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
+  if (changeInfo.status === 'complete') {
+    chrome.tabs.executeScript(tabId, { file: 'contentScript.js' });
+  }
+});
+
+
 console.log("background.js 3");
 let walletExtensionWindow = null;
   chrome.runtime.onSuspend.addListener(function() {

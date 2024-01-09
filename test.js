@@ -14,7 +14,7 @@ console.log(`key is :${key}`)
 
 const iv = CryptoJS.enc.Utf8.parse(derivediv);
 //const plaintext = "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgIMazKAzsCISnDcOWb5Hz7fa1O+LtG5GV/3wfNYFAnO+hRANCAAR2MGEzIjPumDG1NdpKugdnc6zMgRW+3yDBntj/ArrA9FgPseGjIsdxf0o0tHYtmQ6T0E4kQnTlEKBcb3ZPQrOx\n-----END PRIVATE KEY-----"
-const plaintext = "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgNEd7JlVjlPHST8Qo+b/lWy+SEuzwMETGbN0Yc/P2Er2hRANCAAT2VynOckzCcwKR8Fjx6NJQ9QLLE+/oy7XB9ZagYmLVGPtnQsBL6kNc0CxkVjdX8/YtoLhZvzFj4FKhzQV5ElsU\n-----END PRIVATE KEY-----"
+const plaintext = "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgK4aFPFmCk1XDNcPg2Mj52i1oB/HaOB9McuwWfValZwihRANCAARSpiUUXNDBvPu2aQDCmMlND3uO56jc22oROfxfmmUbOp8gGQJB4RMxhLJS3CYk82cxz1c7VUm7Sr3MRCaBtjnw\n-----END PRIVATE KEY-----"
 
 function encryptAESCBC(plaintext, key, iv) {
     const cipher = CryptoJS.AES.encrypt(plaintext, key, { iv: iv });
@@ -26,6 +26,11 @@ encryptAESCBC(plaintext,key,iv)
 console.log(derivedKey)
 console.log(derivediv)
 
+// const word = "-----BEGIN PRIVATE KEY-----MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgK4aFPFmCk1XDNcPg2Mj52i1oB/HaOB9McuwWfValZwihRANCAARSpiUUXNDBvPu2aQDCmMlND3uO56jc22oROfxfmmUbOp8gGQJB4RMxhLJS3CYk82cxz1c7VUm7Sr3MRCaBtjnw-----END PRIVATE KEY-----";
+// const newWord = word.slice(0, 27) + "\\n" + word.slice(27) 
+// const targetLetter = "-----END PRIVATE KEY-----";
+// const longnewword= newWord.replace(targetLetter, `\\n${targetLetter}`);
+// console.log(longnewword); 
 
 
 //this secret is your password .The password that user will give (later we will derived iv and key from password which willbe used to encrypt private key)
@@ -91,9 +96,7 @@ console.log(derivediv)
 //   }
 // }
 
-// // Example usage:
-// const word = '-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgIMTmkxwTNgdHxN5e\nzhIO8uc2yVSEQMN7pNdDbSoYLvShRANCAAR9wagPsk+qcCAtAjKiWT6bD1Ljb3VJ\nmLApvpB7CCSmYV8lVKmU9EEivCe+6NWNUKnSA47iuQa47kJjJIKUbpsb\n-----END PRIVATE KEY-----\n';
-// const encryptor = new WordEncryptor();
-// const encryptedWord = encryptor.encryptWord(word);
-// console.log(encryptedWord);
+
+
+
 
