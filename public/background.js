@@ -21,9 +21,9 @@ chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
 
 console.log("background.js 3");
 let walletExtensionWindow = null;
-  chrome.runtime.onSuspend.addListener(function() {
-    localStorage.removeItem('key');
-  });
+  // chrome.runtime.onSuspend.addListener(function() {
+  //   localStorage.removeItem('key');
+  // });
   
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (message.type === "SEND_TO_POPUP") {

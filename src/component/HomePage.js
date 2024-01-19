@@ -32,6 +32,7 @@ export default function Sign() {
   useEffect(() => {
     handleCreateAsset();   
       chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+        console.log(`message is ${message.type}`)
         if (message.type === "FORM_SEND_TO_POPUP") {
           navigate('/Asset');
         }
