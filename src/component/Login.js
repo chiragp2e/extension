@@ -39,7 +39,7 @@ export default function Login() {
         const secret = localStorage.getItem("secret");
         const enrollmentId = localStorage.getItem("enrollmentId");
         const csr = localStorage.getItem("csr");
-        const endpoint = "http://165.22.223.151:3000/v1/pki/enrollCsr";
+        const endpoint = "https://dev-userreg-gov.p2eppl.com/v1/pki/enrollCsr";
         const headers = {
           Authorization:
             "f5b1aca0717e01d0dbca408d281e9e5145250acb146ff9f0844d53e95aab30b5",
