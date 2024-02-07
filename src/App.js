@@ -7,6 +7,8 @@ import Login from "./component/Login.js";
 import HomePage from "./component/HomePage.js";
 import NoteState from "./context/NoteState.js";
 import { MemoryRouter as Router, Routes, Route, Link } from "react-router-dom";
+import Seedphrase from "./component/Seedphrase.js";
+import Importwallet from "./component/Importwallet.js";
 
 function App() {
   window.myExtensionObject = {
@@ -18,7 +20,9 @@ function App() {
       <NoteState>
         <Router>
           <Routes>
-            <Route exact path="/" element={<Start />} />
+            <Route exact path="/" element={<Start/>} />
+            <Route exact path="/Seedphrase" element={<Seedphrase/>} />
+            <Route exact path="/Importwallet" element={<Importwallet/>} />
             <Route exact path="/Signup" element={<Signup />} />
             <Route exact path="/Login" element={<Login />} />
             <Route exact path="/HomePage" element={<HomePage />} />

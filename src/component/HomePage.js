@@ -14,8 +14,7 @@ export default function Sign() {
     localStorage.removeItem('key');
     navigate('/Login');
   }
- 
-
+  
   const enrollmentId = localStorage.getItem('enrollmentId')
   window.sendMessageToBackground("POPUP_TO_BACKGROUND", enrollmentId);
 

@@ -15,97 +15,100 @@ export default function Signup() {
   const [errorMessage, setErrorMessage] = useState("");
   const navigate = useNavigate();
   const saltRounds = 10;
-
-  useEffect(() => {
-    console.log("start 1st page ");
-    // Check if the user has already created an account
-    const hasAccount = localStorage.getItem("Password");
-    if (hasAccount) {
-      navigate("/Login");
-    }
-    const newSocket = new WebSocket("ws://localhost:5000/ws");
-    setSocket(newSocket);
-    newSocket.onopen = () => {
-      setSocketReady(true); // WebSocket is ready
-    };
-    newSocket.onmessage = (event) => {
-      const response1 = JSON.parse(event.data);
-      const response = JSON.stringify(response1);
-      console.log(`response is ${response}`);
-      const enrollmentId1 = JSON.stringify(response1.enrollmentId);
-      let enrollmentId = enrollmentId1.replace(/^"(.*)"$/, "$1");
-      const privateKey = response1.preivateKey;
-      // const newWord = privateKey1.slice(0, 27) + "\\n" + privateKey1.slice(27);
-      // const targetLetter = "-----END PRIVATE KEY-----";
-      // const privateKey = newWord.replace(targetLetter, `\\n${targetLetter}`);
-      console.log(privateKey);
-      const csr = response1.csr;
-      console.log(csr);
-      localStorage.setItem("enrollmentId", enrollmentId);
-      localStorage.setItem("csr", csr);
-      localStorage.setItem("privateKey", privateKey);
-    };
-    return () => {
-      newSocket.close();
-    };
-  }, [navigate]);
-  //sendMessage call websocket which take keygen parameter
-  const sendMessage = async () => {
-    if (socket && socket.readyState === WebSocket.OPEN) {
-      const messageObject = "keygen";
-      console.log(`finla messageobject is :${messageObject}`);
-      await socket.send(messageObject);
-    }
-  };
-  if(!localStorage.getItem('publicCertificate')){
-    sendMessage();
-  }
- 
-  //Now below we are calling our registeration api and also encrypting our private key by password
+  
   const callAPI = async () => {
     
     const enrollmentId = localStorage.getItem("enrollmentId");
     console.log(`enroll is :${enrollmentId}`);
 
-    class WordEncryptor {
-      encryptWord(word) {
-        const baseCharacterSet =
-          "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()_+-=[]{}|;:,.<>?0123456789";
-        const baseLength = baseCharacterSet.length;
+    // class WordEncryptor {
+    //   encryptWord(word) {
+    //     const baseCharacterSet =
+    //       "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()_+-=[]{}|;:,.<>?0123456789";
+    //     const baseLength = baseCharacterSet.length;
 
+    //     // Function to get a random character from a given character set
+    //     const getRandomChar = (charSet) => {
+    //       return charSet.charAt(Math.floor(Math.random() * charSet.length));
+    //     };
+
+    //     // Randomly generate characters to meet encryption criteria
+    //     let encryptedString = word;
+    //     encryptedString += getRandomChar("ABCDEFGHIJKLMNOPQRSTUVWXYZ"); // Uppercase
+    //     encryptedString += getRandomChar("abcdefghijklmnopqrstuvwxyz"); // Lowercase
+    //     encryptedString += getRandomChar("!@#$%^&*+-="); // Special character
+    //     encryptedString += getRandomChar("0123456789"); // Number
+
+    //     const remainingLength = Math.max(
+    //       8 - 4,
+    //       Math.floor(Math.random() * (16 - 4 + 1))
+    //     ); // Ensuring minimum length is 8
+
+    //     for (let i = 0; i < remainingLength; i++) {
+    //       encryptedString += getRandomChar(baseCharacterSet);
+    //     }
+
+    //     // Shuffle the characters to create a random string
+    //     encryptedString = encryptedString
+    //       .split("")
+    //       .sort(() => Math.random() - 0.5)
+    //       .join("");
+    //     return encryptedString;
+    //   }
+    // }
+    class WordEncryptor {
+      constructor(seed) {
+        this.seed = seed;
+      }
+    
+      // Improved pseudorandom number generator based on seed
+      getRandom() {
+        const x = Math.sin(this.seed++) * 10000;
+        return x - Math.floor(x);
+      }
+    
+      encryptWord(word) {
+        const baseCharacterSet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()_+-=[]{}|;:,.<>?0123456789';
+        const specialCharacters = '!@#$%^&*+-='
+        
+        // Set seed as part of the input to ensure consistent output
+        let encryptedString = `${word}${this.seed}`;
+    
         // Function to get a random character from a given character set
         const getRandomChar = (charSet) => {
-          return charSet.charAt(Math.floor(Math.random() * charSet.length));
+          const index = Math.floor(this.getRandom() * charSet.length);
+          return charSet.charAt(index);
         };
-
+    
         // Randomly generate characters to meet encryption criteria
-        let encryptedString = "";
-        encryptedString += getRandomChar("ABCDEFGHIJKLMNOPQRSTUVWXYZ"); // Uppercase
-        encryptedString += getRandomChar("abcdefghijklmnopqrstuvwxyz"); // Lowercase
-        encryptedString += getRandomChar("!@#$%^&*+-="); // Special character
-        encryptedString += getRandomChar("0123456789"); // Number
-
-        const remainingLength = Math.max(
-          8 - 4,
-          Math.floor(Math.random() * (16 - 4 + 1))
-        ); // Ensuring minimum length is 8
-
+        encryptedString += getRandomChar('ABCDEFGHIJKLMNOPQRSTUVWXYZ'); // Uppercase
+        encryptedString += getRandomChar('abcdefghijklmnopqrstuvwxyz'); // Lowercase
+        encryptedString += getRandomChar(specialCharacters); // Special character
+        encryptedString += getRandomChar('0123456789'); // Number
+    
+        const minLength = 8;
+        const maxLength = 16;
+        let remainingLength = Math.floor(this.getRandom() * (maxLength - minLength + 1)) + minLength;
+    
         for (let i = 0; i < remainingLength; i++) {
           encryptedString += getRandomChar(baseCharacterSet);
         }
-
+    
         // Shuffle the characters to create a random string
-        encryptedString = encryptedString
-          .split("")
-          .sort(() => Math.random() - 0.5)
-          .join("");
+        encryptedString = encryptedString.split('').sort(() => this.getRandom() - 0.5).join('');
+    
+        // Trim to ensure the length is within the desired range
+        encryptedString = encryptedString.slice(0, maxLength);
+    
         return encryptedString;
       }
     }
+
     const privateKey = localStorage.getItem("privateKey");
     const word = privateKey;
-    const encryptor = new WordEncryptor();
-    const encryptedWord = encryptor.encryptWord(word);
+    const encryptor = new WordEncryptor(90);
+    //const encryptor = new WordEncryptor();
+    const encryptedWord = encryptor.encryptWord(enrollmentId);
     localStorage.setItem("secret", encryptedWord);
     console.log(encryptedWord);
 
@@ -129,8 +132,8 @@ export default function Signup() {
         headers: headers,
         body: JSON.stringify(body),
       });
-
-      if (response.ok) {
+      console.log(`response is ${response.status}`)
+      if (response.ok || response.status == 500) {
         try {
           const salt = await bcrypt.genSalt(saltRounds);
           const hashedPassword = await bcrypt.hash(password, salt);
@@ -185,7 +188,40 @@ export default function Signup() {
         }
         encryptAESCBC(plaintext, key, iv);
         console.log("Private Key:", privateKey);
-        navigate("/Login");
+        const csr = localStorage.getItem("csr");
+        const endpoint = "https://dev-userreg-gov.p2eppl.com/v1/pki/enrollCsr";
+        const headers = {
+          Authorization:
+            "f5b1aca0717e01d0dbca408d281e9e5145250acb146ff9f0844d53e95aab30b5",
+          "Content-Type": "application/json",
+        };
+        const body = {
+          enrollmentid: enrollmentId,
+          secret: encryptedWord,
+          csr: csr,
+        };
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify(body),
+          });
+          if (response.ok) {
+            const responseData = await response.json();
+            const res = JSON.stringify(responseData);
+            console.log(`data is :${res}`);
+            
+            const { pubcert } = responseData.message.response;
+            console.log(`public certificate is ${pubcert}`);
+            localStorage.setItem("publicCertificate", pubcert);
+            navigate("/HomePage");
+          } else {
+            console.log("something went wrong");
+          }
+        } catch (err) {
+          console.log(err.message);
+        }
+        // navigate("/Login");
       } else {
         const errorData = await response.json();
         console.log("Error Object:", JSON.stringify(errorData));
@@ -213,7 +249,7 @@ export default function Signup() {
         const joinedErrors = formattedErrors.join("\n");
         setErrorMessage(joinedErrors);
       }
-      await sendMessage();
+     // await sendMessage();
     } catch (error) {
       console.error("Error:", error);
       setErrorMessage("Failed to register. Please try again.");
