@@ -9,7 +9,7 @@ import NoteState from "./context/NoteState.js";
 import { MemoryRouter as Router, Routes, Route, Link } from "react-router-dom";
 import Seedphrase from "./component/Seedphrase.js";
 import Importwallet from "./component/Importwallet.js";
-
+import Test from "./component/Test.js";
 function App() {
   window.myExtensionObject = {
     data: "This is my extension's global object"
@@ -17,7 +17,7 @@ function App() {
   console.log(`window object is :  ${window.myExtensionObject}`)
   return (
     <>
-      <NoteState>
+      {/* <NoteState>
         <Router>
           <Routes>
             <Route exact path="/" element={<Start/>} />
@@ -29,7 +29,8 @@ function App() {
             <Route exact path="/Asset" element={<Asset />} />
           </Routes>
         </Router>
-      </NoteState>
+      </NoteState> */}
+      <Test / >
     </>
   );
 }
