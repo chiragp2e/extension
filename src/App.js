@@ -17,7 +17,7 @@ function App() {
   console.log(`window object is :  ${window.myExtensionObject}`)
   return (
     <>
-      {/* <NoteState>
+      {/* { <NoteState>
         <Router>
           <Routes>
             <Route exact path="/" element={<Start/>} />
@@ -29,7 +29,7 @@ function App() {
             <Route exact path="/Asset" element={<Asset />} />
           </Routes>
         </Router>
-      </NoteState> */}
+      </NoteState> } */}
       <Test / >
     </>
   );
