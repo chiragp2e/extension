@@ -9,10 +9,10 @@ export default function Test() {
   const [responseData, setResponseData] = useState('');
 
   const handleClick = async () => {
-    const domainName = 'http://localhost:4000/kalp-gateway'
-    const proposalUrl = domainName + '/proposal';
-    const endorsementUrl = domainName + '/endorse';
-    const submitUrl = domainName + '/submit';  
+    const domainName = 'http://localhost:4000/transaction'
+    const proposalUrl = domainName + '/proposalbytes';
+    const endorsementUrl = domainName + '/transactionbytes';
+    const submitUrl = domainName + '/result';  
     const commitSubmitUrl = domainName + '/commit';
 
     // info that can be fetched from db
@@ -39,7 +39,7 @@ export default function Test() {
     const ChannelName = "kalptantra"
     const ChainCodeName = "myipr"
     const TransactionName = "CreateNIU"
-    const assetValue = 'Assetgaurav109'
+    const assetValue = 'Assetgaurav113'
     const transactionParams =["{\"id\":\"" + assetValue + "\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"" + assetValue + "\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"] 
     const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
     if (transactionParams[0]==dummyTransactionParams[0]){
@@ -74,7 +74,11 @@ export default function Test() {
           headers: { 'Content-Type': 'application/json'  },
           body: JSON.stringify(message), 
         });
-        const responseData = response.toString();
+        console.log('response.status',response.status)
+        if (!response.ok){
+          return null
+        }
+        const responseData = response.json();
         return responseData
       }catch(error){
         console.error('Error fetching data:', error , error.stack);
@@ -139,9 +143,9 @@ export default function Test() {
     }
   }
 
-  function exportPrivateKeyAsPem(cryptoKey) {
+  async function exportPrivateKeyAsPem(cryptoKey) {
     // Export the key
-    const exportedKey = crypto.subtle.exportKey('pkcs8', cryptoKey);
+    const exportedKey = await crypto.subtle.exportKey('pkcs8', cryptoKey);
 
     // Convert the exported key to PEM format
     const exportedAsString = String.fromCharCode.apply(null, new Uint8Array(exportedKey));
@@ -151,34 +155,37 @@ export default function Test() {
     return pemExportedKey;
   }
 
-  
 
   function decodeBase64String(base64String) {
     const base64Table = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+      // Prepare a map for reverse lookup
       const decodeMap = {};
       for (let i = 0; i < base64Table.length; i++) {
           decodeMap[base64Table[i]] = i;
       }
       decodeMap['='] = 0;
   
-      const data = [];
+      // Decode Base64 string
+      const data = new Uint8Array(base64String.length);
       let j = 0;
       for (let i = 0; i < base64String.length; i += 4) {
           const b1 = decodeMap[base64String[i]];
-          const b2 = decodeMap[base64String[i+1]];
-          const b3 = decodeMap[base64String[i+2]];
-          const b4 = decodeMap[base64String[i+3]];
-  
-          data[j++] = (b1 << 2) | (b2 >> 4);
-          if (base64String[i+2] !== '=') {
-              data[j++] = ((b2 & 0xf) << 4) | (b3 >> 2);
+          const b2 = decodeMap[base64String[i + 1]];
+          const b3 = decodeMap[base64String[i + 2]];
+          const b4 = decodeMap[base64String[i + 3]];
+          data[j] = (b1 << 2) | (b2 >> 4);
+          j++;
+          if (base64String[i + 2] !== '=') {
+              data[j] = (b2 << 4) | (b3 >> 2);
+              j++;
           }
-          if (base64String[i+3] !== '=') {
-              data[j++] = ((b3 & 0x3) << 6) | b4;
+          if (base64String[i + 3] !== '=') {
+              data[j] = (b3 << 6) | b4;
+              j++;
           }
       }
   
-      return new Uint8Array(data);
+      return data.slice(0, j);
   }
 
   async function hashByteArray(uint8Array) {
@@ -203,10 +210,15 @@ export default function Test() {
     return nvalue
   }
 
-  function SignUsingElliptic(privateKey,hashedBytesArray){
+  /**
+ * Greets a person with their name and age.
+ * @param {CryptoKey} privateKey - The name of the person.
+ */
+  async function SignUsingElliptic(privateKey,hashedBytesArray){
     const elliptic = require('elliptic');
     const { KEYUTIL } = require('jsrsasign');
-    const privateKeyPem = exportPrivateKeyAsPem(privateKey)
+    const privateKeyPem = await exportPrivateKeyAsPem(privateKey)
+    console.log(`gaurav experiment privateKeyPEM ${privateKeyPem}`);
     const { prvKeyHex } = KEYUTIL.getKey(privateKeyPem); // convert the pem encoded key to hex encoded private key
 
     const EC = elliptic.ec;
@@ -234,6 +246,7 @@ export default function Test() {
       );
       signatureHex = Array.from(new Uint8Array(signature)).map(b => b.toString(16).padStart(2, '0')).join('');
       console.log(`signatureHex: ${signatureHex}`);
+      return signatureHex
   }
 
     const privateKey = await importPrivateKey(privateKeyString)
@@ -254,44 +267,33 @@ export default function Test() {
     }
     console.log('publicKey:', publicKey);
 
-    // const proposalData = await restCall(proposalUrl,transaction).catch(error => {console.error('Error fetching data:', error,error.stack);})
-    // if (proposalData == null){
-    //   return 
-    // }
-    // console.log(`proposalData `, proposalData.toString());
-
-    try {
-      var url= proposalUrl;
-      var message=transaction
-      console.log(`url ${url} message ${message}`);
-      const response = await fetch(url,{
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json'  },
-        body: JSON.stringify(message), 
-      });
-      const responseData = await response.json();
-      const proposalData = responseData
-
-
+    const proposalData = await restCall(proposalUrl,transaction).catch(error => {console.error('Error fetching data:', error,error.stack);})
+    if (proposalData == null){
+      return 
+    }
+    console.log(`proposalData `, proposalData.toString());
     var sigr = ""
     var sigs = ""
+    var signatureHex=""
     const nvalue = GetNValueForEcdsa()
 
-    const proposal = JSON.stringify(proposalData);
+    var proposal = JSON.stringify(proposalData);
     console.log(`proposal ${proposal}`);
-    const proposalBytes = decodeBase64String(proposal);
+    //proposal = "Cr0KCmgIAxoLCO7DnK8GEN3Xx0AiCmthbHB0YW50cmEqQGE0NzIzMGNmNjE2YTBlNzQwZDgyOGY4MWNiMjQyYTQ1YjRjYTdiNzlmNjlhYWNhYjc3MTliMTc0ZTg0YTljNzg6CRIHEgVteWlwchLQCQqzCQoGcDJlcHJvEqgJLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURSRENDQXV1Z0F3SUJBZ0lVS1F3UnNGZGhHVzZEQTNMLzdPWDVQaXdjM1Bjd0NnWUlLb1pJemowRUF3SXcKZ1pjeEN6QUpCZ05WQkFZVEFrbE9NUll3RkFZRFZRUUlFdzFWZEhSaGNpQlFjbUZrWlhOb01TOHdMUVlEVlFRSApFeVkzZEdnZ1JteHZiM0lnUmtNdE1Ua2dVMlZqTFRFMlFTQkdhV3h0UTJsMGVTQk9iMmxrWVRFYU1CZ0dBMVVFCkNoTVJVREpGSUZCeWJ5QlFkblF1SUV4MFpDNHhEekFOQmdOVkJBc1RCbU5zYVdWdWRERVNNQkFHQTFVRUF4TUoKYVc1MExXRmtiV2x1TUI0WERUSXpNRFl3T0RBM01ETXdNRm9YRFRJMU1ERXhNekUxTlRZd01Gb3dnYnd4Q3pBSgpCZ05WQkFZVEFrbE9NUll3RkFZRFZRUUlFdzFaYjNWeUlGQnliM1pwYm1ObE1SWXdGQVlEVlFRSEV3MVpiM1Z5CklFeHZZMkZzYVhSNU1Sb3dHQVlEVlFRS0V4RlpiM1Z5SUU5eVoyRnVhWHBoZEdsdmJqRXVNQTBHQTFVRUN4TUcKWTJ4cFpXNTBNQTBHQTFVRUN4TUdjREpsY0hKdk1BNEdBMVVFQ3hNSFkyeHBaVzUwY3pFeE1DOEdBMVVFQXhNbwpZMkprTmpOaFlUQTBOelUzWVdabE5XSmlOMlk0TWprNE9HUm1OakF3TlRaaVpEZzBZek5oT0RCWk1CTUdCeXFHClNNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJGN0d5Z1k0b2FHNlBLZWhBMmt4TzN3dWlTLzcvMVlDMFI2Y0xwTnkKVHR1SVgxSzVrWjlKbC85TG4vd2JxUlJqU0tlZC9uUG4yRkZ0Mng5c2FDMU5KZlNqZ2Uwd2dlb3dEZ1lEVlIwUApBUUgvQkFRREFnZUFNQXdHQTFVZEV3RUIvd1FDTUFBd0hRWURWUjBPQkJZRUZISGloMDZaWnhESndSTTNJWko3CitnTDI4b0Y4TUI4R0ExVWRJd1FZTUJhQUZFS2RwS1paYUNham5jMmNTV29mWml4TTBteHNNSUdKQmdncUF3UUYKQmdjSUFRUjlleUpoZEhSeWN5STZleUpvWmk1QlptWnBiR2xoZEdsdmJpSTZJbkF5WlhCeWJ5NWpiR2xsYm5SegpJaXdpYUdZdVJXNXliMnhzYldWdWRFbEVJam9pWTJKa05qTmhZVEEwTnpVM1lXWmxOV0ppTjJZNE1qazRPR1JtCk5qQXdOVFppWkRnMFl6TmhPQ0lzSW1obUxsUjVjR1VpT2lKamJHbGxiblFpZlgwd0NnWUlLb1pJemowRUF3SUQKUndBd1JBSWdOMDdQM2hsWHA2dTBjQ3hlSUtJNTkvUWkvQ3JldVp6eEtTTUVHRTJjcWdvQ0lBaGRFbGRpa0FKTwpOSWJRQVZkSlVWb1d3ZUgzbWJ4RXRyVjVhV3hRY3pwTAotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tChIYR1gr2z0CjzquSdYFrhnqZ37GLzLn1qq2EtkCCtYCCtMCEgcSBW15aXByGscCCglDcmVhdGVOSVUKuQJ7ImlkIjoiQXNzZXRnYXVyYXYxMDkiLCJkb2NUeXBlIjoiQVNTRVQtTVlJUFIiLCJuYW1lIjoiUGVvcGxlJDExMTExMTExMTEgMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInR5cGUiOiJSZWFsIEVzdGF0ZSIsImRlc2MiOiJSZWFsIDExMTExMTEiLCJzdGF0dXMiOiJDT01QTEVURUQiLCJhc3NldERpZ2VzdCI6IkFzc2V0Z2F1cmF2MTA5IiwidXJpIjoiMTIzNDU2Nzg5MTQiLCJhY2NvdW50IjpbImNiZDYzYWEwNDc1N2FmZTViYjdmODI5ODhkZjYwMDU2YmQ4NGMzYTgiXSwibG9jYXRpb24iOiJEdWJhaSIsImFkZHJlc3MiOiJKYWJlbGFsaSJ9"
+    const proposalBytes = decodeBase64String(proposalData);
     console.log("proposalBytes", proposalBytes);
-    const hashedProposalByte =  hashByteArray(proposalBytes)
-    console.log(`hashedProposalByte ${hashedProposalByte}`);
 
-    var signatureHex = await SignUsingCryptoSubtle(privateKey,proposalBytes)
-    console.log(`signatureHex ${signatureHex}`); 
+    // const hashedProposalByte =  await hashByteArray(proposalBytes)
+    // console.log(`hashedProposalByte ${hashedProposalByte}`);
+
+    var sigr,sigs = await SignUsingElliptic(privateKey,proposalBytes)
+    console.log(`sigr ${sigr} sigs ${sigs}`);
     const signedProposal = {
       nValue:nvalue,
       signedR:sigr,
       signedS:sigs,
       signatureHex:signatureHex,
-      OriginalProposalBytes:proposal,
+      originalProposalBytes:proposalData,
     }
     const endorseData = await restCall(endorsementUrl,signedProposal).catch(error => {console.error('Error fetching data:', error,error.stack);})
     if (endorseData == null){
@@ -299,20 +301,21 @@ export default function Test() {
     }
     console.log(`endorseData ${endorseData}`);
 
-    const endorseProposal = JSON.stringify(endorseData);
-    console.log(`endorseProposal ${endorseProposal}`);
-    const endorsedProposalBytes = decodeBase64String(endorseProposal);
+    // const endorseProposal = JSON.stringify(endorseData);
+    // console.log(`endorseProposal ${endorseProposal}`);
+    const endorsedProposalBytes = decodeBase64String(endorseData);
     console.log("endorsedProposalBytes", endorsedProposalBytes);
-    const hashedEndorsedProposalByte =  hashByteArray(endorsedProposalBytes)
-    console.log(`hashedEndorsedProposalByte ${hashedEndorsedProposalByte}`);
-    var signatureHex = await SignUsingCryptoSubtle(privateKey,endorsedProposalBytes)
-    console.log(`signatureHex ${signatureHex}`);
+    // const hashedEndorsedProposalByte =  hashByteArray(endorsedProposalBytes)
+    // console.log(`hashedEndorsedProposalByte ${hashedEndorsedProposalByte}`);
+    var sigr,sigs = await SignUsingElliptic(privateKey,endorsedProposalBytes)
+    console.log(`sigr ${sigr} sigs ${sigs}`);
+
     const signedEndorsedProposal = {
       nValue:nvalue,
       signedR:sigr,
       signedS:sigs,
       signatureHex:signatureHex,
-      originalTransactionBytes:endorseProposal,
+      originalTransactionBytes:endorseData,
     }
     const commitData = await restCall(submitUrl,signedEndorsedProposal).catch(error => {console.error('Error fetching data:', error,error.stack);})
     if (commitData == null){
@@ -320,29 +323,26 @@ export default function Test() {
     }
     console.log(`commitData ${commitData}`);
 
-    const commitProposal = JSON.stringify(commitData);
-    console.log(`commitProposal ${commitProposal}`);
-    const commitProposalBytes = decodeBase64String(commitProposal);
+    // const commitProposal = JSON.stringify(commitData);
+    // console.log(`commitProposal ${commitProposal}`);
+    const commitProposalBytes = decodeBase64String(commitData);
     console.log("commitProposalBytes", commitProposalBytes);
-    const hashedCommitProposalByte =  hashByteArray(commitProposalBytes)
-    console.log(`hashedCommitProposalByte ${hashedCommitProposalByte}`);
-    var signatureHex = await SignUsingCryptoSubtle(privateKey,commitProposalBytes)
+    // const hashedCommitProposalByte =  hashByteArray(commitProposalBytes)
+    // console.log(`hashedCommitProposalByte ${hashedCommitProposalByte}`);
+    var sigr,sigs = await SignUsingElliptic(privateKey,commitProposalBytes)
     console.log(`signatureHex ${signatureHex}`);
     const signedCommitProposal = {
       nValue:nvalue,
       signedR:sigr,
       signedS:sigs,
       signatureHex:signatureHex,
-      originalCommitBytes:commitProposal,
+      originalCommitBytes:commitData,
     }
     const statusData = await restCall(commitSubmitUrl,signedCommitProposal).catch(error => {console.error('Error fetching data:', error,error.stack);})
-    if (commitData == null){
+    if (statusData == null){
       return 
     }
     console.log(`statusData ${statusData}`);
-  }catch(error){
-    console.error('Error fetching data:', error , error.stack);
-  }
   };
 
   const handleClickCreateKeys = async () => {
