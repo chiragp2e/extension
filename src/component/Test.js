@@ -3,6 +3,14 @@ import React,{ useState, useEffect } from 'react'
 //import * as crypto from 'crypto';
 //import { Buffer } from 'node:buffer';
 
+// import * as asn1js from "asn1js";
+// import { getCrypto, getAlgorithmParameters, CertificationRequest, AttributeTypeAndValue, CryptoEngineAlgorithmParams, ICryptoEngine } from "pkijs/build";
+// import { arrayBufferToString, toBase64 } from "pvutils";
+// https://github.com/PeculiarVentures/PKI.js/blob/31c10e9bb879cac59d710102adf4fd7bd61cd66c/src/CryptoEngine.js#L1300
+const hashAlg = "SHA-256";
+const signAlg = "ECDSA";
+
+
 
 
 export default function Test() {
@@ -39,12 +47,12 @@ export default function Test() {
     const ChannelName = "kalptantra"
     const ChainCodeName = "myipr"
     const TransactionName = "CreateNIU"
-    const assetValue = 'Assetgaurav113'
+    const assetValue = 'Assetgaurav120'
     const transactionParams =["{\"id\":\"" + assetValue + "\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"" + assetValue + "\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"] 
-    const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
-    if (transactionParams[0]==dummyTransactionParams[0]){
-      console.log("gaurav transaction param are proper")
-    }
+    // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
+    // if (transactionParams[0]==dummyTransactionParams[0]){
+    //   console.log("gaurav transaction param are proper")
+    // }
 
     //info that we are not certain about 
     const Key="d6e9284edc3aab8ff279db02600b553a"
@@ -346,7 +354,65 @@ export default function Test() {
   };
 
   const handleClickCreateKeys = async () => {
-    async function generateKeyPair() {
+    async function importPrivateKey(pem) {
+      try {
+          // Convert the PEM string to ArrayBuffer
+          const pemString = pem.replace('-----BEGIN PRIVATE KEY-----', '').replace('-----END PRIVATE KEY-----', '');
+          const binaryString = atob(pemString);
+          const bytes = new Uint8Array(binaryString.length);
+          for (let i = 0; i < binaryString.length; i++) {
+              bytes[i] = binaryString.charCodeAt(i);
+          }
+          const privateKeyData = bytes.buffer;
+  
+          // Import the private key
+          const privateKey = await crypto.subtle.importKey(
+              "pkcs8",
+              privateKeyData,
+              {
+                  name: "ECDSA",
+                  namedCurve: "P-256" // Assuming ECDSA with P-256 curve
+              },
+              true,
+              ["sign"]
+          );
+  
+          return privateKey;
+      } catch (error) {
+          console.error('Error importing private key:', error);
+      }
+  }
+
+  async function importPublicKey(pem) {
+    try {
+        // Convert the PEM string to ArrayBuffer
+        const pemString = pem.replace('-----BEGIN PUBLIC KEY-----', '').replace('-----END PUBLIC KEY-----', '');
+        const binaryString = atob(pemString);
+        const bytes = new Uint8Array(binaryString.length);
+        for (let i = 0; i < binaryString.length; i++) {
+            bytes[i] = binaryString.charCodeAt(i);
+        }
+        const publicKeyData = bytes.buffer;
+      
+        // Import the public key
+        const publicKey = await crypto.subtle.importKey(
+            "spki",
+            publicKeyData,
+            {
+                name: "ECDSA",
+                namedCurve: "P-256" // Assuming ECDSA with P-256 curve
+            },
+            true,
+            ["verify"]
+        );
+          
+        return publicKey;
+    } catch (error) {
+        console.error('Error importing public key:', error);
+    }
+  }
+
+    async function generateKeyPairUsingCryptoSubtle() {
       try {
           const keyPair = await window.crypto.subtle.generateKey(
               {
@@ -357,10 +423,19 @@ export default function Test() {
               ["sign", "verify"] // key usages
           );
   
-          return keyPair;
+          return keyPair.publicKey,keyPair.publicKey;
       } catch (err) {
           console.error("Error generating key pair:", err);
+          return null,null
       }
+    }
+
+    async function generateKeyPairUsingEC() {
+      const { KEYUTIL } = require('jsrsasign');
+
+      // Generate ECDSA key pair
+      const ecKeypair = KEYUTIL.generateKeypair("EC", "secp256r1");
+      return ecKeypair.pubKeyObj,ecKeypair.prvKeyObj
     }
 
     async function exportPublicKeyToPem(publicKey) {
@@ -383,37 +458,204 @@ export default function Test() {
       }
   }
 
-  function createHash(str, algorithm = 'sha256') {
-    return crypto.subtle.digest(algorithm, new TextEncoder().encode(str))
-        .then(buffer => {
-            const hashArray = Array.from(new Uint8Array(buffer));
-            return hashArray.map(byte => byte.toString(16).padStart(2, '0')).join('');
-        });
+  async function exportPrivateKeyAsPem(cryptoKey) {
+    // Export the key
+    const exportedKey = await crypto.subtle.exportKey('pkcs8', cryptoKey);
+
+    // Convert the exported key to PEM format
+    const exportedAsString = String.fromCharCode.apply(null, new Uint8Array(exportedKey));
+    const exportedAsBase64 = btoa(exportedAsString);
+    const pemExportedKey = `-----BEGIN PRIVATE KEY-----\n${exportedAsBase64}\n-----END PRIVATE KEY-----\n`;
+
+    return pemExportedKey;
+  }
+
+
+  function decodeBase64String(base64String) {
+    const base64Table = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+      // Prepare a map for reverse lookup
+      const decodeMap = {};
+      for (let i = 0; i < base64Table.length; i++) {
+          decodeMap[base64Table[i]] = i;
+      }
+      decodeMap['='] = 0;
+  
+      // Decode Base64 string
+      const data = new Uint8Array(base64String.length);
+      let j = 0;
+      for (let i = 0; i < base64String.length; i += 4) {
+          const b1 = decodeMap[base64String[i]];
+          const b2 = decodeMap[base64String[i + 1]];
+          const b3 = decodeMap[base64String[i + 2]];
+          const b4 = decodeMap[base64String[i + 3]];
+          data[j] = (b1 << 2) | (b2 >> 4);
+          j++;
+          if (base64String[i + 2] !== '=') {
+              data[j] = (b2 << 4) | (b3 >> 2);
+              j++;
+          }
+          if (base64String[i + 3] !== '=') {
+              data[j] = (b3 << 6) | b4;
+              j++;
+          }
+      }
+  
+      return data.slice(0, j);
+  }
+
+  async function hashByteArray(uint8Array) {
+    // Convert Uint8Array to ArrayBuffer
+    const buffer = uint8Array.buffer.slice(uint8Array.byteOffset, uint8Array.byteOffset + uint8Array.byteLength);
+  
+    // Use SubtleCrypto to create a hash
+    const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+  
+    // Convert the hash ArrayBuffer to Uint8Array
+    const hashUint8Array = new Uint8Array(hashBuffer);
+  
+    return hashUint8Array;
+  }
+
+  function encodeToString(src) {
+    const dst = new Uint8Array(src.length * 2); // Each byte will be represented by 2 characters in hexadecimal
+    for (let i = 0; i < src.length; i++) {
+      const byte = src[i];
+      dst[i * 2] = (byte >> 4) & 0xf; // High nibble
+      dst[i * 2 + 1] = byte & 0xf;     // Low nibble
+    }
+    return Array.from(dst)
+      .map(byte => byte.toString(16))
+      .join('');
   }
 
     // code to get the enrollmentID
     async function GetEnrollmentId(publicKey){
-      const pemPublicKey = await exportPublicKeyToPem(publicKey)
-      const enrollmentID = await createHash(pemPublicKey);
+      var pemPublicKey = await exportPublicKeyToPem(publicKey)
+      //pemPublicKey = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEgHReA86TS799ubM3veXECSeMK5RQorYqrm/jAD6vnXhaDuqKhQkDLlRHrp3Z+usyqljvDGTT1IxafQW6qdvy/A==\n-----END PUBLIC KEY-----\n"
+      console.log("pemPublicKey",pemPublicKey)
+      //const pemPublicKeyBytes = decodeBase64String(pemPublicKey)
+      const encoder = new TextEncoder();
+      const pemPublicKeyBytes = encoder.encode(pemPublicKey);
+      console.log("pemPublicKeyBytes",pemPublicKeyBytes)
+      const hashedPemPublicKey = await hashByteArray(pemPublicKeyBytes)
+      console.log("hashedPemPublicByte",hashedPemPublicKey)
+      const initialEnrollmentId = encodeToString(hashedPemPublicKey)
+      console.log("initialEnrollmentId",initialEnrollmentId)
+      const enrollmentID = initialEnrollmentId.slice(-40);
+      console.log("enrollmentID",enrollmentID)
       return enrollmentID 
     }
 
-    function createCSR(privateKey, enrollmentId) {
+    function createCSR(enrollmentID ,privateKeyPem ,publicKeyPem){
       const jsrsasign = require('jsrsasign');
-        const csr = new jsrsasign.KJUR.asn1.csr.CSRInfo();
-    
-        csr.setSubjectByParam({
-            str: `/CN=${enrollmentId}/O=Your Organization/POSTALCODE=Your Postal Code/L=Your Locality/ST=Your Province/C=IN`
-        });
-      
-        csr.setSignatureAlgByParam({
-            'name': 'SHA256withECDSA' // 'SHA256withRSA'
-        });
-      
-        csr.sign(privateKey);
-      
-        return csr.getPEMString();
+      var csr = new jsrsasign.KJUR.asn1.csr.CertificationRequest({
+        subject: {str:`/CN=${enrollmentID}/O=Your Organization/postalCode=Your Postal Code/L=Your Locality/ST=Your Province/C=IN`},
+        sbjpubkey: publicKeyPem,
+        sigalg: "SHA256withECDSA",
+        sbjprvkey: privateKeyPem
+      });
+      var pem = csr.getPEM();
+      return pem
     }
+
+    // function createCSR(privateKey, enrollmentId) {
+    //   const jsrsasign = require('jsrsasign');
+    //     const csr = new jsrsasign.KJUR.asn1.csr.CSRInfo();
+    
+    //     csr.setSubjectByParam({
+    //         str: `/CN=${enrollmentId}/O=Your Organization/POSTALCODE=Your Postal Code/L=Your Locality/ST=Your Province/C=IN`
+    //     });
+      
+    //     csr.setSignatureAlgByParam({
+    //         'name': 'SHA256withECDSA' // 'SHA256withRSA'
+    //     });
+      
+    //     csr.sign(privateKey);
+
+    //     const csrPemString = csr.getPEMString();
+    //     console.log("csrPemString",csrPemString)
+      
+    //     return csrPemString;
+    // }
+
+// function createCSR(privateKey, enrollmentId) {
+//   const forge = require('node-forge');
+//     const csr = forge.pki.createCertificationRequest();
+//     //csr.publicKey = forge.pki.publicKeyToPem(privateKey.publicKey);
+//     //console.log("csr.publicKey",csr.publicKey)
+//     csr.setSubject([{
+//         name: 'commonName',
+//         value: enrollmentId
+//     }, {
+//         name: 'organizationName',
+//         value: 'Your Organization'
+//     }, {
+//         name: 'localityName',
+//         value: 'Your Locality'
+//     }, {
+//         name: 'stateOrProvinceName',
+//         value: 'Your Province'
+//     }, {
+//         name: 'countryName',
+//         value: 'IN'
+//     }]);
+
+//     csr.sign(privateKey);
+
+//     return forge.pki.certificationRequestToPem(csr);
+// }
+
+// async function createCSR (enrollmentID,privateKey,publicKey) {
+//   var subj = 
+//   { 
+//     commonName:enrollmentID,
+//     organizationName: "Your Organization",
+//     localityName : "Your Locality",
+//     stateOrProvinceName:"Your Province",
+//     countryName :"IN" 
+//   }
+//   const pkcs10 = new CertificationRequest();
+//   pkcs10.version = 0;
+//   // list of OID reference: http://oidref.com/2.5.4
+//   if (subj.country) {
+//       pkcs10.subject.typesAndValues.push(new AttributeTypeAndValue({
+//           type: "2.5.4.6", // countryName
+//           value: new asn1js.PrintableString({ value: subj.countryName })
+//       }));
+//   }
+//   if (subj.state) {
+//       pkcs10.subject.typesAndValues.push(new AttributeTypeAndValue({
+//           type: "2.5.4.8", // stateOrProvinceName
+//           value: new asn1js.Utf8String({ value: subj.stateOrProvinceName })
+//       }));
+//   }
+//   if (subj.city) {
+//       pkcs10.subject.typesAndValues.push(new AttributeTypeAndValue({
+//           type: "2.5.4.7", // locality
+//           value: new asn1js.Utf8String({ value: subj.localityName })
+//       }));
+//   }
+//   if (subj.organization) {
+//       pkcs10.subject.typesAndValues.push(new AttributeTypeAndValue({
+//           type: "2.5.4.10", // organizationName
+//           value: new asn1js.Utf8String({ value: subj.organizationName })
+//       }));
+//   }
+//   pkcs10.subject.typesAndValues.push(new AttributeTypeAndValue({
+//       type: "2.5.4.3", // commonName
+//       value: new asn1js.Utf8String({ value: subj.commonName })
+//   }));
+
+//   // add attributes to make CSR valid
+//   // Attributes must be "a0:00" if empty
+//   pkcs10.attributes = [];
+
+//   await pkcs10.subjectPublicKeyInfo.importKey(publicKey);
+//   // signing final PKCS#10 request
+//   await pkcs10.sign(privateKey,"SHA-256");
+
+//   return pkcs10.toSchema().toBER(false);
+// }
 
     async function RegisterKeys(privateKey,publicKey,enrollmentID,Csr){
       class WordEncryptor {
@@ -553,18 +795,56 @@ export default function Test() {
       }
   }
 
-    const keyPair = await generateKeyPair();
-    const privateKey = keyPair.privateKey
-    const publicKey = keyPair.publicKey
-    console.log("privateKey",privateKey,"publicKey",publicKey)
+    // var publicKey,privateKey = await generateKeyPairUsingEC();
+    // console.log("privateKey",privateKey,"publicKey",privateKey.pubKeyObj)
 
-    const enrollmentID = await GetEnrollmentId(publicKey)
+    const privateKeyString = `-----BEGIN PRIVATE KEY-----
+    MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg7oQmvDCC5h4sj2rm
+    Ceq7g9duFUPh61eqRIOYeJysUCKhRANCAARexsoGOKGhujynoQNpMTt8Lokv+/9W
+    AtEenC6Tck7biF9SuZGfSZf/S5/8G6kUY0innf5z59hRbdsfbGgtTSX0
+    -----END PRIVATE KEY-----`;
+    const publicKeyString = `-----BEGIN PUBLIC KEY-----
+    MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXsbKBjihobo8p6EDaTE7fC6JL/v/
+    VgLRHpwuk3JO24hfUrmRn0mX/0uf/BupFGNIp53+c+fYUW3bH2xoLU0l9A==
+    -----END PUBLIC KEY-----`;
+    console.log("privateKeyString",privateKeyString)
+    console.log("publicKeyString",publicKeyString)
+    const { KEYUTIL } = require('jsrsasign');
+    var publicKeyEC = KEYUTIL.getKey(publicKeyString);
+    var privateKeyEC = KEYUTIL.getKey(privateKeyString);
+    console.log("privateKeyEC",privateKeyEC,"publicKeyEC",publicKeyEC)
+    const privateKeyCrypto = await importPrivateKey(privateKeyString)
+    .catch(error => {
+        console.error('Error:', error);
+    });
+    if (privateKeyCrypto==null){
+      return 
+    }
+    console.log('privateKeyCrypto:', privateKeyCrypto);
+
+    const publicKeyCrypto = await importPublicKey(publicKeyString)
+    .catch(error => {
+        console.error('Error:', error);
+    });
+    if (publicKeyCrypto==null){
+      return 
+    }
+    console.log('publicKeyCrypto:', publicKeyCrypto);
+
+    var pemPublicKey = await exportPublicKeyToPem(publicKeyCrypto)
+    //pemPublicKey = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEp+Fkmt+j46hat0Z1DNHtMDE/R5k/\nqjdOHsOQVKyPeslupuC7p/cgsfk69gnUGm8tzWa0OyIfCoswF85oH/iLEA==\n-----END PUBLIC KEY-----\n"
+    console.log("pemPublicKey",pemPublicKey)
+    var pemPrivateKey = await exportPrivateKeyAsPem(privateKeyCrypto)
+    //pemPublicKey = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEp+Fkmt+j46hat0Z1DNHtMDE/R5k/\nqjdOHsOQVKyPeslupuC7p/cgsfk69gnUGm8tzWa0OyIfCoswF85oH/iLEA==\n-----END PUBLIC KEY-----\n"
+    console.log("pemPrivateKey",pemPrivateKey)
+
+    const enrollmentID = await GetEnrollmentId(publicKeyCrypto)
     console.log("enrollmentId",enrollmentID)
 
-    const Csr = createCSR(privateKey,enrollmentID)
-    console.log("enrollmentId",enrollmentID)
+    const csr = createCSR(enrollmentID,pemPrivateKey,pemPublicKey)
+    console.log("csr",csr)
     
-    const cert = await RegisterKeys(privateKey,publicKey,enrollmentID,Csr)
+    const cert = await RegisterKeys(privateKeyCrypto,publicKeyCrypto,enrollmentID,csr)
     console.log("cert",cert)
 
   }
