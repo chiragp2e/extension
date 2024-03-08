@@ -32,23 +32,16 @@ export default function Test() {
     const TlsCert = "-----BEGIN CERTIFICATE-----\nMIICnjCCAkSgAwIBAgIUDJf8QbWwq5fGohRz62pPsn8l940wCgYIKoZIzj0EAwIwgZ8xCzAJBgNVBAYTAklOMRYwFAYDVQQIEw1VdHRhciBQcmFkZXNoMS8wLQYDVQQHEyY3dGggRmxvb3IgRkMtMTkgU2VjLTE2QSBGaWxtQ2l0eSBOb2lkYTEaMBgGA1UEChMRUDJFIFBybyBQdnQuIEx0ZC4xEzARBgNVBAsTCkthbHB0YW50cmExFjAUBgNVBAMMDXAyZXByb19UTFNfQ0EwHhcNMjMwNjA4MDcwMjAwWhcNMzgwNjA0MDcwMjAwWjCBnzELMAkGA1UEBhMCSU4xFjAUBgNVBAgTDVV0dGFyIFByYWRlc2gxLzAtBgNVBAcTJjd0aCBGbG9vciBGQy0xOSBTZWMtMTZBIEZpbG1DaXR5IE5vaWRhMRowGAYDVQQKExFQMkUgUHJvIFB2dC4gTHRkLjETMBEGA1UECxMKS2FscHRhbnRyYTEWMBQGA1UEAwwNcDJlcHJvX1RMU19DQTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABESPX7TPPMTwVcNFEx1Y8O/2idy/XKxDBGUdBSN/neOXJd8RY+ye8PZ7lTheba69hU9yTl3qAqrark8zugR1wXqjXDBaMA4GA1UdDwEB/wQEAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEBMB0GA1UdDgQWBBRlJmtz1h9vCPVxHgCfAJZ85z4UvDAVBgNVHREEDjAMhwR/AAABhwSd9WqoMAoGCCqGSM49BAMCA0gAMEUCIQCxXMzQ7/ynHfLARqMNheHIJ4sNV2g3fS6GOUKxlQmm6wIgHKRq4T03+CYwtwJViVuf0SfIKEN1biu2in1mGhxhuoQ=\n-----END CERTIFICATE-----"
 
     // info that is stored in extension 
-    const Cert = "-----BEGIN CERTIFICATE-----\nMIIDRDCCAuugAwIBAgIUKQwRsFdhGW6DA3L/7OX5Piwc3PcwCgYIKoZIzj0EAwIw\ngZcxCzAJBgNVBAYTAklOMRYwFAYDVQQIEw1VdHRhciBQcmFkZXNoMS8wLQYDVQQH\nEyY3dGggRmxvb3IgRkMtMTkgU2VjLTE2QSBGaWxtQ2l0eSBOb2lkYTEaMBgGA1UE\nChMRUDJFIFBybyBQdnQuIEx0ZC4xDzANBgNVBAsTBmNsaWVudDESMBAGA1UEAxMJ\naW50LWFkbWluMB4XDTIzMDYwODA3MDMwMFoXDTI1MDExMzE1NTYwMFowgbwxCzAJ\nBgNVBAYTAklOMRYwFAYDVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3Vy\nIExvY2FsaXR5MRowGAYDVQQKExFZb3VyIE9yZ2FuaXphdGlvbjEuMA0GA1UECxMG\nY2xpZW50MA0GA1UECxMGcDJlcHJvMA4GA1UECxMHY2xpZW50czExMC8GA1UEAxMo\nY2JkNjNhYTA0NzU3YWZlNWJiN2Y4Mjk4OGRmNjAwNTZiZDg0YzNhODBZMBMGByqG\nSM49AgEGCCqGSM49AwEHA0IABF7GygY4oaG6PKehA2kxO3wuiS/7/1YC0R6cLpNy\nTtuIX1K5kZ9Jl/9Ln/wbqRRjSKed/nPn2FFt2x9saC1NJfSjge0wgeowDgYDVR0P\nAQH/BAQDAgeAMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFHHih06ZZxDJwRM3IZJ7\n+gL28oF8MB8GA1UdIwQYMBaAFEKdpKZZaCajnc2cSWofZixM0mxsMIGJBggqAwQF\nBgcIAQR9eyJhdHRycyI6eyJoZi5BZmZpbGlhdGlvbiI6InAyZXByby5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiY2JkNjNhYTA0NzU3YWZlNWJiN2Y4Mjk4OGRm\nNjAwNTZiZDg0YzNhOCIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nRwAwRAIgN07P3hlXp6u0cCxeIKI59/Qi/CreuZzxKSMEGE2cqgoCIAhdEldikAJO\nNIbQAVdJUVoWweH3mbxEtrV5aWxQczpL\n-----END CERTIFICATE-----\n"
-    const privateKeyString = `-----BEGIN PRIVATE KEY-----
-    MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg7oQmvDCC5h4sj2rm
-    Ceq7g9duFUPh61eqRIOYeJysUCKhRANCAARexsoGOKGhujynoQNpMTt8Lokv+/9W
-    AtEenC6Tck7biF9SuZGfSZf/S5/8G6kUY0innf5z59hRbdsfbGgtTSX0
-    -----END PRIVATE KEY-----`;
-    const publicKeyString = `-----BEGIN PUBLIC KEY-----
-    MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXsbKBjihobo8p6EDaTE7fC6JL/v/
-    VgLRHpwuk3JO24hfUrmRn0mX/0uf/BupFGNIp53+c+fYUW3bH2xoLU0l9A==
-    -----END PUBLIC KEY-----`;
+    const Cert = "-----BEGIN CERTIFICATE-----\nMIIDRTCCAuugAwIBAgIUHt1BaQVCXUsGszh3T43Jp4acuSkwCgYIKoZIzj0EAwIw\ngZcxCzAJBgNVBAYTAklOMRYwFAYDVQQIEw1VdHRhciBQcmFkZXNoMS8wLQYDVQQH\nEyY3dGggRmxvb3IgRkMtMTkgU2VjLTE2QSBGaWxtQ2l0eSBOb2lkYTEaMBgGA1UE\nChMRUDJFIFBybyBQdnQuIEx0ZC4xDzANBgNVBAsTBmNsaWVudDESMBAGA1UEAxMJ\naW50LWFkbWluMB4XDTIzMDYwODA3MDMwMFoXDTI1MDMwODA0MzcwMFowgbwxCzAJ\nBgNVBAYTAklOMRYwFAYDVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3Vy\nIExvY2FsaXR5MRowGAYDVQQKExFZb3VyIE9yZ2FuaXphdGlvbjEuMA0GA1UECxMG\nY2xpZW50MA0GA1UECxMGcDJlcHJvMA4GA1UECxMHY2xpZW50czExMC8GA1UEAxMo\nNDNlYmMxNTZmMGJiM2NlMWNmYzU0MDBhNDM1YTU1OTRlNDQyMmRkMTBZMBMGByqG\nSM49AgEGCCqGSM49AwEHA0IABLjS3KpTnu3B+HUeRoy6kYxWdNc+OhcQUAa2IkCN\nRidhA07lnNUzspnmOl1xOnA1F2uPFOpYgoK71/ABISy+Q7ijge0wgeowDgYDVR0P\nAQH/BAQDAgeAMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFASbdgVGt3sKtP055u1S\nsUx2HUWWMB8GA1UdIwQYMBaAFEKdpKZZaCajnc2cSWofZixM0mxsMIGJBggqAwQF\nBgcIAQR9eyJhdHRycyI6eyJoZi5BZmZpbGlhdGlvbiI6InAyZXByby5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiNDNlYmMxNTZmMGJiM2NlMWNmYzU0MDBhNDM1\nYTU1OTRlNDQyMmRkMSIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAJjbUpDL3dJyShv8RlBJdQpcpIgfGusa6kYc2S/724WGAiBuDZ49VcFk\n62CXzmdWCfVVRA9rPtehqBpPTCWHZRI6iQ==\n-----END CERTIFICATE-----\n"
+    const privateKeyString = "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgHQi0by3J2eYLiP5+el4rDX1/jLvSg6Cjpso8QQFahs6hRANCAAS40tyqU57twfh1HkaMupGMVnTXPjoXEFAGtiJAjUYnYQNO5ZzVM7KZ5jpdcTpwNRdrjxTqWIKCu9fwASEsvkO4\n-----END PRIVATE KEY-----";
+    const publicKeyString = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEuNLcqlOe7cH4dR5GjLqRjFZ01z46FxBQBrYiQI1GJ2EDTuWc1TOymeY6XXE6cDUXa48U6liCgrvX8AEhLL5DuA==\n-----END PUBLIC KEY-----";
 
     //info that is provided by Dapp user
     const ChannelName = "kalptantra"
     const ChainCodeName = "myipr"
     const TransactionName = "CreateNIU"
-    const assetValue = 'Assetgaurav120'
-    const transactionParams =["{\"id\":\"" + assetValue + "\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"" + assetValue + "\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"] 
+    const assetValue = 'Assetgaurav121'
+    const transactionParams =["{\"id\":\"" + assetValue + "\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"" + assetValue + "\",\"uri\":\"12345678914\",\"account\":[\"43ebc156f0bb3ce1cfc5400a435a5594e4422dd1\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"] 
     // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
     // if (transactionParams[0]==dummyTransactionParams[0]){
     //   console.log("gaurav transaction param are proper")
@@ -423,7 +416,7 @@ export default function Test() {
               ["sign", "verify"] // key usages
           );
   
-          return keyPair.publicKey,keyPair.publicKey;
+          return keyPair;
       } catch (err) {
           console.error("Error generating key pair:", err);
           return null,null
@@ -795,41 +788,43 @@ export default function Test() {
       }
   }
 
-    // var publicKey,privateKey = await generateKeyPairUsingEC();
-    // console.log("privateKey",privateKey,"publicKey",privateKey.pubKeyObj)
+    const keyPair = await generateKeyPairUsingCryptoSubtle();
+    console.log("gaurav privateKeyCrypto",keyPair.privateKey,"publicKeyCrypto",keyPair.publicKey)
+    const privateKeyCrypto = keyPair.privateKey
+    const publicKeyCrypto = keyPair.publicKey
 
-    const privateKeyString = `-----BEGIN PRIVATE KEY-----
-    MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg7oQmvDCC5h4sj2rm
-    Ceq7g9duFUPh61eqRIOYeJysUCKhRANCAARexsoGOKGhujynoQNpMTt8Lokv+/9W
-    AtEenC6Tck7biF9SuZGfSZf/S5/8G6kUY0innf5z59hRbdsfbGgtTSX0
-    -----END PRIVATE KEY-----`;
-    const publicKeyString = `-----BEGIN PUBLIC KEY-----
-    MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXsbKBjihobo8p6EDaTE7fC6JL/v/
-    VgLRHpwuk3JO24hfUrmRn0mX/0uf/BupFGNIp53+c+fYUW3bH2xoLU0l9A==
-    -----END PUBLIC KEY-----`;
-    console.log("privateKeyString",privateKeyString)
-    console.log("publicKeyString",publicKeyString)
-    const { KEYUTIL } = require('jsrsasign');
-    var publicKeyEC = KEYUTIL.getKey(publicKeyString);
-    var privateKeyEC = KEYUTIL.getKey(privateKeyString);
-    console.log("privateKeyEC",privateKeyEC,"publicKeyEC",publicKeyEC)
-    const privateKeyCrypto = await importPrivateKey(privateKeyString)
-    .catch(error => {
-        console.error('Error:', error);
-    });
-    if (privateKeyCrypto==null){
-      return 
-    }
-    console.log('privateKeyCrypto:', privateKeyCrypto);
+    // const privateKeyString = `-----BEGIN PRIVATE KEY-----
+    // MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg7oQmvDCC5h4sj2rm
+    // Ceq7g9duFUPh61eqRIOYeJysUCKhRANCAARexsoGOKGhujynoQNpMTt8Lokv+/9W
+    // AtEenC6Tck7biF9SuZGfSZf/S5/8G6kUY0innf5z59hRbdsfbGgtTSX0
+    // -----END PRIVATE KEY-----`;
+    // const publicKeyString = `-----BEGIN PUBLIC KEY-----
+    // MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXsbKBjihobo8p6EDaTE7fC6JL/v/
+    // VgLRHpwuk3JO24hfUrmRn0mX/0uf/BupFGNIp53+c+fYUW3bH2xoLU0l9A==
+    // -----END PUBLIC KEY-----`;
+    // console.log("privateKeyString",privateKeyString)
+    // console.log("publicKeyString",publicKeyString)
+    // const { KEYUTIL } = require('jsrsasign');
+    // var publicKeyEC = KEYUTIL.getKey(publicKeyString);
+    // var privateKeyEC = KEYUTIL.getKey(privateKeyString);
+    // console.log("privateKeyEC",privateKeyEC,"publicKeyEC",publicKeyEC)
+    // const privateKeyCrypto = await importPrivateKey(privateKeyString)
+    // .catch(error => {
+    //     console.error('Error:', error);
+    // });
+    // if (privateKeyCrypto==null){
+    //   return 
+    // }
+    // console.log('privateKeyCrypto:', privateKeyCrypto);
 
-    const publicKeyCrypto = await importPublicKey(publicKeyString)
-    .catch(error => {
-        console.error('Error:', error);
-    });
-    if (publicKeyCrypto==null){
-      return 
-    }
-    console.log('publicKeyCrypto:', publicKeyCrypto);
+    // const publicKeyCrypto = await importPublicKey(publicKeyString)
+    // .catch(error => {
+    //     console.error('Error:', error);
+    // });
+    // if (publicKeyCrypto==null){
+    //   return 
+    // }
+    // console.log('publicKeyCrypto:', publicKeyCrypto);
 
     var pemPublicKey = await exportPublicKeyToPem(publicKeyCrypto)
     //pemPublicKey = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEp+Fkmt+j46hat0Z1DNHtMDE/R5k/\nqjdOHsOQVKyPeslupuC7p/cgsfk69gnUGm8tzWa0OyIfCoswF85oH/iLEA==\n-----END PUBLIC KEY-----\n"
