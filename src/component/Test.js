@@ -45,7 +45,7 @@ export default function Test() {
     const ChannelName = "kalptantra"
     const ChainCodeName = "myipr"
     const TransactionName = "CreateNIU"
-    const assetValue = 'Assetgaurav123'
+    const assetValue = 'Assetgaurav127'
     const transactionParams =["{\"id\":\"" + assetValue + "\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"" + assetValue + "\",\"uri\":\"12345678914\",\"account\":[\""+ enrollmentID + "\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"] 
     // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
     // if (transactionParams[0]==dummyTransactionParams[0]){
@@ -306,6 +306,7 @@ export default function Test() {
       signatureHex:signatureHex,
       originalProposalBytes:proposalData,
     }
+    console.log("signedProposal",signedProposal)
     const endorseData = await restCall(endorsementUrl,signedProposal).catch(error => {console.error('Error fetching data:', error,error.stack);})
     if (endorseData == null){
       return 
@@ -328,6 +329,7 @@ export default function Test() {
       signatureHex:signatureHex,
       originalTransactionBytes:endorseData,
     }
+    console.log("signedEndorsedProposal",signedEndorsedProposal)
     const commitData = await restCall(submitUrl,signedEndorsedProposal).catch(error => {console.error('Error fetching data:', error,error.stack);})
     if (commitData == null){
       return 
@@ -349,6 +351,7 @@ export default function Test() {
       signatureHex:signatureHex,
       originalCommitBytes:commitData,
     }
+    console.log("signedCommitProposal",signedCommitProposal)
     const statusData = await restCall(commitSubmitUrl,signedCommitProposal).catch(error => {console.error('Error fetching data:', error,error.stack);})
     if (statusData == null){
       return 
