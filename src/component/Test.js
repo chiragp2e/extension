@@ -45,7 +45,7 @@ export default function Test() {
     const ChannelName = "kalptantra"
     const ChainCodeName = "myipr"
     const TransactionName = "CreateNIU"
-    const assetValue = 'Assetgaurav127'
+    const assetValue = 'Assetgaurav128'
     const transactionParams =["{\"id\":\"" + assetValue + "\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"" + assetValue + "\",\"uri\":\"12345678914\",\"account\":[\""+ enrollmentID + "\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"] 
     // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
     // if (transactionParams[0]==dummyTransactionParams[0]){
@@ -62,12 +62,12 @@ export default function Test() {
     const TransactionType = "submit"
 
     const transaction = {
-      mspId: MspId,
-      peerEndpoint: PeerEndpoint,
-      gatewayPeer: GatewayPeer,
-      serverTlsCert:ServerTlsCert,
-      serverTlsKey:ServerTlsKey,
-      tlsCert:TlsCert,
+      // mspId: MspId,
+      // peerEndpoint: PeerEndpoint,
+      // gatewayPeer: GatewayPeer,
+      // serverTlsCert:ServerTlsCert,
+      // serverTlsKey:ServerTlsKey,
+      // tlsCert:TlsCert,
       cert:Cert,
       channelName:ChannelName,
       chainCodeName: ChainCodeName,
@@ -860,6 +860,44 @@ export default function Test() {
 
   }
 
+  const handleClickCreateKyc = async () => {
+    async function restCall(url,message){
+      try {
+        console.log(`url ${url} message ${message}`);
+        const response = await fetch(url,{
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json'  },
+          body: JSON.stringify(message), 
+        });
+        console.log('response.status',response.status)
+        if (!response.ok){
+          return null
+        }
+        const responseData = response.json();
+        return responseData
+      }catch(error){
+        console.error('Error fetching data:', error , error.stack);
+      }
+    }
+
+    const domainName = 'http://localhost:4000/transaction'
+    const kycUrl = domainName + '/kyc';
+
+    const kycData = {
+      invokerid:"73982BCA66ABBEC0B57D5C552907D0A8F78EEC34",
+      userid:"976851356ab0322006b220bfc407ceb0e1fe9096",
+      kycid:"976851356ab0322006b220bfc407ceb0e1fe9096",
+      kychash:"14c5637b314270119c34b84bde543e70",
+    }
+
+    var kycResponse = await restCall(kycUrl,kycData).catch(error => {console.error('Error fetching data:', error,error.stack);})
+    if (kycResponse==null){
+      console.log("unable to fetch kyc info")
+    }
+
+
+  }
+
   // Fetch data on component mount (optional)
   useEffect(() => {
     //handleClick(); // If you want to automatically fetch data on mount
@@ -869,6 +907,7 @@ export default function Test() {
     <div>
       <button onClick={handleClick}>Fetch Data!</button>
       <button onClick={handleClickCreateKeys}>Create and Register keys</button>
+      <button onClick={handleClickCreateKyc}>Create Kyc</button>
       <p>{responseData}</p>
     </div>
   );
