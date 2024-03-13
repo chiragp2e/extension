@@ -45,7 +45,7 @@ export default function Test() {
     const ChannelName = "kalptantra"
     const ChainCodeName = "myipr"
     const TransactionName = "CreateNIU"
-    const assetValue = 'Assetgaurav130'
+    const assetValue = 'Assetgaurav135'
     const transactionParams =["{\"id\":\"" + assetValue + "\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"" + assetValue + "\",\"uri\":\"12345678914\",\"account\":[\""+ enrollmentID + "\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"] 
     // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
     // if (transactionParams[0]==dummyTransactionParams[0]){
@@ -81,12 +81,13 @@ export default function Test() {
           headers: { 'Content-Type': 'application/json'  },
           body: JSON.stringify(message), 
         });
-        console.log('response.status',response.status)
+        const responseData = await response.json();
+        console.log('responseData',responseData)
         if (!response.ok){
-          return null
+          return [null,responseData.error]
+        }else{
+          return [responseData,null]
         }
-        const responseData = response.json();
-        return responseData
       }catch(error){
         console.error('Error fetching data:', error , error.stack);
       }
@@ -274,9 +275,9 @@ export default function Test() {
     }
     console.log('publicKey:', publicKey);
 
-    const proposalData = await restCall(proposalUrl,transaction).catch(error => {console.error('Error fetching data:', error,error.stack);})
-    if (proposalData == null){
-      return 
+    var [proposalData,err] = await restCall(proposalUrl,transaction).catch(error => {console.error('Error fetching data:', error,error.stack);})
+    if (err != null){
+      return err
     }
     console.log(`proposalData `, proposalData.toString());
     var sigr = ""
@@ -303,9 +304,10 @@ export default function Test() {
       originalProposalBytes:proposalData,
     }
     console.log("signedProposal",signedProposal)
-    const endorseData = await restCall(endorsementUrl,signedProposal).catch(error => {console.error('Error fetching data:', error,error.stack);})
-    if (endorseData == null){
-      return 
+    var endorseData;
+    [endorseData,err] = await restCall(endorsementUrl,signedProposal).catch(error => {console.error('Error fetching data:', error,error.stack);})
+    if (err != null){
+      return err
     }
     console.log(`endorseData ${endorseData}`);
 
@@ -326,9 +328,10 @@ export default function Test() {
       originalTransactionBytes:endorseData,
     }
     console.log("signedEndorsedProposal",signedEndorsedProposal)
-    const commitData = await restCall(submitUrl,signedEndorsedProposal).catch(error => {console.error('Error fetching data:', error,error.stack);})
-    if (commitData == null){
-      return 
+    var commitData
+    [commitData,err] = await restCall(submitUrl,signedEndorsedProposal).catch(error => {console.error('Error fetching data:', error,error.stack);})
+    if (err != null){
+      return err
     }
     console.log(`commitData ${commitData}`);
 
@@ -348,9 +351,10 @@ export default function Test() {
       originalCommitBytes:commitData,
     }
     console.log("signedCommitProposal",signedCommitProposal)
-    const statusData = await restCall(commitSubmitUrl,signedCommitProposal).catch(error => {console.error('Error fetching data:', error,error.stack);})
-    if (statusData == null){
-      return 
+    var statusData
+    [statusData,err] = await restCall(commitSubmitUrl,signedCommitProposal).catch(error => {console.error('Error fetching data:', error,error.stack);})
+    if (err != null){
+      return err
     }
     console.log(`statusData ${statusData}`);
   };
@@ -866,12 +870,13 @@ export default function Test() {
           headers: { 'Content-Type': 'application/json'  },
           body: JSON.stringify(message), 
         });
-        console.log('response.status',response.status)
+        const responseData = await response.json();
+        console.log('responseData',responseData)
         if (!response.ok){
-          return null
+          return [null,responseData.error]
+        }else{
+          return [responseData,null]
         }
-        const responseData = response.json();
-        return responseData
       }catch(error){
         console.error('Error fetching data:', error , error.stack);
       }
@@ -882,14 +887,16 @@ export default function Test() {
 
     const kycData = {
       invokerid:"73982BCA66ABBEC0B57D5C552907D0A8F78EEC34",
-      userid:"54131f507af8d1d30794a0144b9c67b7017d228c",
-      kycid:"54131f507af8d1d30794a0144b9c67b7017d228c",
+      userid:"524c16e237a8ec0f2dc67016443e91549b9f0bba",
+      kycid:"524c16e237a8ec0f2dc67016443e91549b9f0bba",
       kychash:"14c5637b314270119c34b84bde543e70",
     }
 
-    var kycResponse = await restCall(kycUrl,kycData).catch(error => {console.error('Error fetching data:', error,error.stack);})
-    if (kycResponse==null){
-      console.log("unable to fetch kyc info")
+    var [kycResponse,error] = await restCall(kycUrl,kycData).catch(error => {console.error('Error fetching data:', error,error.stack);})
+    if (error!=null){
+      console.log("unable to fetch kyc info",error)
+    }else{
+      console.log("successfully created kyc",kycResponse)
     }
 
 
