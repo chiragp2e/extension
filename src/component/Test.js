@@ -45,7 +45,7 @@ export default function Test() {
     const ChannelName = "kalptantra"
     const ChainCodeName = "myipr"
     const TransactionName = "CreateNIU"
-    const assetValue = 'Assetgaurav148'
+    const assetValue = 'Assetgaurav609'
     const transactionParams =["{\"id\":\"" + assetValue + "\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"" + assetValue + "\",\"uri\":\"12345678914\",\"account\":[\""+ enrollmentID + "\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"] 
     // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
     // if (transactionParams[0]==dummyTransactionParams[0]){
@@ -358,6 +358,290 @@ export default function Test() {
       return err
     }
     console.log(`statusData ${statusData}`);
+  };
+
+  const handleClickEvaluate = async () => {
+    const domainName = 'http://localhost:4000/transaction'
+    const proposalUrl = domainName + '/proposalbytes';
+    const evaluateUrl = domainName + '/evaluate';
+    const submitUrl = domainName + '/result';  
+    const commitSubmitUrl = domainName + '/commit';
+
+    const privateKeyString = localStorage.getItem('pemPrivateKey');
+    const publicKeyString = localStorage.getItem('pemPublicKey');
+    const enrollmentID = localStorage.getItem('enrollmentID');
+    const Cert = localStorage.getItem('cert');
+
+    //info that is provided by Dapp user
+    const ChannelName = "kalptantra"
+    const ChainCodeName = "myipr"
+    const TransactionName = "IsMinted"
+    const assetValue = 'Assetgaurav604'
+    const transactionParams =["Assetgaurav604","ASSET-MYIPR"] 
+    // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
+    // if (transactionParams[0]==dummyTransactionParams[0]){
+    //   console.log("gaurav transaction param are proper")
+    // }
+    console.log("enrollmentID",enrollmentID)
+    console.log("transactionParams",transactionParams)
+    console.log("privateKeyString",privateKeyString)
+    console.log("publicKeyString",publicKeyString)
+    console.log("Cert",Cert)
+
+    const transaction = {
+      // mspId: MspId,
+      // peerEndpoint: PeerEndpoint,
+      // gatewayPeer: GatewayPeer,
+      // serverTlsCert:ServerTlsCert,
+      // serverTlsKey:ServerTlsKey,
+      // tlsCert:TlsCert,
+      enrollmentID:enrollmentID,
+      cert:Cert,
+      channelName:ChannelName,
+      chainCodeName: ChainCodeName,
+      transactionName: TransactionName,
+      transactionParams:transactionParams,
+    };
+
+    console.log(`transaction ${JSON.stringify(transaction)}`);
+
+    async function restCall(url,message){
+      try {
+        console.log(`url ${url} message ${message}`);
+        const response = await fetch(url,{
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json'  },
+          body: JSON.stringify(message), 
+        });
+        const responseData = await response.json();
+        console.log('responseData',responseData)
+        if (!response.ok){
+          return [null,responseData.error]
+        }else{
+          return [responseData,null]
+        }
+      }catch(error){
+        console.error('Error fetching data:', error , error.stack);
+      }
+    }
+
+    async function importPrivateKey(pem) {
+      try {
+          // Convert the PEM string to ArrayBuffer
+          const pemString = pem.replace('-----BEGIN PRIVATE KEY-----', '').replace('-----END PRIVATE KEY-----', '');
+          const binaryString = atob(pemString);
+          const bytes = new Uint8Array(binaryString.length);
+          for (let i = 0; i < binaryString.length; i++) {
+              bytes[i] = binaryString.charCodeAt(i);
+          }
+          const privateKeyData = bytes.buffer;
+  
+          // Import the private key
+          const privateKey = await crypto.subtle.importKey(
+              "pkcs8",
+              privateKeyData,
+              {
+                  name: "ECDSA",
+                  namedCurve: "P-256" // Assuming ECDSA with P-256 curve
+              },
+              true,
+              ["sign"]
+          );
+  
+          return privateKey;
+      } catch (error) {
+          console.error('Error importing private key:', error);
+      }
+  }
+
+  async function importPublicKey(pem) {
+    try {
+        // Convert the PEM string to ArrayBuffer
+        const pemString = pem.replace('-----BEGIN PUBLIC KEY-----', '').replace('-----END PUBLIC KEY-----', '');
+        const binaryString = atob(pemString);
+        const bytes = new Uint8Array(binaryString.length);
+        for (let i = 0; i < binaryString.length; i++) {
+            bytes[i] = binaryString.charCodeAt(i);
+        }
+        const publicKeyData = bytes.buffer;
+      
+        // Import the public key
+        const publicKey = await crypto.subtle.importKey(
+            "spki",
+            publicKeyData,
+            {
+                name: "ECDSA",
+                namedCurve: "P-256" // Assuming ECDSA with P-256 curve
+            },
+            true,
+            ["verify"]
+        );
+          
+        return publicKey;
+    } catch (error) {
+        console.error('Error importing public key:', error);
+    }
+  }
+
+  async function exportPrivateKeyAsPem(cryptoKey) {
+    // Export the key
+    const exportedKey = await crypto.subtle.exportKey('pkcs8', cryptoKey);
+
+    // Convert the exported key to PEM format
+    const exportedAsString = String.fromCharCode.apply(null, new Uint8Array(exportedKey));
+    const exportedAsBase64 = btoa(exportedAsString);
+    const pemExportedKey = `-----BEGIN PRIVATE KEY-----\n${exportedAsBase64}\n-----END PRIVATE KEY-----\n`;
+
+    return pemExportedKey;
+  }
+
+
+  function decodeBase64String(base64String) {
+    const base64Table = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+      // Prepare a map for reverse lookup
+      const decodeMap = {};
+      for (let i = 0; i < base64Table.length; i++) {
+          decodeMap[base64Table[i]] = i;
+      }
+      decodeMap['='] = 0;
+  
+      // Decode Base64 string
+      const data = new Uint8Array(base64String.length);
+      let j = 0;
+      for (let i = 0; i < base64String.length; i += 4) {
+          const b1 = decodeMap[base64String[i]];
+          const b2 = decodeMap[base64String[i + 1]];
+          const b3 = decodeMap[base64String[i + 2]];
+          const b4 = decodeMap[base64String[i + 3]];
+          data[j] = (b1 << 2) | (b2 >> 4);
+          j++;
+          if (base64String[i + 2] !== '=') {
+              data[j] = (b2 << 4) | (b3 >> 2);
+              j++;
+          }
+          if (base64String[i + 3] !== '=') {
+              data[j] = (b3 << 6) | b4;
+              j++;
+          }
+      }
+  
+      return data.slice(0, j);
+  }
+
+  async function hashByteArray(uint8Array) {
+    // Convert Uint8Array to ArrayBuffer
+    const buffer = uint8Array.buffer.slice(uint8Array.byteOffset, uint8Array.byteOffset + uint8Array.byteLength);
+  
+    // Use SubtleCrypto to create a hash
+    const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+  
+    // Convert the hash ArrayBuffer to Uint8Array
+    const hashUint8Array = new Uint8Array(hashBuffer);
+  
+    return hashUint8Array;
+  }
+
+  function GetNValueForEcdsa(){
+    const elliptic = require('elliptic');
+    const EC = elliptic.ec;
+    const ecdsaCurve = elliptic.curves['p256'];
+    const nvalue = new EC(ecdsaCurve).curve.n.toString();
+    console.log("N:", nvalue);
+    return nvalue
+  }
+
+  /**
+ * Greets a person with their name and age.
+ * @param {CryptoKey} privateKey - The name of the person.
+ */
+  async function SignUsingElliptic(privateKey,hashedBytesArray){
+    const elliptic = require('elliptic');
+    const { KEYUTIL } = require('jsrsasign');
+    const privateKeyPem = await exportPrivateKeyAsPem(privateKey)
+    console.log(`gaurav experiment privateKeyPEM ${privateKeyPem}`);
+    const { prvKeyHex } = KEYUTIL.getKey(privateKeyPem); // convert the pem encoded key to hex encoded private key
+
+    const EC = elliptic.ec;
+    const ecdsaCurve = elliptic.curves['p256'];
+    const Buffer = require('buffer').Buffer
+    const ecdsa = new EC(ecdsaCurve);
+
+    const signKey = ecdsa.keyFromPrivate(prvKeyHex, 'hex');
+    const sig = ecdsa.sign(Buffer.from(hashedBytesArray), signKey);
+    const signature = Buffer.from(sig.toDER());
+    sigr = sig.r.toString()
+    sigs = sig.s.toString()
+    console.log(`(r=${sigr}, s=${sigs})`);
+    return sigr,sigs
+  }
+
+  async function SignUsingCryptoSubtle(privateKey,bytesArray){
+      const signature = await window.crypto.subtle.sign(
+      {
+          name: "ECDSA",
+          hash: {name: "SHA-256"},
+      },
+      privateKey,
+      bytesArray,
+      );
+      signatureHex = Array.from(new Uint8Array(signature)).map(b => b.toString(16).padStart(2, '0')).join('');
+      console.log(`signatureHex: ${signatureHex}`);
+      return signatureHex
+  }
+
+    const privateKey = await importPrivateKey(privateKeyString)
+    .catch(error => {
+        console.error('Error:', error);
+    });
+    if (privateKey==null){
+      return 
+    }
+    console.log('privateKey:', privateKey);
+
+    const publicKey = await importPublicKey(publicKeyString)
+    .catch(error => {
+        console.error('Error:', error);
+    });
+    if (publicKey==null){
+      return 
+    }
+    console.log('publicKey:', publicKey);
+
+    var [proposalData,err] = await restCall(proposalUrl,transaction).catch(error => {console.error('Error fetching data:', error,error.stack);})
+    if (err != null){
+      return err
+    }
+    console.log(`proposalData `, proposalData.toString());
+    var sigr = ""
+    var sigs = ""
+    var signatureHex=""
+    const nvalue = GetNValueForEcdsa()
+
+    var proposal = JSON.stringify(proposalData);
+    console.log(`proposal ${proposal}`);
+    //proposal = "Cr0KCmgIAxoLCO7DnK8GEN3Xx0AiCmthbHB0YW50cmEqQGE0NzIzMGNmNjE2YTBlNzQwZDgyOGY4MWNiMjQyYTQ1YjRjYTdiNzlmNjlhYWNhYjc3MTliMTc0ZTg0YTljNzg6CRIHEgVteWlwchLQCQqzCQoGcDJlcHJvEqgJLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURSRENDQXV1Z0F3SUJBZ0lVS1F3UnNGZGhHVzZEQTNMLzdPWDVQaXdjM1Bjd0NnWUlLb1pJemowRUF3SXcKZ1pjeEN6QUpCZ05WQkFZVEFrbE9NUll3RkFZRFZRUUlFdzFWZEhSaGNpQlFjbUZrWlhOb01TOHdMUVlEVlFRSApFeVkzZEdnZ1JteHZiM0lnUmtNdE1Ua2dVMlZqTFRFMlFTQkdhV3h0UTJsMGVTQk9iMmxrWVRFYU1CZ0dBMVVFCkNoTVJVREpGSUZCeWJ5QlFkblF1SUV4MFpDNHhEekFOQmdOVkJBc1RCbU5zYVdWdWRERVNNQkFHQTFVRUF4TUoKYVc1MExXRmtiV2x1TUI0WERUSXpNRFl3T0RBM01ETXdNRm9YRFRJMU1ERXhNekUxTlRZd01Gb3dnYnd4Q3pBSgpCZ05WQkFZVEFrbE9NUll3RkFZRFZRUUlFdzFaYjNWeUlGQnliM1pwYm1ObE1SWXdGQVlEVlFRSEV3MVpiM1Z5CklFeHZZMkZzYVhSNU1Sb3dHQVlEVlFRS0V4RlpiM1Z5SUU5eVoyRnVhWHBoZEdsdmJqRXVNQTBHQTFVRUN4TUcKWTJ4cFpXNTBNQTBHQTFVRUN4TUdjREpsY0hKdk1BNEdBMVVFQ3hNSFkyeHBaVzUwY3pFeE1DOEdBMVVFQXhNbwpZMkprTmpOaFlUQTBOelUzWVdabE5XSmlOMlk0TWprNE9HUm1OakF3TlRaaVpEZzBZek5oT0RCWk1CTUdCeXFHClNNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJGN0d5Z1k0b2FHNlBLZWhBMmt4TzN3dWlTLzcvMVlDMFI2Y0xwTnkKVHR1SVgxSzVrWjlKbC85TG4vd2JxUlJqU0tlZC9uUG4yRkZ0Mng5c2FDMU5KZlNqZ2Uwd2dlb3dEZ1lEVlIwUApBUUgvQkFRREFnZUFNQXdHQTFVZEV3RUIvd1FDTUFBd0hRWURWUjBPQkJZRUZISGloMDZaWnhESndSTTNJWko3CitnTDI4b0Y4TUI4R0ExVWRJd1FZTUJhQUZFS2RwS1paYUNham5jMmNTV29mWml4TTBteHNNSUdKQmdncUF3UUYKQmdjSUFRUjlleUpoZEhSeWN5STZleUpvWmk1QlptWnBiR2xoZEdsdmJpSTZJbkF5WlhCeWJ5NWpiR2xsYm5SegpJaXdpYUdZdVJXNXliMnhzYldWdWRFbEVJam9pWTJKa05qTmhZVEEwTnpVM1lXWmxOV0ppTjJZNE1qazRPR1JtCk5qQXdOVFppWkRnMFl6TmhPQ0lzSW1obUxsUjVjR1VpT2lKamJHbGxiblFpZlgwd0NnWUlLb1pJemowRUF3SUQKUndBd1JBSWdOMDdQM2hsWHA2dTBjQ3hlSUtJNTkvUWkvQ3JldVp6eEtTTUVHRTJjcWdvQ0lBaGRFbGRpa0FKTwpOSWJRQVZkSlVWb1d3ZUgzbWJ4RXRyVjVhV3hRY3pwTAotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tChIYR1gr2z0CjzquSdYFrhnqZ37GLzLn1qq2EtkCCtYCCtMCEgcSBW15aXByGscCCglDcmVhdGVOSVUKuQJ7ImlkIjoiQXNzZXRnYXVyYXYxMDkiLCJkb2NUeXBlIjoiQVNTRVQtTVlJUFIiLCJuYW1lIjoiUGVvcGxlJDExMTExMTExMTEgMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInR5cGUiOiJSZWFsIEVzdGF0ZSIsImRlc2MiOiJSZWFsIDExMTExMTEiLCJzdGF0dXMiOiJDT01QTEVURUQiLCJhc3NldERpZ2VzdCI6IkFzc2V0Z2F1cmF2MTA5IiwidXJpIjoiMTIzNDU2Nzg5MTQiLCJhY2NvdW50IjpbImNiZDYzYWEwNDc1N2FmZTViYjdmODI5ODhkZjYwMDU2YmQ4NGMzYTgiXSwibG9jYXRpb24iOiJEdWJhaSIsImFkZHJlc3MiOiJKYWJlbGFsaSJ9"
+    const proposalBytes = decodeBase64String(proposalData);
+    console.log("proposalBytes", proposalBytes);
+
+    // const hashedProposalByte =  await hashByteArray(proposalBytes)
+    // console.log(`hashedProposalByte ${hashedProposalByte}`);
+
+    var sigr,sigs = await SignUsingElliptic(privateKey,proposalBytes)
+    console.log(`sigr ${sigr} sigs ${sigs}`);
+    const signedProposal = {
+      nValue:nvalue,
+      signedR:sigr,
+      signedS:sigs,
+      signatureHex:signatureHex,
+      originalProposalBytes:proposalData,
+    }
+    console.log("signedProposal",signedProposal)
+    var evaluateData;
+    [evaluateData,err] = await restCall(evaluateUrl,signedProposal).catch(error => {console.error('Error fetching data:', error,error.stack);})
+    if (err != null){
+      return err
+    }
+    console.log(`evaluateData ${evaluateData}`);
   };
 
   const handleClickCreateKeys = async () => {
@@ -960,6 +1244,7 @@ export default function Test() {
   return (
     <div>
       <button onClick={handleClick}>Fetch Data!</button>
+      <button onClick={handleClickEvaluate}>EvaluateData</button>
       <button onClick={handleClickCreateKeys}>Create and Register keys</button>
       <button onClick={handleClickCreateKyc}>Create Kyc</button>
       <button onClick={handleClickGetBalance}>Get Balance</button>
