@@ -18,10 +18,10 @@ export default function Test() {
 
   const handleClick = async () => {
     const domainName = 'http://localhost:4000/transaction'
-    const proposalUrl = domainName + '/proposalbytes';
-    const endorsementUrl = domainName + '/transactionbytes';
-    const submitUrl = domainName + '/result';  
-    const commitSubmitUrl = domainName + '/commit';
+    const proposalUrl = domainName + '/proposal';
+    const endorsementUrl = domainName + '/endorse';
+    const submitUrl = domainName + '/submit';  
+    const commitSubmitUrl = domainName + '/commitstatus';
 
     // info that can be fetched from db
     // const MspId = "p2epro"
@@ -45,7 +45,7 @@ export default function Test() {
     const ChannelName = "kalptantra"
     const ChainCodeName = "myipr"
     const TransactionName = "CreateNIU"
-    const assetValue = 'Assetgaurav609'
+    const assetValue = 'Assetgaurav756'
     const transactionParams =["{\"id\":\"" + assetValue + "\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"" + assetValue + "\",\"uri\":\"12345678914\",\"account\":[\""+ enrollmentID + "\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"] 
     // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
     // if (transactionParams[0]==dummyTransactionParams[0]){
@@ -85,7 +85,7 @@ export default function Test() {
         const responseData = await response.json();
         console.log('responseData',responseData)
         if (!response.ok){
-          return [null,responseData.error]
+          return [null,responseData.message.error]
         }else{
           return [responseData,null]
         }
@@ -288,8 +288,10 @@ export default function Test() {
 
     var proposal = JSON.stringify(proposalData);
     console.log(`proposal ${proposal}`);
+    var proposalMessage = proposalData.message.proposal
+    console.log(`proposalMessage ${proposalMessage}`);
     //proposal = "Cr0KCmgIAxoLCO7DnK8GEN3Xx0AiCmthbHB0YW50cmEqQGE0NzIzMGNmNjE2YTBlNzQwZDgyOGY4MWNiMjQyYTQ1YjRjYTdiNzlmNjlhYWNhYjc3MTliMTc0ZTg0YTljNzg6CRIHEgVteWlwchLQCQqzCQoGcDJlcHJvEqgJLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURSRENDQXV1Z0F3SUJBZ0lVS1F3UnNGZGhHVzZEQTNMLzdPWDVQaXdjM1Bjd0NnWUlLb1pJemowRUF3SXcKZ1pjeEN6QUpCZ05WQkFZVEFrbE9NUll3RkFZRFZRUUlFdzFWZEhSaGNpQlFjbUZrWlhOb01TOHdMUVlEVlFRSApFeVkzZEdnZ1JteHZiM0lnUmtNdE1Ua2dVMlZqTFRFMlFTQkdhV3h0UTJsMGVTQk9iMmxrWVRFYU1CZ0dBMVVFCkNoTVJVREpGSUZCeWJ5QlFkblF1SUV4MFpDNHhEekFOQmdOVkJBc1RCbU5zYVdWdWRERVNNQkFHQTFVRUF4TUoKYVc1MExXRmtiV2x1TUI0WERUSXpNRFl3T0RBM01ETXdNRm9YRFRJMU1ERXhNekUxTlRZd01Gb3dnYnd4Q3pBSgpCZ05WQkFZVEFrbE9NUll3RkFZRFZRUUlFdzFaYjNWeUlGQnliM1pwYm1ObE1SWXdGQVlEVlFRSEV3MVpiM1Z5CklFeHZZMkZzYVhSNU1Sb3dHQVlEVlFRS0V4RlpiM1Z5SUU5eVoyRnVhWHBoZEdsdmJqRXVNQTBHQTFVRUN4TUcKWTJ4cFpXNTBNQTBHQTFVRUN4TUdjREpsY0hKdk1BNEdBMVVFQ3hNSFkyeHBaVzUwY3pFeE1DOEdBMVVFQXhNbwpZMkprTmpOaFlUQTBOelUzWVdabE5XSmlOMlk0TWprNE9HUm1OakF3TlRaaVpEZzBZek5oT0RCWk1CTUdCeXFHClNNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJGN0d5Z1k0b2FHNlBLZWhBMmt4TzN3dWlTLzcvMVlDMFI2Y0xwTnkKVHR1SVgxSzVrWjlKbC85TG4vd2JxUlJqU0tlZC9uUG4yRkZ0Mng5c2FDMU5KZlNqZ2Uwd2dlb3dEZ1lEVlIwUApBUUgvQkFRREFnZUFNQXdHQTFVZEV3RUIvd1FDTUFBd0hRWURWUjBPQkJZRUZISGloMDZaWnhESndSTTNJWko3CitnTDI4b0Y4TUI4R0ExVWRJd1FZTUJhQUZFS2RwS1paYUNham5jMmNTV29mWml4TTBteHNNSUdKQmdncUF3UUYKQmdjSUFRUjlleUpoZEhSeWN5STZleUpvWmk1QlptWnBiR2xoZEdsdmJpSTZJbkF5WlhCeWJ5NWpiR2xsYm5SegpJaXdpYUdZdVJXNXliMnhzYldWdWRFbEVJam9pWTJKa05qTmhZVEEwTnpVM1lXWmxOV0ppTjJZNE1qazRPR1JtCk5qQXdOVFppWkRnMFl6TmhPQ0lzSW1obUxsUjVjR1VpT2lKamJHbGxiblFpZlgwd0NnWUlLb1pJemowRUF3SUQKUndBd1JBSWdOMDdQM2hsWHA2dTBjQ3hlSUtJNTkvUWkvQ3JldVp6eEtTTUVHRTJjcWdvQ0lBaGRFbGRpa0FKTwpOSWJRQVZkSlVWb1d3ZUgzbWJ4RXRyVjVhV3hRY3pwTAotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tChIYR1gr2z0CjzquSdYFrhnqZ37GLzLn1qq2EtkCCtYCCtMCEgcSBW15aXByGscCCglDcmVhdGVOSVUKuQJ7ImlkIjoiQXNzZXRnYXVyYXYxMDkiLCJkb2NUeXBlIjoiQVNTRVQtTVlJUFIiLCJuYW1lIjoiUGVvcGxlJDExMTExMTExMTEgMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInR5cGUiOiJSZWFsIEVzdGF0ZSIsImRlc2MiOiJSZWFsIDExMTExMTEiLCJzdGF0dXMiOiJDT01QTEVURUQiLCJhc3NldERpZ2VzdCI6IkFzc2V0Z2F1cmF2MTA5IiwidXJpIjoiMTIzNDU2Nzg5MTQiLCJhY2NvdW50IjpbImNiZDYzYWEwNDc1N2FmZTViYjdmODI5ODhkZjYwMDU2YmQ4NGMzYTgiXSwibG9jYXRpb24iOiJEdWJhaSIsImFkZHJlc3MiOiJKYWJlbGFsaSJ9"
-    const proposalBytes = decodeBase64String(proposalData);
+    const proposalBytes = decodeBase64String(proposalMessage);
     console.log("proposalBytes", proposalBytes);
 
     // const hashedProposalByte =  await hashByteArray(proposalBytes)
@@ -298,11 +300,9 @@ export default function Test() {
     var sigr,sigs = await SignUsingElliptic(privateKey,proposalBytes)
     console.log(`sigr ${sigr} sigs ${sigs}`);
     const signedProposal = {
-      nValue:nvalue,
       signedR:sigr,
       signedS:sigs,
-      signatureHex:signatureHex,
-      originalProposalBytes:proposalData,
+      proposal:proposalMessage,
     }
     console.log("signedProposal",signedProposal)
     var endorseData;
@@ -310,11 +310,13 @@ export default function Test() {
     if (err != null){
       return err
     }
+    var endorseDataMessage = endorseData.message.endorse
     console.log(`endorseData ${endorseData}`);
+    console.log(`endorseDataMessage ${endorseDataMessage}`);
 
     // const endorseProposal = JSON.stringify(endorseData);
     // console.log(`endorseProposal ${endorseProposal}`);
-    const endorsedProposalBytes = decodeBase64String(endorseData);
+    const endorsedProposalBytes = decodeBase64String(endorseDataMessage);
     console.log("endorsedProposalBytes", endorsedProposalBytes);
     // const hashedEndorsedProposalByte =  hashByteArray(endorsedProposalBytes)
     // console.log(`hashedEndorsedProposalByte ${hashedEndorsedProposalByte}`);
@@ -322,11 +324,9 @@ export default function Test() {
     console.log(`sigr ${sigr} sigs ${sigs}`);
 
     const signedEndorsedProposal = {
-      nValue:nvalue,
       signedR:sigr,
       signedS:sigs,
-      signatureHex:signatureHex,
-      originalTransactionBytes:endorseData,
+      endorse:endorseDataMessage,
     }
     console.log("signedEndorsedProposal",signedEndorsedProposal)
     var commitData
@@ -334,22 +334,22 @@ export default function Test() {
     if (err != null){
       return err
     }
+    var commitMessage = commitData.message.submit
     console.log(`commitData ${commitData}`);
+    console.log(`commitMessage ${commitMessage}`);
 
     // const commitProposal = JSON.stringify(commitData);
     // console.log(`commitProposal ${commitProposal}`);
-    const commitProposalBytes = decodeBase64String(commitData);
+    const commitProposalBytes = decodeBase64String(commitMessage);
     console.log("commitProposalBytes", commitProposalBytes);
     // const hashedCommitProposalByte =  hashByteArray(commitProposalBytes)
     // console.log(`hashedCommitProposalByte ${hashedCommitProposalByte}`);
     var sigr,sigs = await SignUsingElliptic(privateKey,commitProposalBytes)
     console.log(`signatureHex ${signatureHex}`);
     const signedCommitProposal = {
-      nValue:nvalue,
       signedR:sigr,
       signedS:sigs,
-      signatureHex:signatureHex,
-      originalCommitBytes:commitData,
+      submit:commitMessage,
     }
     console.log("signedCommitProposal",signedCommitProposal)
     var statusData
@@ -362,10 +362,10 @@ export default function Test() {
 
   const handleClickEvaluate = async () => {
     const domainName = 'http://localhost:4000/transaction'
-    const proposalUrl = domainName + '/proposalbytes';
+    const proposalUrl = domainName + '/proposal';
     const evaluateUrl = domainName + '/evaluate';
-    const submitUrl = domainName + '/result';  
-    const commitSubmitUrl = domainName + '/commit';
+    const submitUrl = domainName + '/submit';  
+    const commitSubmitUrl = domainName + '/commitstatus';
 
     const privateKeyString = localStorage.getItem('pemPrivateKey');
     const publicKeyString = localStorage.getItem('pemPublicKey');
@@ -376,8 +376,8 @@ export default function Test() {
     const ChannelName = "kalptantra"
     const ChainCodeName = "myipr"
     const TransactionName = "IsMinted"
-    const assetValue = 'Assetgaurav604'
-    const transactionParams =["Assetgaurav604","ASSET-MYIPR"] 
+    const assetValue = 'Assetgaurav711'
+    const transactionParams =["Assetgaurav711","ASSET-MYIPR"] 
     // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
     // if (transactionParams[0]==dummyTransactionParams[0]){
     //   console.log("gaurav transaction param are proper")
@@ -416,7 +416,7 @@ export default function Test() {
         const responseData = await response.json();
         console.log('responseData',responseData)
         if (!response.ok){
-          return [null,responseData.error]
+          return [null,responseData.message.error]
         }else{
           return [responseData,null]
         }
@@ -611,16 +611,18 @@ export default function Test() {
     if (err != null){
       return err
     }
+    var proposalDataMessage = proposalData.message.proposal;
     console.log(`proposalData `, proposalData.toString());
+    console.log(`proposalData message`, proposalDataMessage);
     var sigr = ""
     var sigs = ""
     var signatureHex=""
     const nvalue = GetNValueForEcdsa()
 
-    var proposal = JSON.stringify(proposalData);
-    console.log(`proposal ${proposal}`);
+    var proposal = JSON.stringify(proposalDataMessage);
+    console.log(`proposal ${proposalDataMessage}`);
     //proposal = "Cr0KCmgIAxoLCO7DnK8GEN3Xx0AiCmthbHB0YW50cmEqQGE0NzIzMGNmNjE2YTBlNzQwZDgyOGY4MWNiMjQyYTQ1YjRjYTdiNzlmNjlhYWNhYjc3MTliMTc0ZTg0YTljNzg6CRIHEgVteWlwchLQCQqzCQoGcDJlcHJvEqgJLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURSRENDQXV1Z0F3SUJBZ0lVS1F3UnNGZGhHVzZEQTNMLzdPWDVQaXdjM1Bjd0NnWUlLb1pJemowRUF3SXcKZ1pjeEN6QUpCZ05WQkFZVEFrbE9NUll3RkFZRFZRUUlFdzFWZEhSaGNpQlFjbUZrWlhOb01TOHdMUVlEVlFRSApFeVkzZEdnZ1JteHZiM0lnUmtNdE1Ua2dVMlZqTFRFMlFTQkdhV3h0UTJsMGVTQk9iMmxrWVRFYU1CZ0dBMVVFCkNoTVJVREpGSUZCeWJ5QlFkblF1SUV4MFpDNHhEekFOQmdOVkJBc1RCbU5zYVdWdWRERVNNQkFHQTFVRUF4TUoKYVc1MExXRmtiV2x1TUI0WERUSXpNRFl3T0RBM01ETXdNRm9YRFRJMU1ERXhNekUxTlRZd01Gb3dnYnd4Q3pBSgpCZ05WQkFZVEFrbE9NUll3RkFZRFZRUUlFdzFaYjNWeUlGQnliM1pwYm1ObE1SWXdGQVlEVlFRSEV3MVpiM1Z5CklFeHZZMkZzYVhSNU1Sb3dHQVlEVlFRS0V4RlpiM1Z5SUU5eVoyRnVhWHBoZEdsdmJqRXVNQTBHQTFVRUN4TUcKWTJ4cFpXNTBNQTBHQTFVRUN4TUdjREpsY0hKdk1BNEdBMVVFQ3hNSFkyeHBaVzUwY3pFeE1DOEdBMVVFQXhNbwpZMkprTmpOaFlUQTBOelUzWVdabE5XSmlOMlk0TWprNE9HUm1OakF3TlRaaVpEZzBZek5oT0RCWk1CTUdCeXFHClNNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJGN0d5Z1k0b2FHNlBLZWhBMmt4TzN3dWlTLzcvMVlDMFI2Y0xwTnkKVHR1SVgxSzVrWjlKbC85TG4vd2JxUlJqU0tlZC9uUG4yRkZ0Mng5c2FDMU5KZlNqZ2Uwd2dlb3dEZ1lEVlIwUApBUUgvQkFRREFnZUFNQXdHQTFVZEV3RUIvd1FDTUFBd0hRWURWUjBPQkJZRUZISGloMDZaWnhESndSTTNJWko3CitnTDI4b0Y4TUI4R0ExVWRJd1FZTUJhQUZFS2RwS1paYUNham5jMmNTV29mWml4TTBteHNNSUdKQmdncUF3UUYKQmdjSUFRUjlleUpoZEhSeWN5STZleUpvWmk1QlptWnBiR2xoZEdsdmJpSTZJbkF5WlhCeWJ5NWpiR2xsYm5SegpJaXdpYUdZdVJXNXliMnhzYldWdWRFbEVJam9pWTJKa05qTmhZVEEwTnpVM1lXWmxOV0ppTjJZNE1qazRPR1JtCk5qQXdOVFppWkRnMFl6TmhPQ0lzSW1obUxsUjVjR1VpT2lKamJHbGxiblFpZlgwd0NnWUlLb1pJemowRUF3SUQKUndBd1JBSWdOMDdQM2hsWHA2dTBjQ3hlSUtJNTkvUWkvQ3JldVp6eEtTTUVHRTJjcWdvQ0lBaGRFbGRpa0FKTwpOSWJRQVZkSlVWb1d3ZUgzbWJ4RXRyVjVhV3hRY3pwTAotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tChIYR1gr2z0CjzquSdYFrhnqZ37GLzLn1qq2EtkCCtYCCtMCEgcSBW15aXByGscCCglDcmVhdGVOSVUKuQJ7ImlkIjoiQXNzZXRnYXVyYXYxMDkiLCJkb2NUeXBlIjoiQVNTRVQtTVlJUFIiLCJuYW1lIjoiUGVvcGxlJDExMTExMTExMTEgMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInR5cGUiOiJSZWFsIEVzdGF0ZSIsImRlc2MiOiJSZWFsIDExMTExMTEiLCJzdGF0dXMiOiJDT01QTEVURUQiLCJhc3NldERpZ2VzdCI6IkFzc2V0Z2F1cmF2MTA5IiwidXJpIjoiMTIzNDU2Nzg5MTQiLCJhY2NvdW50IjpbImNiZDYzYWEwNDc1N2FmZTViYjdmODI5ODhkZjYwMDU2YmQ4NGMzYTgiXSwibG9jYXRpb24iOiJEdWJhaSIsImFkZHJlc3MiOiJKYWJlbGFsaSJ9"
-    const proposalBytes = decodeBase64String(proposalData);
+    const proposalBytes = decodeBase64String(proposalDataMessage);
     console.log("proposalBytes", proposalBytes);
 
     // const hashedProposalByte =  await hashByteArray(proposalBytes)
@@ -629,11 +631,9 @@ export default function Test() {
     var sigr,sigs = await SignUsingElliptic(privateKey,proposalBytes)
     console.log(`sigr ${sigr} sigs ${sigs}`);
     const signedProposal = {
-      nValue:nvalue,
       signedR:sigr,
       signedS:sigs,
-      signatureHex:signatureHex,
-      originalProposalBytes:proposalData,
+      proposal:proposalDataMessage,
     }
     console.log("signedProposal",signedProposal)
     var evaluateData;
