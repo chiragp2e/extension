@@ -17,7 +17,7 @@ export default function Test() {
   const [responseData, setResponseData] = useState('');
 
   const handleClick = async () => {
-    const domainName = 'http://localhost:4000/transaction'
+    const domainName = 'https://dev-kalp-gateway.p2eppl.com/transaction/v1'
     const proposalUrl = domainName + '/proposal';
     const endorsementUrl = domainName + '/endorse';
     const submitUrl = domainName + '/submit';  
@@ -45,7 +45,7 @@ export default function Test() {
     const ChannelName = "kalptantra"
     const ChainCodeName = "myipr"
     const TransactionName = "CreateNIU"
-    const assetValue = 'Assetgaurav756'
+    const assetValue = 'Assetgaurav2008'
     const transactionParams =["{\"id\":\"" + assetValue + "\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"" + assetValue + "\",\"uri\":\"12345678914\",\"account\":[\""+ enrollmentID + "\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"] 
     // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
     // if (transactionParams[0]==dummyTransactionParams[0]){
@@ -361,7 +361,7 @@ export default function Test() {
   };
 
   const handleClickEvaluate = async () => {
-    const domainName = 'http://localhost:4000/transaction'
+    const domainName = 'https://dev-kalp-gateway.p2eppl.com/transaction/v1'
     const proposalUrl = domainName + '/proposal';
     const evaluateUrl = domainName + '/evaluate';
     const submitUrl = domainName + '/submit';  
@@ -1007,12 +1007,10 @@ export default function Test() {
         "Content-Type": "application/json",
       };
       const body = {
-        invokerid: "5239272AB9849607A2270191C1C549A6E40B8AB4",
         enrollmentid: enrollmentID,
         secret: encryptedWord,
-        role: "client",
-        affiliation: "p2epro.clients",
         maxenrollments: "-1",
+        channel:"2x-network-p2epro"
       };
       try {
         const response = await fetch(endpoint, {
@@ -1031,6 +1029,7 @@ export default function Test() {
             enrollmentid: enrollmentID,
             secret: encryptedWord,
             csr: Csr,
+            channel:"2x-network-p2epro"
           };
           try {
             const response = await fetch(endpoint, {
