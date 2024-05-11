@@ -17,7 +17,7 @@ export default function Test() {
   const [responseData, setResponseData] = useState('');
 
   const handleClick = async () => {
-    const domainName = 'https://dev-kalp-gateway.p2eppl.com/transaction/v1'
+    const domainName = 'http://localhost:4000/transaction/v1'
     const proposalUrl = domainName + '/proposal';
     const endorsementUrl = domainName + '/endorse';
     const submitUrl = domainName + '/submit';  
@@ -42,11 +42,20 @@ export default function Test() {
     const Cert = localStorage.getItem('cert');
 
     //info that is provided by Dapp user
-    const ChannelName = "kalptantra"
-    const ChainCodeName = "myipr"
-    const TransactionName = "CreateNIU"
-    const assetValue = 'Assetgaurav2008'
-    const transactionParams =["{\"id\":\"" + assetValue + "\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"" + assetValue + "\",\"uri\":\"12345678914\",\"account\":[\""+ enrollmentID + "\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"] 
+    const ChannelName = "kalp"
+    // const ChainCodeName = "myipr"
+    // const TransactionName = "CreateNIU"
+    // const assetValue = 'Assetgaurav2031'
+    // const transactionParams =["{\"id\":\"" + assetValue + "\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"" + assetValue + "\",\"uri\":\"12345678914\",\"account\":[\""+ enrollmentID + "\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"] 
+
+    // const ChainCodeName = "kyc"
+    // const TransactionName = "CreateKycV1"
+    // const transactionParams =[`{"docType":"kyc","userId":"acc9dfd5c335e133305cb0705ef6d79d91f68eb0","kycId":"acc9dfd5c335e133305cb0705ef6d79d91f68eb0","kycHash":"","isAbove18":true,"isAbove21":true,"isAbove60":false,"gender":"Male","kycProvider":"OneTrust","region":"APAC","country":"India"}`] 
+
+    const ChainCodeName = "krc20"
+    const TransactionName = "Initialize"
+    const transactionParams =["POC-Test","POCT","8"] 
+    //{   "chainCodeName": "krc",   "channelName": "kalptantra",   "transactionName": "Initialize",   "transactionType": "submit",   "transactionParams": {     "name": "POC-Test",     "symbol": "POCT",     "decimals": "8",     "account": ["b007f8590468c3fe430c4633c2b2434deb743a61"]   } }
     // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
     // if (transactionParams[0]==dummyTransactionParams[0]){
     //   console.log("gaurav transaction param are proper")
@@ -823,10 +832,17 @@ export default function Test() {
     async function GetEnrollmentId(publicKey){
       var pemPublicKey = await exportPublicKeyToPem(publicKey)
       //pemPublicKey = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEgHReA86TS799ubM3veXECSeMK5RQorYqrm/jAD6vnXhaDuqKhQkDLlRHrp3Z+usyqljvDGTT1IxafQW6qdvy/A==\n-----END PUBLIC KEY-----\n"
-      console.log("pemPublicKey",pemPublicKey)
-      //const pemPublicKeyBytes = decodeBase64String(pemPublicKey)
-      const encoder = new TextEncoder();
-      const pemPublicKeyBytes = encoder.encode(pemPublicKey);
+      console.log("pemPublicKey",pemPublicKey);
+      var pemPublicKeyString = "";
+      var pemPublicKeyArray = pemPublicKey.split("\n");
+      for (var i = 1; i < pemPublicKeyArray.length-1; i++) {
+        console.log(pemPublicKeyArray[i]);
+        pemPublicKeyString += pemPublicKeyArray[i]
+      }
+      console.log("pemPublicKeyString",pemPublicKeyString);
+      const pemPublicKeyBytes = decodeBase64String(pemPublicKeyString)
+      // const encoder = new TextEncoder();
+      // const pemPublicKeyBytes = encoder.encode(pemPublicKey);
       console.log("pemPublicKeyBytes",pemPublicKeyBytes)
       const hashedPemPublicKey = await hashByteArray(pemPublicKeyBytes)
       console.log("hashedPemPublicByte",hashedPemPublicKey)
