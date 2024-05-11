@@ -1162,42 +1162,89 @@ export default function Test() {
   }
 
   const handleClickCreateKyc = async () => {
-    async function restCall(url,message){
-      try {
-        console.log(`url ${url} message ${message}`);
-        const response = await fetch(url,{
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json'  },
-          body: JSON.stringify(message), 
-        });
-        const responseData = await response.json();
-        console.log('responseData',responseData)
-        if (!response.ok){
-          return [null,responseData.error]
-        }else{
-          return [responseData,null]
+    function decodeBase64String(base64String) {
+      const base64Table = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+        // Prepare a map for reverse lookup
+        const decodeMap = {};
+        for (let i = 0; i < base64Table.length; i++) {
+            decodeMap[base64Table[i]] = i;
         }
-      }catch(error){
-        console.error('Error fetching data:', error , error.stack);
+        decodeMap['='] = 0;
+    
+        // Decode Base64 string
+        const data = new Uint8Array(base64String.length);
+        let j = 0;
+        for (let i = 0; i < base64String.length; i += 4) {
+            const b1 = decodeMap[base64String[i]];
+            const b2 = decodeMap[base64String[i + 1]];
+            const b3 = decodeMap[base64String[i + 2]];
+            const b4 = decodeMap[base64String[i + 3]];
+            data[j] = (b1 << 2) | (b2 >> 4);
+            j++;
+            if (base64String[i + 2] !== '=') {
+                data[j] = (b2 << 4) | (b3 >> 2);
+                j++;
+            }
+            if (base64String[i + 3] !== '=') {
+                data[j] = (b3 << 6) | b4;
+                j++;
+            }
+        }
+    
+        return data.slice(0, j);
+    }
+  
+    async function hashByteArray(uint8Array) {
+      // Convert Uint8Array to ArrayBuffer
+      const buffer = uint8Array.buffer.slice(uint8Array.byteOffset, uint8Array.byteOffset + uint8Array.byteLength);
+    
+      // Use SubtleCrypto to create a hash
+      const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+    
+      // Convert the hash ArrayBuffer to Uint8Array
+      const hashUint8Array = new Uint8Array(hashBuffer);
+    
+      return hashUint8Array;
+    }
+  
+    function encodeToString(src) {
+      const dst = new Uint8Array(src.length * 2); // Each byte will be represented by 2 characters in hexadecimal
+      for (let i = 0; i < src.length; i++) {
+        const byte = src[i];
+        dst[i * 2] = (byte >> 4) & 0xf; // High nibble
+        dst[i * 2 + 1] = byte & 0xf;     // Low nibble
       }
+      return Array.from(dst)
+        .map(byte => byte.toString(16))
+        .join('');
     }
+  
+      // code to get the enrollmentID
+      async function GetEnrollmentId(){
+        //var pemPublicKey = await exportPublicKeyToPem(publicKey)
+        pemPublicKey = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEviWuIZpQlpzQBoOUlaTdVJlkePGYfhvLjerftP0FZWMP9QaYmD6ljm3vv3mwLDp/4C3fzFrdUklQnDjAwlxUyA==\n-----END PUBLIC KEY-----\n"
+        console.log("pemPublicKey",pemPublicKey);
+        var pemPublicKeyString = "";
+        var pemPublicKeyArray = pemPublicKey.split("\n");
+        for (var i = 1; i < pemPublicKeyArray.length-1; i++) {
+          console.log(pemPublicKeyArray[i]);
+          pemPublicKeyString += pemPublicKeyArray[i]
+        }
+        console.log("pemPublicKeyString",pemPublicKeyString);
+        const pemPublicKeyBytes = decodeBase64String(pemPublicKeyString)
+        // const encoder = new TextEncoder();
+        // const pemPublicKeyBytes = encoder.encode(pemPublicKey);
+        console.log("pemPublicKeyBytes",pemPublicKeyBytes)
+        const hashedPemPublicKey = await hashByteArray(pemPublicKeyBytes)
+        console.log("hashedPemPublicByte",hashedPemPublicKey)
+        const initialEnrollmentId = encodeToString(hashedPemPublicKey)
+        console.log("initialEnrollmentId",initialEnrollmentId)
+        const enrollmentID = initialEnrollmentId.slice(-40);
+        console.log("enrollmentID",enrollmentID)
+        return enrollmentID 
+      }
 
-    const domainName = 'http://localhost:4000/transaction'
-    const kycUrl = domainName + '/kyc';
-
-    const kycData = {
-      invokerid:"73982BCA66ABBEC0B57D5C552907D0A8F78EEC34",
-      userid:"524c16e237a8ec0f2dc67016443e91549b9f0bba",
-      kycid:"524c16e237a8ec0f2dc67016443e91549b9f0bba",
-      kychash:"14c5637b314270119c34b84bde543e70",
-    }
-
-    var [kycResponse,error] = await restCall(kycUrl,kycData).catch(error => {console.error('Error fetching data:', error,error.stack);})
-    if (error!=null){
-      console.log("unable to fetch kyc info",error)
-    }else{
-      console.log("successfully created kyc",kycResponse)
-    }
+      GetEnrollmentId();
 
 
   }
