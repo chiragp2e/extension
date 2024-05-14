@@ -828,23 +828,47 @@ export default function Test() {
       .join('');
   }
 
-    // code to get the enrollmentID
-    async function GetEnrollmentId(publicKey){
-      var pemPublicKey = await exportPublicKeyToPem(publicKey)
-      console.log("pemPublicKey",pemPublicKey);
-      const regex = /-----BEGIN PUBLIC KEY-----\r?\n|\r?\n?-----END PUBLIC KEY-----\r?\n?|\r?\n/g;
-      var pemPublicKeyString = pemPublicKey.replace(regex, '');
-      console.log("gaurav pemPublicKeyString",pemPublicKeyString);
-      const pemPublicKeyBytes = decodeBase64String(pemPublicKeyString)
-      console.log("pemPublicKeyBytes",pemPublicKeyBytes)
-      const hashedPemPublicKey = await hashByteArray(pemPublicKeyBytes)
-      console.log("hashedPemPublicByte",hashedPemPublicKey)
-      const initialEnrollmentId = encodeToString(hashedPemPublicKey)
-      console.log("initialEnrollmentId",initialEnrollmentId)
-      const enrollmentID = initialEnrollmentId.slice(-40);
-      console.log("enrollmentID",enrollmentID)
-      return enrollmentID 
-    }
+/**
+ * getEnrollmentId
+@param {string} pemPublicKey - Provide PEM format public key.
+*/
+async function GetEnrollmentId(pemPublicKey) {
+  try {
+    console.log("gaurav gaurav getEnrollmentId",pemPublicKey)
+    const regex = /-----BEGIN PUBLIC KEY-----\r?\n|\r?\n?-----END PUBLIC KEY-----\r?\n?|\r?\n/g;
+    var pemPublicKeyString = pemPublicKey.replace(regex, '');
+    console.log("gaurav pemPublicKeyString",pemPublicKeyString);
+    const pemPublicKeyBytes = decodeBase64String(pemPublicKeyString);
+    console.log("pemPublicKeyBytes",pemPublicKeyBytes);
+    const hashedPemPublicKey = await hashByteArrayV1(pemPublicKeyBytes);
+    console.log("hashedPemPublicByte",hashedPemPublicKey);
+    const initialEnrollmentId = encodeToString(hashedPemPublicKey);
+    console.log("initialEnrollmentId",initialEnrollmentId);
+    const enrollmentID = initialEnrollmentId.slice(-40);
+    console.log("enrollmentID",enrollmentID);
+    return enrollmentID 
+  } catch (error) {
+    throw Error("An error occurred while getting enrollmentId : " + error);
+  }
+}
+
+async function hashByteArrayV1(uint8Array) {
+  console.log("hashByteArrayV1 uint8Array.buffer",uint8Array.buffer)
+  // Convert Uint8Array to ArrayBuffer
+  const buffer = uint8Array.buffer.slice(uint8Array.byteOffset, uint8Array.byteOffset + uint8Array.byteLength);
+
+  console.log("hashByteArrayV1 buffer",buffer)
+
+  // Use SubtleCrypto to create a hash
+  const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+  console.log("hashByteArrayV1 hashBuffer",hashBuffer)
+
+  // Convert the hash ArrayBuffer to Uint8Array
+  const hashUint8Array = new Uint8Array(hashBuffer);
+  console.log("hashByteArrayV1 hashUint8Array",hashUint8Array)
+
+  return hashUint8Array;
+}
 
     function createCSR(enrollmentID ,privateKeyPem ,publicKeyPem){
       const jsrsasign = require('jsrsasign');
@@ -1138,7 +1162,10 @@ export default function Test() {
     //pemPublicKey = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEp+Fkmt+j46hat0Z1DNHtMDE/R5k/\nqjdOHsOQVKyPeslupuC7p/cgsfk69gnUGm8tzWa0OyIfCoswF85oH/iLEA==\n-----END PUBLIC KEY-----\n"
     console.log("pemPrivateKey",pemPrivateKey)
 
-    const enrollmentID = await GetEnrollmentId(publicKeyCrypto)
+    var pemPublicKey = await exportPublicKeyToPem(publicKeyCrypto)
+    console.log("pemPublicKey",pemPublicKey);
+
+    const enrollmentID = await GetEnrollmentId(pemPublicKey)
     console.log("enrollmentId",enrollmentID)
 
     const csr = createCSR(enrollmentID,pemPrivateKey,pemPublicKey)
@@ -1220,18 +1247,51 @@ export default function Test() {
     }
   
       // code to get the enrollmentID
-      async function GetEnrollmentId(pemPublicKey){
-        const regex = /-----BEGIN PUBLIC KEY-----\r?\n|\r?\n?-----END PUBLIC KEY-----\r?\n?|\r?\n/g;
-        var pemPublicKeyString = pemPublicKey.replace(regex, '');
-        const pemPublicKeyBytes = decodeBase64String(pemPublicKeyString)
-        const hashedPemPublicKey = await hashByteArray(pemPublicKeyBytes)
-        const initialEnrollmentId = encodeToString(hashedPemPublicKey)
-        const enrollmentID = initialEnrollmentId.slice(-40);
-        return enrollmentID 
+
+      async function hashByteArrayV1(uint8Array) {
+        console.log("hashByteArrayV1 uint8Array.buffer",uint8Array.buffer)
+        // Convert Uint8Array to ArrayBuffer
+        const buffer = uint8Array.buffer.slice(uint8Array.byteOffset, uint8Array.byteOffset + uint8Array.byteLength);
+      
+        console.log("hashByteArrayV1 buffer",buffer)
+      
+        // Use SubtleCrypto to create a hash
+        const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+        console.log("hashByteArrayV1 hashBuffer",hashBuffer)
+      
+        // Convert the hash ArrayBuffer to Uint8Array
+        const hashUint8Array = new Uint8Array(hashBuffer);
+        console.log("hashByteArrayV1 hashUint8Array",hashUint8Array)
+      
+        return hashUint8Array;
       }
 
+/**
+ * getEnrollmentId
+@param {string} pemPublicKey - Provide PEM format public key.
+*/
+async function getEnrollmentId(pemPublicKey) {
+  try {
+    console.log("gaurav gaurav getEnrollmentId",pemPublicKey)
+    const regex = /-----BEGIN PUBLIC KEY-----\r?\n|\r?\n?-----END PUBLIC KEY-----\r?\n?|\r?\n/g;
+    var pemPublicKeyString = pemPublicKey.replace(regex, '');
+    console.log("gaurav pemPublicKeyString",pemPublicKeyString);
+    const pemPublicKeyBytes = decodeBase64String(pemPublicKeyString);
+    console.log("pemPublicKeyBytes",pemPublicKeyBytes);
+    const hashedPemPublicKey = await hashByteArrayV1(pemPublicKeyBytes);
+    console.log("hashedPemPublicByte",hashedPemPublicKey);
+    const initialEnrollmentId = encodeToString(hashedPemPublicKey);
+    console.log("initialEnrollmentId",initialEnrollmentId);
+    const enrollmentID = initialEnrollmentId.slice(-40);
+    console.log("enrollmentID",enrollmentID);
+    return enrollmentID 
+  } catch (error) {
+    throw Error("An error occurred while getting enrollmentId : " + error);
+  }
+}
+
       const pemPublicKey = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAESCWxC7BJxDxbRu3C2I63dFFQJTNz2DKozmr96dI8GuqFFG9XWVTl8NJ46bEiIp3JBFgl2NLm8MmesENSrQLMmg==\n-----END PUBLIC KEY-----\n"
-      GetEnrollmentId(pemPublicKey);
+      getEnrollmentId(pemPublicKey);
 
 
   }
