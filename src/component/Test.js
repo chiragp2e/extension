@@ -43,18 +43,18 @@ export default function Test() {
 
     //info that is provided by Dapp user
     const ChannelName = "kalp"
-    // const ChainCodeName = "myipr"
-    // const TransactionName = "CreateNIU"
-    // const assetValue = 'Assetgaurav2031'
-    // const transactionParams =["{\"id\":\"" + assetValue + "\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"" + assetValue + "\",\"uri\":\"12345678914\",\"account\":[\""+ enrollmentID + "\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"] 
+    const ChainCodeName = "myipr"
+    const TransactionName = "CreateNIU"
+    const assetValue = 'Assetgaurav2034'
+    const transactionParams =["{\"id\":\"" + assetValue + "\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"" + assetValue + "\",\"uri\":\"12345678914\",\"account\":[\""+ enrollmentID + "\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"] 
 
     // const ChainCodeName = "kyc"
     // const TransactionName = "CreateKycV1"
     // const transactionParams =[`{"docType":"kyc","userId":"acc9dfd5c335e133305cb0705ef6d79d91f68eb0","kycId":"acc9dfd5c335e133305cb0705ef6d79d91f68eb0","kycHash":"","isAbove18":true,"isAbove21":true,"isAbove60":false,"gender":"Male","kycProvider":"OneTrust","region":"APAC","country":"India"}`] 
 
-    const ChainCodeName = "krc20"
-    const TransactionName = "Initialize"
-    const transactionParams =["POC-Test","POCT","8"] 
+    // const ChainCodeName = "krc20"
+    // const TransactionName = "Initialize"
+    // const transactionParams =["POC-Test","POCT","8"] 
     //{   "chainCodeName": "krc",   "channelName": "kalptantra",   "transactionName": "Initialize",   "transactionType": "submit",   "transactionParams": {     "name": "POC-Test",     "symbol": "POCT",     "decimals": "8",     "account": ["b007f8590468c3fe430c4633c2b2434deb743a61"]   } }
     // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
     // if (transactionParams[0]==dummyTransactionParams[0]){
@@ -370,7 +370,7 @@ export default function Test() {
   };
 
   const handleClickEvaluate = async () => {
-    const domainName = 'https://dev-kalp-gateway.p2eppl.com/transaction/v1'
+    const domainName = 'http://localhost:4000/transaction/v1'
     const proposalUrl = domainName + '/proposal';
     const evaluateUrl = domainName + '/evaluate';
     const submitUrl = domainName + '/submit';  
@@ -382,11 +382,11 @@ export default function Test() {
     const Cert = localStorage.getItem('cert');
 
     //info that is provided by Dapp user
-    const ChannelName = "kalptantra"
+    const ChannelName = "kalp"
     const ChainCodeName = "myipr"
     const TransactionName = "IsMinted"
-    const assetValue = 'Assetgaurav711'
-    const transactionParams =["Assetgaurav711","ASSET-MYIPR"] 
+    const assetValue = 'Assetgaurav2034'
+    const transactionParams =["Assetgaurav2034","ASSET-MYIPR"] 
     // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
     // if (transactionParams[0]==dummyTransactionParams[0]){
     //   console.log("gaurav transaction param are proper")
@@ -831,18 +831,11 @@ export default function Test() {
     // code to get the enrollmentID
     async function GetEnrollmentId(publicKey){
       var pemPublicKey = await exportPublicKeyToPem(publicKey)
-      //pemPublicKey = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEgHReA86TS799ubM3veXECSeMK5RQorYqrm/jAD6vnXhaDuqKhQkDLlRHrp3Z+usyqljvDGTT1IxafQW6qdvy/A==\n-----END PUBLIC KEY-----\n"
       console.log("pemPublicKey",pemPublicKey);
-      var pemPublicKeyString = "";
-      var pemPublicKeyArray = pemPublicKey.split("\n");
-      for (var i = 1; i < pemPublicKeyArray.length-1; i++) {
-        console.log(pemPublicKeyArray[i]);
-        pemPublicKeyString += pemPublicKeyArray[i]
-      }
-      console.log("pemPublicKeyString",pemPublicKeyString);
+      const regex = /-----BEGIN PUBLIC KEY-----\r?\n|\r?\n?-----END PUBLIC KEY-----\r?\n?|\r?\n/g;
+      var pemPublicKeyString = pemPublicKey.replace(regex, '');
+      console.log("gaurav pemPublicKeyString",pemPublicKeyString);
       const pemPublicKeyBytes = decodeBase64String(pemPublicKeyString)
-      // const encoder = new TextEncoder();
-      // const pemPublicKeyBytes = encoder.encode(pemPublicKey);
       console.log("pemPublicKeyBytes",pemPublicKeyBytes)
       const hashedPemPublicKey = await hashByteArray(pemPublicKeyBytes)
       console.log("hashedPemPublicByte",hashedPemPublicKey)
@@ -1026,7 +1019,7 @@ export default function Test() {
         enrollmentid: enrollmentID,
         secret: encryptedWord,
         maxenrollments: "-1",
-        channel:"2x-network-p2epro"
+        channel:"kalpstagenet"
       };
       try {
         const response = await fetch(endpoint, {
@@ -1045,7 +1038,7 @@ export default function Test() {
             enrollmentid: enrollmentID,
             secret: encryptedWord,
             csr: Csr,
-            channel:"2x-network-p2epro"
+            channel:"kalpstagenet"
           };
           try {
             const response = await fetch(endpoint, {
@@ -1218,33 +1211,27 @@ export default function Test() {
         .map(byte => byte.toString(16))
         .join('');
     }
+
+    function removePublicKeyHeaders(publicKeyPem) {
+      // Regular expression to match the headers and newline characters
+      const regex = /-----BEGIN PUBLIC KEY-----\r?\n|\r?\n?-----END PUBLIC KEY-----\r?\n?|\r?\n/g;
+      // Replace the matched headers and newlines with an empty string
+      return publicKeyPem.replace(regex, '');
+    }
   
       // code to get the enrollmentID
-      async function GetEnrollmentId(){
-        //var pemPublicKey = await exportPublicKeyToPem(publicKey)
-        pemPublicKey = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEviWuIZpQlpzQBoOUlaTdVJlkePGYfhvLjerftP0FZWMP9QaYmD6ljm3vv3mwLDp/4C3fzFrdUklQnDjAwlxUyA==\n-----END PUBLIC KEY-----\n"
-        console.log("pemPublicKey",pemPublicKey);
-        var pemPublicKeyString = "";
-        var pemPublicKeyArray = pemPublicKey.split("\n");
-        for (var i = 1; i < pemPublicKeyArray.length-1; i++) {
-          console.log(pemPublicKeyArray[i]);
-          pemPublicKeyString += pemPublicKeyArray[i]
-        }
-        console.log("pemPublicKeyString",pemPublicKeyString);
+      async function GetEnrollmentId(pemPublicKey){
+        const regex = /-----BEGIN PUBLIC KEY-----\r?\n|\r?\n?-----END PUBLIC KEY-----\r?\n?|\r?\n/g;
+        var pemPublicKeyString = pemPublicKey.replace(regex, '');
         const pemPublicKeyBytes = decodeBase64String(pemPublicKeyString)
-        // const encoder = new TextEncoder();
-        // const pemPublicKeyBytes = encoder.encode(pemPublicKey);
-        console.log("pemPublicKeyBytes",pemPublicKeyBytes)
         const hashedPemPublicKey = await hashByteArray(pemPublicKeyBytes)
-        console.log("hashedPemPublicByte",hashedPemPublicKey)
         const initialEnrollmentId = encodeToString(hashedPemPublicKey)
-        console.log("initialEnrollmentId",initialEnrollmentId)
         const enrollmentID = initialEnrollmentId.slice(-40);
-        console.log("enrollmentID",enrollmentID)
         return enrollmentID 
       }
 
-      GetEnrollmentId();
+      const pemPublicKey = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAESCWxC7BJxDxbRu3C2I63dFFQJTNz2DKozmr96dI8GuqFFG9XWVTl8NJ46bEiIp3JBFgl2NLm8MmesENSrQLMmg==\n-----END PUBLIC KEY-----\n"
+      GetEnrollmentId(pemPublicKey);
 
 
   }
