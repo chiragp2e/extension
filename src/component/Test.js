@@ -24,12 +24,6 @@ export default function Test() {
   const [responseData, setResponseData] = useState("");
 
   const handleClick = async () => {
-    const domainName = "https://dev-kalp-gateway.p2eppl.com/transaction/v1";
-    const proposalUrl = domainName + "/proposal";
-    const endorsementUrl = domainName + "/endorse";
-    const submitUrl = domainName + "/submit";
-    const commitSubmitUrl = domainName + "/commitstatus";
-
     const privateKeyString = localStorage.getItem("privateKey");
     const publicKeyString = localStorage.getItem("publicKey");
     const enrollmentId = localStorage.getItem("enrollmentId");
@@ -39,7 +33,7 @@ export default function Test() {
     const channelName = "kalp";
     const chainCodeName = "myipr";
     const transactionName = "CreateNIU";
-    const assetValue = "Assetgaurav5001";
+    const assetValue = "Assetgaurav5013";
     const transactionParams = [
       '{"id":"' +
         assetValue +
@@ -82,7 +76,7 @@ export default function Test() {
       const result = JSON.stringify(makeTransaction);
       console.log(`transaction data2: ${result}`);
     } catch (error) {
-      throw error(error);
+      console.log(`error happenned while submitting transaction`,error)
     }
   };
 
@@ -100,10 +94,13 @@ export default function Test() {
 
     //info that is provided by Dapp user
     const channelName = "kalp";
-    const chainCodeName = "myipr";
-    const transactionName = "IsMinted";
-    const assetValue = "Assetgaurav2034";
-    const transactionParams = ["Assetgaurav2034", "ASSET-MYIPR"];
+    // const chainCodeName = "myipr";
+    // const transactionName = "IsMinted";
+    // const transactionParams = ["Assetgaurav5012", "ASSET-MYIPR"];
+
+    const chainCodeName = "koot"
+    const transactionName = "GetBalance"
+    const transactionParams =[`{"walletID": "NitinGaurav-01"}`]
     // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
     // if (transactionParams[0]==dummyTransactionParams[0]){
     //   console.log("gaurav transaction param are proper")
@@ -114,6 +111,7 @@ export default function Test() {
     console.log("publicKeyString", publicKeyString);
     console.log("Cert", cert);
 
+    try{
     const balance = await evaluateTransaction(
       Network.Stagenet,
       enrollmentId,
@@ -125,6 +123,9 @@ export default function Test() {
       transactionParams
     );
     console.log(`final response forevaluateTransaction :${balance}`);
+  }catch(error){
+    console.log(`error happenned while evaluating transaction`,error)
+  }
   };
 
   const handleClickCreateKeys = async () => {
