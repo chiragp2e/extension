@@ -33,7 +33,7 @@ export default function Test() {
     const channelName = "kalp";
     const chainCodeName = "myipr";
     const transactionName = "CreateNIU";
-    const assetValue = "Assetgaurav5013";
+    const assetValue = "Assetgaurav5014";
     const transactionParams = [
       '{"id":"' +
         assetValue +
@@ -94,13 +94,13 @@ export default function Test() {
 
     //info that is provided by Dapp user
     const channelName = "kalp";
-    // const chainCodeName = "myipr";
-    // const transactionName = "IsMinted";
-    // const transactionParams = ["Assetgaurav5012", "ASSET-MYIPR"];
+    const chainCodeName = "myipr";
+    const transactionName = "IsMinted";
+    const transactionParams = ["Assetgaurav5012", "ASSET-MYIPR"];
 
-    const chainCodeName = "koot"
-    const transactionName = "GetBalance"
-    const transactionParams =[`{"walletID": "NitinGaurav-01"}`]
+    // const chainCodeName = "koot"
+    // const transactionName = "GetBalance"
+    // const transactionParams =[`{"walletID": "NitinGaurav-01"}`]
     // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
     // if (transactionParams[0]==dummyTransactionParams[0]){
     //   console.log("gaurav transaction param are proper")
