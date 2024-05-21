@@ -16,6 +16,7 @@ import {
   getSeedPhrase,
   submitTransaction,
   evaluateTransaction,
+  registerAndEnrollUser,
 } from "test-kalp-wallet-package";
 const hashAlg = "SHA-256";
 const signAlg = "ECDSA";
@@ -145,7 +146,7 @@ export default function Test() {
       const enrollmentID = localStorage.getItem("enrollmentId");
       const createCSRKey = localStorage.getItem("csr");
       console.log(`enrollment id is :${enrollmentID} and csr:${createCSRKey}`);
-      const certificate = await register(
+      const certificate = await registerAndEnrollUser(
         Network.Stagenet,
         enrollmentID,
         createCSRKey
