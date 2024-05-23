@@ -35,7 +35,7 @@ export default function Test() {
     const channelName = "kalp";
     const chainCodeName = "myipr";
     const transactionName = "CreateNIU";
-    const assetValue = "Assetgaurav5038";
+    const assetValue = "Assetgaurav5044";
     const transactionParams = [
       '{"id":"' +
         assetValue +
@@ -45,6 +45,13 @@ export default function Test() {
         enrollmentId +
         '"],"location":"Dubai","address":"Jabelali"}',
     ];
+    // const transactionName = "TransferNIU";
+    // const transactionParams = ["[\"d1b0dbb12d5cb17c59b690d3aaad44162c1e650d\"]","[\"c928d1b4b50c266e54a02e06ff2f234878e5cf6f\"]","Assetnitss5014","ASSET-MYIPR","1",""];
+
+
+    // const chainCodeName = "nftm";
+    // const transactionName = "TransferNFTM";
+    // const transactionParams = ["[\"d1b0dbb12d5cb17c59b690d3aaad44162c1e650d\"]","[\"c928d1b4b50c266e54a02e06ff2f234878e5cf6f\"]","test0010","1"];
 
     // const ChainCodeName = "kyc"
     // const TransactionName = "CreateKycV1"
@@ -92,7 +99,9 @@ export default function Test() {
     const channelName = "kalp";
     const chainCodeName = "myipr";
     const transactionName = "IsMinted";
-    const transactionParams = ["Assetgaurav5012", "ASSET-MYIPR"];
+    const transactionParams = ["Assetgaurav5044", "ASSET-MYIPR"];
+    // const transactionName = "TransferNIU";
+    // const transactionParams = ["[\"d1b0dbb12d5cb17c59b690d3aaad44162c1e650d\"]","[\"c928d1b4b50c266e54a02e06ff2f234878e5cf6f\"]","Assetnitss5014","ASSET-MYIPR","1",""];
 
     // const chainCodeName = "koot"
     // const transactionName = "GetBalance"
