@@ -35,7 +35,7 @@ export default function Test() {
     const channelName = "kalp";
     const chainCodeName = "myipr";
     const transactionName = "CreateNIU";
-    const assetValue = "Assetgaurav5044";
+    const assetValue = "Assetgaurav5059";
     const transactionParams = [
       '{"id":"' +
         assetValue +
@@ -134,9 +134,68 @@ export default function Test() {
   };
 
   const handleClickCreateKeys = async () => {
-    const seed = await getSeedPhrase();
-    console.log(`seed is ${seed}`);
-    const { pemPublicKey, pemPrivateKey } = await getKeyPair(seed);
+
+    async function generateKeyPairUsingCryptoSubtle() {
+      try {
+          const keyPair = await window.crypto.subtle.generateKey(
+              {
+                  name: "ECDSA",
+                  namedCurve: "P-256", // or "P-384" or "P-521"
+              },
+              true, // whether the key is extractable (i.e., can be used in exportKey)
+              ["sign", "verify"] // key usages
+          );
+  
+          return keyPair;
+      } catch (err) {
+          console.error("Error generating key pair:", err);
+          return null,null
+      }
+    }
+
+    async function exportPublicKeyToPem(publicKey) {
+      try {
+          // Export the public key
+          const exportedKey = await crypto.subtle.exportKey("spki", publicKey);
+  
+          // Convert ArrayBuffer to base64-encoded string
+          const exportedAsString = Array.from(new Uint8Array(exportedKey))
+              .map(byte => String.fromCharCode(byte))
+              .join('');
+          const exportedAsBase64 = btoa(exportedAsString);
+  
+          // Format the PEM string
+          const pemString = `-----BEGIN PUBLIC KEY-----\n${exportedAsBase64}\n-----END PUBLIC KEY-----`;
+  
+          return pemString;
+      } catch (error) {
+          console.error('Error exporting public key:', error);
+      }
+  }
+
+  async function exportPrivateKeyAsPem(cryptoKey) {
+    // Export the key
+    const exportedKey = await crypto.subtle.exportKey('pkcs8', cryptoKey);
+
+    // Convert the exported key to PEM format
+    const exportedAsString = String.fromCharCode.apply(null, new Uint8Array(exportedKey));
+    const exportedAsBase64 = btoa(exportedAsString);
+    const pemExportedKey = `-----BEGIN PRIVATE KEY-----\n${exportedAsBase64}\n-----END PRIVATE KEY-----\n`;
+
+    return pemExportedKey;
+  }
+    
+    //const seed = await getSeedPhrase();
+    //console.log(`seed is ${seed}`);
+    var keyPair  = await generateKeyPairUsingCryptoSubtle();
+    const privateKeyCrypto = keyPair.privateKey
+    const publicKeyCrypto = keyPair.publicKey
+
+    var pemPublicKey = await exportPublicKeyToPem(publicKeyCrypto)
+    var pemPrivateKey = await exportPrivateKeyAsPem(privateKeyCrypto)
+  // const seed = await getSeedPhrase();
+  // console.log(`seed is ${seed}`);
+  // const { pemPublicKey, pemPrivateKey } = await getKeyPair(seed);
     console.log(`public is ${pemPublicKey}`);
     console.log(`private is ${pemPrivateKey}`);
     const enrollmentID = await getEnrollmentId(pemPublicKey);
@@ -164,7 +223,7 @@ export default function Test() {
 
   const handleClickCreateRS = async () =>{
     try{
-    const stringToBeSigned="pGsAJ1NXBoko7ptApudHGNrUpyawUaohptHm7CD1UbE=";
+    const stringToBeSigned="CAN86if+mmSmYgPvebOuEpkbA0Vr992jAde5dK10mFo=";
     const privateKeyString = localStorage.getItem("privateKey");
     const [sigr, sigs] = await getRandSvalue(privateKeyString, stringToBeSigned);
     console.log(`generated r and s ${sigr} ${sigs}`)
