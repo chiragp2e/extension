@@ -36,7 +36,7 @@ export default function Test() {
     const channelName = "kalp";
     const chainCodeName = "myipr";
     const transactionName = "CreateNIU";
-    const assetValue = "Assetgaurav5063";
+    const assetValue = "Assetgaurav5075";
     const transactionParams = [
       '{"id":"' +
         assetValue +
