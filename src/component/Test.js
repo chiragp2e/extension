@@ -894,13 +894,19 @@ export default function Test() {
     //   "1000000000000000"
     // ];
 
-    // const chainCodeName = "klp-abc123-cc";
-    const chainCodeName = "klp-def567-cc";
+    // const chainCodeName = "klp-abca103-cc";
+    // const chainCodeName = "klp-def571-cc";
 
     // const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
     // const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
     // const cert =  "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUVbc/NXhJDtDBk//bDucP9pYKAE8wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAyMjE1MjMwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDBiODc5NzA0\nMzNiMjI0OTRmYWZmMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAAQBmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeX\ncWZuz58HRipultAwG3u7XDrjsDXgQNe/4Ljwo4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiMGI4Nzk3MDQzM2IyMjQ5NGZhZmYxY2M3YTgx\nOWU3MWJkZGM3ODgwYyIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAJhNjbzg+C4ZKZurtOXwCMdx7avwgB+MU5UK6x6aGie7AiADkAw5jXNg\n+DuJ3vGoci9SW8gS9hvpEFvCXVG1bzGKDg==\n-----END CERTIFICATE-----";
     // const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7880c";
+
+      
+    // const transactionName = "Initialize";
+    // const transactionParams = [
+    //   "GINI", "GINI", "klp-def571-cc"
+    // ];
 
     // const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
     // const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
@@ -908,15 +914,15 @@ export default function Test() {
     // const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7406a4db053f81073922b8d3c1f9692116ea03ef2880c";
 
 
-    const privateKeyString = localStorage.getItem("privateKey");
-    const publicKeyString = localStorage.getItem("publicKey");
-    const cert = localStorage.getItem("cert");
-    const enrollmentId = localStorage.getItem("enrollmentId");
+    // const privateKeyString = localStorage.getItem("privateKey");
+    // const publicKeyString = localStorage.getItem("publicKey");
+    // const cert = localStorage.getItem("cert");
+    // const enrollmentId = localStorage.getItem("enrollmentId");
       
     //initialise the contract with kalp foundation -> have 5 min
     // const transactionName = "Initialize";
     // const unixTimestamp = Math.floor(Date.now() / 1000); // Get the current Unix timestamp (in seconds)
-    // const updatedTimestamp = unixTimestamp + 5 * 60;
+    // const updatedTimestamp = unixTimestamp + 3 * 60;
     // const formattedTimestamp = updatedTimestamp.toString();
     // console.log("timestamp ", formattedTimestamp)
     // const transactionParams = [
@@ -925,20 +931,26 @@ export default function Test() {
 
     // const transactionName = "SetGiniToken";
     // const transactionParams = [
-    //   "klp-abc123-cc"
+    //   "klp-abca103-cc"
     // ];
 
     // const transactionName = "AddBeneficiaries";
     // const transactionParams = [
-    //   'Team', `["b92406d3699952051d0ad501515dd894cbacf32d"]`, "[\"1000000000000000000000\"]"
+    //   'Team', `["633d135e4300cb1b1529fec9f96192a5146c7ba7"]`, "[\"1000000000000000000000\"]"
     // ];
 
-    const transactionName = "Claim";
-    const transactionParams = [
-      'Team'
-    ];
+    // const transactionName = "Claim";
+    // const transactionParams = [
+    //   'Team'
+    // ];
 
 
+
+
+    // const transactionName = "Claim";
+    // const transactionParams = [
+    //   'EcosystemReserve'
+    // ];
 
 
 
@@ -970,7 +982,7 @@ export default function Test() {
 
     // const transactionName = "AddBeneficiaries";
     // const transactionParams = [
-    //   'Team', `["8ac0462adffdc56f1ebd53fcba5e7ff9d856d8f5"]`, "[\"1000000000000000000\"]"
+    //   'Team', `["32b87f9674d0fbefeb4c37d9381e3f0e7811fe4f"]`, "[\"1000000000000000000\"]"
     // ];
 
     // switch to kalp foundation
@@ -998,7 +1010,8 @@ export default function Test() {
 
     ///=============================================================================================================
 
-    // const chainCodeName = "klp-abc123-cc";
+    // const chainCodeName = "klp-abcb102-cc";
+    // const chainCodeName = "klp-abca103-cc";
 
     // const privateKeyString = "-----BEGIN PRIVATE KEY-----\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCC8YKUWOOijd/K5Gqcr\nwA4xDUHlg1niw4AuyoKkfM6dLw==\n-----END PRIVATE KEY-----"
     // const publicKeyString = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEiGmenVSx32wUyvG3A+dpDupelrosb3e2qSHjiauf5VzbeTx23i9B1POyOdlPXymI/MnspCWYk4vyQhj2OI8OkQ==\n-----END PUBLIC KEY-----";
@@ -1015,32 +1028,56 @@ export default function Test() {
     // const cert =  "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUVbc/NXhJDtDBk//bDucP9pYKAE8wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAyMjE1MjMwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDBiODc5NzA0\nMzNiMjI0OTRmYWZmMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAAQBmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeX\ncWZuz58HRipultAwG3u7XDrjsDXgQNe/4Ljwo4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiMGI4Nzk3MDQzM2IyMjQ5NGZhZmYxY2M3YTgx\nOWU3MWJkZGM3ODgwYyIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAJhNjbzg+C4ZKZurtOXwCMdx7avwgB+MU5UK6x6aGie7AiADkAw5jXNg\n+DuJ3vGoci9SW8gS9hvpEFvCXVG1bzGKDg==\n-----END CERTIFICATE-----";
     // const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7880c";
 
+    // const chainCodeName = "klp-bridgeevents-cc";
+
+    // const transactionName = "AddEvent";
+    // const transactionParams = ["txID1", "senderAddress1", "receiverAddress1", "1000000000000000000", "FailedWithPendingRetries"];
+    // const transactionParams = ["txID2", "senderAddress2", "receiverAddress2", "1000000000000000000", "ReadByEthConnector"];
+    // const transactionParams = ["txID3", "senderAddress3", "receiverAddress3", "1000000000000000000", "ReadByKalpMiddleware"];
+    
     // const privateKeyString = localStorage.getItem("privateKey");
     // const publicKeyString = localStorage.getItem("publicKey");
     // const cert = localStorage.getItem("cert");
     // const enrollmentId = localStorage.getItem("enrollmentId");
-      
     // const transactionName = "Initialize";
     // const transactionParams = [
-    //   "GINI", "GINI", "klp-def567-cc"
+    //   "GINI", "GINI", "klp-def100-cc"
     // ];
+
+    // const transactionName = "SetUserRoles";
+    // const transactionParams = [
+    //   "{\"user\": \"78b8bb4998813f39a582c0a29be132f24a653932\",\"role\": \"KalpGatewayAdmin\",\"docType\": \"UserRoleMap\",\"desc\": \"This is the foundation admin role\"}"
+    // ];
+
+    // const transactionName = "DeleteUserRoles";
+    // const transactionParams = [
+    //   "gatewayAdmin123"
+    // ];
+
+
+// const transactionName = "BridgeToken";
+// const transactionParams = [`${enrollmentId}`, "1000000000000000000"];
+
+
+// const transactionName = "Approve";
+// const transactionParams = [`klp-abcb102-cc`, "1000000000000000000"];
 
 
 // const transactionName = "Transfer";
 // const transactionParams = [
-//     "78b8bb4998813f39a582c0a29be132f24a653832", "1001000000000000000"
+//     "0b87970433b22494faff1cc7a819e71bddc7880c", "50001000000000000000"
 //  ];
 
 // const transactionName = "Transfer";
 // const transactionParams = [
-//     "9c98599e1fd7b9058eebf93fbdac9c8df4679167", "101000000000000000"
+//   `${localStorage.getItem("enrollmentId")}`, "10001000000000000000"
 //  ];
 
 
 // for gatewya  admin
 // const transactionName = "Transfer";
 // const transactionParams = [
-//     `{"sender": "9c98599e1fd7b9058eebf93fbdac9c8df4679167"}`, "2000000000000000"
+//     `{"sender": "abd893b57a28463d4ce4573b7b71c062a7453a18"}`, "2000000000000000"
 //  ];
 
 // const transactionName = "";
@@ -1050,6 +1087,121 @@ export default function Test() {
 
 
 
+  const chainCodeName = "klp-abcb102-cc";
+    // const chainCodeName = "klp-abca103-cc";
+
+    // const privateKeyString = "-----BEGIN PRIVATE KEY-----\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCC8YKUWOOijd/K5Gqcr\nwA4xDUHlg1niw4AuyoKkfM6dLw==\n-----END PRIVATE KEY-----"
+    // const publicKeyString = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEiGmenVSx32wUyvG3A+dpDupelrosb3e2qSHjiauf5VzbeTx23i9B1POyOdlPXymI/MnspCWYk4vyQhj2OI8OkQ==\n-----END PUBLIC KEY-----";
+    // const cert =  "-----BEGIN CERTIFICATE-----\nMIIDdDCCAxugAwIBAgIUKMGhMhcLPAzz3jliqG+z4JlKQY8wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAyMjE4NDcwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDY3YzMwZmNi\nMjIzMTgyZmVmMWM0NzFhMjY1MjdiZmM0YzUwZDA5M2MwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAASIaZ6dVLHfbBTK8bcD52kO6l6Wuixvd7apIeOJq5/lXNt5PHbe\nL0HU87I52U9fKYj8yeykJZiTi/JCGPY4jw6Ro4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBT7ZOG1Hhg5qBZPaxn2scVLoxTfjDAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiNjdjMzBmY2IyMjMxODJmZWYxYzQ3MWEyNjUy\nN2JmYzRjNTBkMDkzYyIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nRwAwRAIgBS08XTqJrlOL4Op1YYybS6KzkzQnOTRlkWDDuzQozTQCIFtrsvgzqbZq\nvLd8FZaLiOvg4ugSCxxIoJO56lsTwCuQ\n-----END CERTIFICATE-----";
+    // const enrollmentId = "67c30fcb223182fef1c471a26527bfc4c50d093c";
+
+    // const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCDzR/IqdA0f5UG9GbXf\r\nX+UTVpzb2B8Lm1J+vYofuxDz0A==\r\n-----END PRIVATE KEY-----\r\n";
+    // const publicKeyString = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEsFyBON7MxJqd/y+oeU2GIneEvTHEAWjQVblG8CcYzjWdMo15fSkrEfTm4GuuFJ7U6FGggt9TZ70nOCX/KEYcsQ==\n-----END PUBLIC KEY-----\n";
+    // const enrollmentId = "7db506bd8714d0c61a9d9718ac6162207e48c2dc";
+    // const cert = "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUZHQ0BzMugzPgc0vOa/gpgjmY+GcwCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTIxNzA5MjEwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDdkYjUwNmJk\nODcxNGQwYzYxYTlkOTcxOGFjNjE2MjIwN2U0OGMyZGMwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAASwXIE43szEmp3/L6h5TYYid4S9McQBaNBVuUbwJxjONZ0yjXl9\nKSsR9Obga64UntToUaCC31NnvSc4Jf8oRhyxo4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBSQIL2I784vkDSs4jK7Kyk3otahpzAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiN2RiNTA2YmQ4NzE0ZDBjNjFhOWQ5NzE4YWM2\nMTYyMjA3ZTQ4YzJkYyIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAKipe29BX+SvhhuYk1SsiafialhXAjyg1O9DVSVxQd/3AiB5aGQQw6ye\nyBbVyzYrToNQxh0io1qLYL6LAplBCIm3HA==\n-----END CERTIFICATE-----\n";
+
+    const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
+    const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
+    const cert =  "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUVbc/NXhJDtDBk//bDucP9pYKAE8wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAyMjE1MjMwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDBiODc5NzA0\nMzNiMjI0OTRmYWZmMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAAQBmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeX\ncWZuz58HRipultAwG3u7XDrjsDXgQNe/4Ljwo4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiMGI4Nzk3MDQzM2IyMjQ5NGZhZmYxY2M3YTgx\nOWU3MWJkZGM3ODgwYyIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAJhNjbzg+C4ZKZurtOXwCMdx7avwgB+MU5UK6x6aGie7AiADkAw5jXNg\n+DuJ3vGoci9SW8gS9hvpEFvCXVG1bzGKDg==\n-----END CERTIFICATE-----";
+    const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7880c";
+
+    // BRIDGE ADMIN
+    // const privateKeyString = "-----BEGIN PRIVATE KEY-----\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCA6Nf1kiSi9QZ9dWXfI\ncSw6ISdmpqT37vPoyTC1JNAVYg==\n-----END PRIVATE KEY-----"
+    // const publicKeyString = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAESDeKCb++590re0g9yhLjLxw7XoD3xbmjcHafeU9cnry9KwUkaxhUVEYPtRClMb7A9AvHrRS4fhImcg0M7n08TA==\n-----END PUBLIC KEY-----";
+    // const enrollmentId = "7aaf07011bf81043918b214b3b592ed067dd6f21";
+    // const cert =  "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUTRSaD47n+B8AtN+5rphueZWNJxAwCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI2MDEwNTE3NTYwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDdhYWYwNzAx\nMWJmODEwNDM5MThiMjE0YjNiNTkyZWQwNjdkZDZmMjEwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAARIN4oJv77n3St7SD3KEuMvHDtegPfFuaNwdp95T1yevL0rBSRr\nGFRURg+1EKUxvsD0C8etFLh+EiZyDQzufTxMo4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBRBL3klrNCEvl6WiR6aZGzpZPq50jAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiN2FhZjA3MDExYmY4MTA0MzkxOGIyMTRiM2I1\nOTJlZDA2N2RkNmYyMSIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAOBS5YJUU+urXbwjub1ZHyzUGiB0w7btPSV2L29njVKJAiAYrYRYPeCc\nyRBoLns/BBRX7flpOEHl2qa7A+Bb/jr7og==\n-----END CERTIFICATE-----\n";
+
+    // const privateKeyString = localStorage.getItem("privateKey");
+    // const publicKeyString = localStorage.getItem("publicKey");
+    // const cert = localStorage.getItem("cert");
+    // const enrollmentId = localStorage.getItem("enrollmentId");
+    // const transactionName = "Initialize";
+    // const transactionParams = [
+    //   "GINI", "GINI", "klp-def100-cc"
+    // ];
+
+    // const transactionName = "SetUserRoles";
+    // const transactionParams = [
+    //   "{\"user\": \"78b8bb4998813f39a582c0a29be132f24a653932\",\"role\": \"KalpGatewayAdmin\",\"docType\": \"UserRoleMap\",\"desc\": \"This is the foundation admin role\"}"
+    // ];
+
+    // const transactionName = "Initialize";
+    // const transactionParams = [];
+
+    //   const transactionName = "SetChainID";
+    // const transactionParams = ["1"];
+
+    // const transactionName = "SetGiniToken";
+    // const transactionParams = ["klp-abca103-cc"];
+
+
+// const transactionName = "BridgeToken";
+// const transactionParams = [`${enrollmentId}`, "1000000000000000000"];
+
+
+const transactionName = "BridgeToken";
+const transactionParams = [`9fd43276b97ec3667350307eba30bf159cfba496`, "10000000000000000000"];
+
+
+// const transactionName = "HandleBridgeToken";
+// const transactionParams = [`9fd43276b97ec3667350307eba30bf159cfba496`, "ed7690127b2156b3c6c09ba9b557b3de394bc0ef", "10000000000000000000", "TxId3"];
+
+// const transactionName = "WithdrawToken";
+// const transactionParams = [];
+
+// const transactionName = "Approve";
+// const transactionParams = [`klp-abcb102-cc`, "1000000000000000000000"];
+
+
+// const transactionName = "Transfer";
+// const transactionParams = [
+//     "ed7690127b2156b3c6c09ba9b557b3de394bc0ef", "1000001000000000000000"
+//  ];
+
+// const transactionName = "Transfer";
+// const transactionParams = [
+//   `${localStorage.getItem("enrollmentId")}`, "10001000000000000000"
+//  ];
+
+
+// for gatewya  admin
+// const transactionName = "Transfer";
+// const transactionParams = [
+//     `{"sender": "abd893b57a28463d4ce4573b7b71c062a7453a18"}`, "2000000000000000"
+//  ];
+
+// const transactionName = "";
+// const transactionParams = []
+
+
+
+
+
+////=======================================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// const chainCodeName = "klp-xyz100-cc";
+// const transactionName = "BridgeToken";
+// const transactionParams = []
 
     // const channelName = "kalptantra";
     // const chainCodeName = "klp-6b616c70616363-cc";
@@ -1097,7 +1249,7 @@ export default function Test() {
     // const transactionName = "TransferNFTM";
     // const transactionParams = ["[\"d1b0dbb12d5cb17c59b690d3aaad44162c1e650d\"]","[\"c928d1b4b50c266e54a02e06ff2f234878e5cf6f\"]","test0010","1"];
  
-    // const chainCodeName = "kyc"
+    // const chainCodeName = "kyc"FailedWithPendingRetries
     // const transactionName = "CreateKycV1"
     // const transactionParams =[`{"docType":"kyc","userId":"67c30fcb223182fef1c471a26527bfc4c50d093c","kycId":"67c30fcb223182fef1c471a26527bfc4c50d093c","kycHash":"","isAbove18":true,"isAbove21":true,"isAbove60":false,"gender":"Male","kycProvider":"OneTrust","region":"APAC","country":"India"}`]
  
@@ -1133,7 +1285,113 @@ export default function Test() {
       console.log(`error happenned while submitting transaction`,error)
     }
   };
-  
+
+    
+  const handleClickEvaluateAllowance = async () => {
+    // const privateKeyString = localStorage.getItem("privateKey");
+    // const publicKeyString = localStorage.getItem("publicKey");
+    // const enrollmentId = localStorage.getItem("enrollmentId");
+    // const cert = localStorage.getItem("cert");
+
+    // const privateKeyString = `-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgYyRzHIVimm27q36ET6nKAQMyi1qBsgnze9zb9+nVlfyhRANCAAS2CAArj9tm1NNRO3tkeIc8WlkW065k7H5jftiDfVBH9BYCcDfiyLnl3hl2Inv/544bWSfCHkge0LL58CUVbwVW\n-----END PRIVATE KEY-----`;
+    // const publicKeyString = localStorage.getItem("publicKey");
+    // const enrollmentId = `9fd43276b97ec3667350307eba30bf159cfba496`;
+    // const cert = "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUeHgGi77tqBbKj72mYeW+QhpGy68wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAwOTA3MzIwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDlmZDQzMjc2\nYjk3ZWMzNjY3MzUwMzA3ZWJhMzBiZjE1OWNmYmE0OTYwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAATbL7QjKOBwyoxZG+cr2WAlq0arxN229L0hYC//TK43p4ADPAwp\nz7NPcr4MFxY0a6yto7uI6Lpm+hyTJYr3+QN2o4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBSgN9HeNJa82pGggyUaQmmyMXUkvDAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiOWZkNDMyNzZiOTdlYzM2NjczNTAzMDdlYmEz\nMGJmMTU5Y2ZiYTQ5NiIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAOkmGgXoMrBbiaqMmSzsWpAgO1WbogjYF0rtW1xYLDywAiBpJsRnCRkZ\n/NyG+Gl2OyK1vXlU9acpFpVVfIS3wEjgog==\n-----END CERTIFICATE-----\n";
+
+    const chainCodeName = "klp-abca103-cc";
+
+    const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
+    const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
+    const cert =  "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUVbc/NXhJDtDBk//bDucP9pYKAE8wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAyMjE1MjMwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDBiODc5NzA0\nMzNiMjI0OTRmYWZmMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAAQBmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeX\ncWZuz58HRipultAwG3u7XDrjsDXgQNe/4Ljwo4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiMGI4Nzk3MDQzM2IyMjQ5NGZhZmYxY2M3YTgx\nOWU3MWJkZGM3ODgwYyIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAJhNjbzg+C4ZKZurtOXwCMdx7avwgB+MU5UK6x6aGie7AiADkAw5jXNg\n+DuJ3vGoci9SW8gS9hvpEFvCXVG1bzGKDg==\n-----END CERTIFICATE-----";
+    const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7880c";
+
+    // const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
+    // const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
+    // const cert = "-----BEGIN CERTIFICATE-----\nMIIDYjCCAwigAwIBAgIUeNWXXy34IUrkrF6bNT1+OcYi7bMwCgYIKoZIzj0EAwIw\ngbIxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxGjAYBgNVBAMTEW1haWxhYnMtaW50LWFkbWluMB4XDTI0MDQwMzEy\nNDYwMFoXDTI1MTIxNjE2MzUwMFowgb0xCzAJBgNVBAYTAklOMRYwFAYDVQQIEw1Z\nb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYDVQQKExFZ\nb3VyIE9yZ2FuaXphdGlvbjEvMA0GA1UECxMGY2xpZW50MA4GA1UECxMHY2xpZW50\nczAOBgNVBAsTB21haWxhYnMxMTAvBgNVBAMTKDBiODc5NzA0MzNiMjI0OTRmYWZm\nMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQB\nmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeXcWZuz58HRipultAw\nG3u7XDrjsDXgQNe/4Ljwo4HuMIHrMA4GA1UdDwEB/wQEAwIHgDAMBgNVHRMBAf8E\nAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAfBgNVHSMEGDAWgBQL\nV8Mle4nas0fsRK5Am2uPqDP0EjCBigYIKgMEBQYHCAEEfnsiYXR0cnMiOnsiaGYu\nQWZmaWxpYXRpb24iOiJtYWlsYWJzLmNsaWVudHMiLCJoZi5FbnJvbGxtZW50SUQi\nOiIwYjg3OTcwNDMzYjIyNDk0ZmFmZjFjYzdhODE5ZTcxYmRkYzc4ODBjIiwiaGYu\nVHlwZSI6ImNsaWVudCJ9fTAKBggqhkjOPQQDAgNIADBFAiEAinj+oWyE/Ykw/nvA\ngyYHXztATLfxK/+dObVMLdjcyj4CIFkqUuqBf+EOc1H5SpD/yGJeNqi2qj5g703Y\nZyTCCiMR\n-----END CERTIFICATE-----\n"
+    // const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7880c";
+
+    //info that is provided by Dapp user
+    const channelName = "kalp";
+
+    // const transactionName = "GetTotalClaims";
+    // const transactionParams = [
+    //     "0b87970433b22494faff1cc7a819e71bddc7880c"
+    //   ];
+    
+      // const transactionName = "GetTotalClaims";
+      const transactionName = "Allowance";
+      const transactionParams = ["0b87970433b22494faff1cc7a819e71bddc7880c", "klp-abcb102-cc"]
+
+      // const transactionName = "GetGatewayAdminAddress";
+      // const transactionParams = ["gatewayAdmin123"]
+
+    // const transactionName = "BalanceOf";
+    // const transactionParams = [
+    //   "5863bef590632fb525b1a8c569d221be2244e16f"
+    // ];
+    
+      // const transactionParams = [
+      //   "158b98085326d21fc488f6abd1c1c38334cb4346"
+      // ]
+
+      // const transactionParams = [
+      //   "b0f04e1e701011bc117605a1d979c5cc8e312d3a"
+      // ]
+      // const transactionParams = [
+      //   "klp-def571-cc"
+      // ]
+      // const transactionName = "GetAllocationsForAllVestings";
+      // const transactionParams = [
+      //   "0b87970433b22494faff1cc7a819e71bddc7880c"
+      // ]
+
+      // const transactionName = "GetAllocationsForAllVestings";
+      // const transactionParams = [
+      //   "44347983f159218627451789ef61efd00ee22c17"
+      // ]
+
+    // const chainCodeName = "kalpacc";
+    // const transactionName = "GetGasFees";
+    // const assetValue = "Assetgaurav508909095";
+    // const transactionParams = [""]
+    //info that is provided by Dapp user
+    // const channelName = "kalp";
+    // const chainCodeName = "myipr";
+    // const transactionName = "IsMinted";
+    // const transactionParams = ["Assetgaurav508909095", "ASSET-MYIPR"];
+    // const transactionName = "TransferNIU";
+    // const transactionParams = ["[\"d1b0dbb12d5cb17c59b690d3aaad44162c1e650d\"]","[\"c928d1b4b50c266e54a02e06ff2f234878e5cf6f\"]","Assetnitss5014","ASSET-MYIPR","1",""];
+
+    // const chainCodeName = "koot"
+    // const transactionName = "GetBalance"
+    // const transactionParams =[`{"walletID": "NitinGaurav-01"}`]
+    // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
+    // if (transactionParams[0]==dummyTransactionParams[0]){
+    //   console.log("gaurav transaction param are proper")
+    // }
+    console.log("enrollmentID", enrollmentId);
+    console.log("transactionParams", transactionParams);
+    console.log("privateKeyString", privateKeyString);
+    console.log("publicKeyString", publicKeyString);
+    console.log("Cert", cert);
+
+    try{
+    const balance = await evaluateTransaction(
+      Network.Stagenet,
+      enrollmentId,
+      privateKeyString,
+      cert,
+      channelName,
+      chainCodeName,
+      transactionName,
+      transactionParams
+    );
+    console.log(`final response forevaluateTransaction :${balance}`);
+  }catch(error){
+    console.log(`error happenned while evaluating transaction`,error)
+  }
+  };
+
   const handleClickEvaluateGetTotalUTXO = async () => {
     // const privateKeyString = localStorage.getItem("privateKey");
     // const publicKeyString = localStorage.getItem("publicKey");
@@ -1145,7 +1403,7 @@ export default function Test() {
     // const enrollmentId = `9fd43276b97ec3667350307eba30bf159cfba496`;
     // const cert = "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUeHgGi77tqBbKj72mYeW+QhpGy68wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAwOTA3MzIwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDlmZDQzMjc2\nYjk3ZWMzNjY3MzUwMzA3ZWJhMzBiZjE1OWNmYmE0OTYwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAATbL7QjKOBwyoxZG+cr2WAlq0arxN229L0hYC//TK43p4ADPAwp\nz7NPcr4MFxY0a6yto7uI6Lpm+hyTJYr3+QN2o4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBSgN9HeNJa82pGggyUaQmmyMXUkvDAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiOWZkNDMyNzZiOTdlYzM2NjczNTAzMDdlYmEz\nMGJmMTU5Y2ZiYTQ5NiIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAOkmGgXoMrBbiaqMmSzsWpAgO1WbogjYF0rtW1xYLDywAiBpJsRnCRkZ\n/NyG+Gl2OyK1vXlU9acpFpVVfIS3wEjgog==\n-----END CERTIFICATE-----\n";
 
-    const chainCodeName = "klp-abc123-cc";
+    const chainCodeName = "klp-abca103-cc";
 
     const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
     const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
@@ -1169,6 +1427,9 @@ export default function Test() {
       const transactionName = "GetTotalSUMUTXO";
       const transactionParams = []
 
+      // const transactionName = "GetGatewayAdminAddress";
+      // const transactionParams = ["gatewayAdmin123"]
+
     // const transactionName = "BalanceOf";
     // const transactionParams = [
     //   "5863bef590632fb525b1a8c569d221be2244e16f"
@@ -1182,7 +1443,213 @@ export default function Test() {
       //   "b0f04e1e701011bc117605a1d979c5cc8e312d3a"
       // ]
       // const transactionParams = [
-      //   "klp-def567-cc"
+      //   "klp-def571-cc"
+      // ]
+      // const transactionName = "GetAllocationsForAllVestings";
+      // const transactionParams = [
+      //   "0b87970433b22494faff1cc7a819e71bddc7880c"
+      // ]
+
+      // const transactionName = "GetAllocationsForAllVestings";
+      // const transactionParams = [
+      //   "44347983f159218627451789ef61efd00ee22c17"
+      // ]
+
+    // const chainCodeName = "kalpacc";
+    // const transactionName = "GetGasFees";
+    // const assetValue = "Assetgaurav508909095";
+    // const transactionParams = [""]
+    //info that is provided by Dapp user
+    // const channelName = "kalp";
+    // const chainCodeName = "myipr";
+    // const transactionName = "IsMinted";
+    // const transactionParams = ["Assetgaurav508909095", "ASSET-MYIPR"];
+    // const transactionName = "TransferNIU";
+    // const transactionParams = ["[\"d1b0dbb12d5cb17c59b690d3aaad44162c1e650d\"]","[\"c928d1b4b50c266e54a02e06ff2f234878e5cf6f\"]","Assetnitss5014","ASSET-MYIPR","1",""];
+
+    // const chainCodeName = "koot"
+    // const transactionName = "GetBalance"
+    // const transactionParams =[`{"walletID": "NitinGaurav-01"}`]
+    // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
+    // if (transactionParams[0]==dummyTransactionParams[0]){
+    //   console.log("gaurav transaction param are proper")
+    // }
+    console.log("enrollmentID", enrollmentId);
+    console.log("transactionParams", transactionParams);
+    console.log("privateKeyString", privateKeyString);
+    console.log("publicKeyString", publicKeyString);
+    console.log("Cert", cert);
+
+    try{
+    const balance = await evaluateTransaction(
+      Network.Stagenet,
+      enrollmentId,
+      privateKeyString,
+      cert,
+      channelName,
+      chainCodeName,
+      transactionName,
+      transactionParams
+    );
+    console.log(`final response forevaluateTransaction :${balance}`);
+  }catch(error){
+    console.log(`error happenned while evaluating transaction`,error)
+  }
+  };
+
+  const handleClickEvaluateGetTotalClaims = async () => {
+    const privateKeyString = localStorage.getItem("privateKey");
+    const publicKeyString = localStorage.getItem("publicKey");
+    const enrollmentId = localStorage.getItem("enrollmentId");
+    const cert = localStorage.getItem("cert");
+
+    // const privateKeyString = `-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgYyRzHIVimm27q36ET6nKAQMyi1qBsgnze9zb9+nVlfyhRANCAAS2CAArj9tm1NNRO3tkeIc8WlkW065k7H5jftiDfVBH9BYCcDfiyLnl3hl2Inv/544bWSfCHkge0LL58CUVbwVW\n-----END PRIVATE KEY-----`;
+    // const publicKeyString = localStorage.getItem("publicKey");
+    // const enrollmentId = `9fd43276b97ec3667350307eba30bf159cfba496`;
+    // const cert = "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUeHgGi77tqBbKj72mYeW+QhpGy68wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAwOTA3MzIwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDlmZDQzMjc2\nYjk3ZWMzNjY3MzUwMzA3ZWJhMzBiZjE1OWNmYmE0OTYwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAATbL7QjKOBwyoxZG+cr2WAlq0arxN229L0hYC//TK43p4ADPAwp\nz7NPcr4MFxY0a6yto7uI6Lpm+hyTJYr3+QN2o4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBSgN9HeNJa82pGggyUaQmmyMXUkvDAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiOWZkNDMyNzZiOTdlYzM2NjczNTAzMDdlYmEz\nMGJmMTU5Y2ZiYTQ5NiIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAOkmGgXoMrBbiaqMmSzsWpAgO1WbogjYF0rtW1xYLDywAiBpJsRnCRkZ\n/NyG+Gl2OyK1vXlU9acpFpVVfIS3wEjgog==\n-----END CERTIFICATE-----\n";
+
+    const chainCodeName = "klp-def571-cc";
+
+    // const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
+    // const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
+    // const cert =  "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUVbc/NXhJDtDBk//bDucP9pYKAE8wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAyMjE1MjMwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDBiODc5NzA0\nMzNiMjI0OTRmYWZmMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAAQBmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeX\ncWZuz58HRipultAwG3u7XDrjsDXgQNe/4Ljwo4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiMGI4Nzk3MDQzM2IyMjQ5NGZhZmYxY2M3YTgx\nOWU3MWJkZGM3ODgwYyIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAJhNjbzg+C4ZKZurtOXwCMdx7avwgB+MU5UK6x6aGie7AiADkAw5jXNg\n+DuJ3vGoci9SW8gS9hvpEFvCXVG1bzGKDg==\n-----END CERTIFICATE-----";
+    // const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7880c";
+
+    // const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
+    // const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
+    // const cert = "-----BEGIN CERTIFICATE-----\nMIIDYjCCAwigAwIBAgIUeNWXXy34IUrkrF6bNT1+OcYi7bMwCgYIKoZIzj0EAwIw\ngbIxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxGjAYBgNVBAMTEW1haWxhYnMtaW50LWFkbWluMB4XDTI0MDQwMzEy\nNDYwMFoXDTI1MTIxNjE2MzUwMFowgb0xCzAJBgNVBAYTAklOMRYwFAYDVQQIEw1Z\nb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYDVQQKExFZ\nb3VyIE9yZ2FuaXphdGlvbjEvMA0GA1UECxMGY2xpZW50MA4GA1UECxMHY2xpZW50\nczAOBgNVBAsTB21haWxhYnMxMTAvBgNVBAMTKDBiODc5NzA0MzNiMjI0OTRmYWZm\nMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQB\nmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeXcWZuz58HRipultAw\nG3u7XDrjsDXgQNe/4Ljwo4HuMIHrMA4GA1UdDwEB/wQEAwIHgDAMBgNVHRMBAf8E\nAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAfBgNVHSMEGDAWgBQL\nV8Mle4nas0fsRK5Am2uPqDP0EjCBigYIKgMEBQYHCAEEfnsiYXR0cnMiOnsiaGYu\nQWZmaWxpYXRpb24iOiJtYWlsYWJzLmNsaWVudHMiLCJoZi5FbnJvbGxtZW50SUQi\nOiIwYjg3OTcwNDMzYjIyNDk0ZmFmZjFjYzdhODE5ZTcxYmRkYzc4ODBjIiwiaGYu\nVHlwZSI6ImNsaWVudCJ9fTAKBggqhkjOPQQDAgNIADBFAiEAinj+oWyE/Ykw/nvA\ngyYHXztATLfxK/+dObVMLdjcyj4CIFkqUuqBf+EOc1H5SpD/yGJeNqi2qj5g703Y\nZyTCCiMR\n-----END CERTIFICATE-----\n"
+    // const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7880c";
+
+    //info that is provided by Dapp user
+    const channelName = "kalp";
+
+    // const transactionName = "GetTotalClaims";
+    // const transactionParams = [
+    //     "0b87970433b22494faff1cc7a819e71bddc7880c"
+    //   ];
+    
+      // const transactionName = "GetTotalClaims";
+      const transactionName = "GetTotalClaims";
+      const transactionParams = [`${enrollmentId}`]
+      
+
+    // const transactionName = "BalanceOf";
+    // const transactionParams = [
+    //   "5863bef590632fb525b1a8c569d221be2244e16f"
+    // ];
+    
+      // const transactionParams = [
+      //   "158b98085326d21fc488f6abd1c1c38334cb4346"
+      // ]
+
+      // const transactionParams = [
+      //   "b0f04e1e701011bc117605a1d979c5cc8e312d3a"
+      // ]
+      // const transactionParams = [
+      //   "klp-def571-cc"
+      // ]
+      // const transactionName = "GetAllocationsForAllVestings";
+      // const transactionParams = [
+      //   "0b87970433b22494faff1cc7a819e71bddc7880c"
+      // ]
+
+      // const transactionName = "GetAllocationsForAllVestings";
+      // const transactionParams = [
+      //   "44347983f159218627451789ef61efd00ee22c17"
+      // ]
+
+    // const chainCodeName = "kalpacc";
+    // const transactionName = "GetGasFees";
+    // const assetValue = "Assetgaurav508909095";
+    // const transactionParams = [""]
+    //info that is provided by Dapp user
+    // const channelName = "kalp";
+    // const chainCodeName = "myipr";
+    // const transactionName = "IsMinted";
+    // const transactionParams = ["Assetgaurav508909095", "ASSET-MYIPR"];
+    // const transactionName = "TransferNIU";
+    // const transactionParams = ["[\"d1b0dbb12d5cb17c59b690d3aaad44162c1e650d\"]","[\"c928d1b4b50c266e54a02e06ff2f234878e5cf6f\"]","Assetnitss5014","ASSET-MYIPR","1",""];
+
+    // const chainCodeName = "koot"
+    // const transactionName = "GetBalance"
+    // const transactionParams =[`{"walletID": "NitinGaurav-01"}`]
+    // const dummyTransactionParams = ["{\"id\":\"Assetgaurav109\",\"docType\":\"ASSET-MYIPR\",\"name\":\"People$1111111111 1111111111111111111111111111\",\"type\":\"Real Estate\",\"desc\":\"Real 1111111\",\"status\":\"COMPLETED\",\"assetDigest\":\"Assetgaurav109\",\"uri\":\"12345678914\",\"account\":[\"cbd63aa04757afe5bb7f82988df60056bd84c3a8\"],\"location\":\"Dubai\",\"address\":\"Jabelali\"}"]
+    // if (transactionParams[0]==dummyTransactionParams[0]){
+    //   console.log("gaurav transaction param are proper")
+    // }
+    console.log("enrollmentID", enrollmentId);
+    console.log("transactionParams", transactionParams);
+    console.log("privateKeyString", privateKeyString);
+    console.log("publicKeyString", publicKeyString);
+    console.log("Cert", cert);
+
+    try{
+    const balance = await evaluateTransaction(
+      Network.Stagenet,
+      enrollmentId,
+      privateKeyString,
+      cert,
+      channelName,
+      chainCodeName,
+      transactionName,
+      transactionParams
+    );
+    console.log(`final response forevaluateTransaction :${balance}`);
+  }catch(error){
+    console.log(`error happenned while evaluating transaction`,error)
+  }
+  };
+
+
+  const handleClickEvaluateGetAllocationAfterVesting = async () => {
+    const privateKeyString = localStorage.getItem("privateKey");
+    const publicKeyString = localStorage.getItem("publicKey");
+    const enrollmentId = localStorage.getItem("enrollmentId");
+    const cert = localStorage.getItem("cert");
+
+    // const privateKeyString = `-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgYyRzHIVimm27q36ET6nKAQMyi1qBsgnze9zb9+nVlfyhRANCAAS2CAArj9tm1NNRO3tkeIc8WlkW065k7H5jftiDfVBH9BYCcDfiyLnl3hl2Inv/544bWSfCHkge0LL58CUVbwVW\n-----END PRIVATE KEY-----`;
+    // const publicKeyString = localStorage.getItem("publicKey");
+    // const enrollmentId = `9fd43276b97ec3667350307eba30bf159cfba496`;
+    // const cert = "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUeHgGi77tqBbKj72mYeW+QhpGy68wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAwOTA3MzIwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDlmZDQzMjc2\nYjk3ZWMzNjY3MzUwMzA3ZWJhMzBiZjE1OWNmYmE0OTYwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAATbL7QjKOBwyoxZG+cr2WAlq0arxN229L0hYC//TK43p4ADPAwp\nz7NPcr4MFxY0a6yto7uI6Lpm+hyTJYr3+QN2o4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBSgN9HeNJa82pGggyUaQmmyMXUkvDAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiOWZkNDMyNzZiOTdlYzM2NjczNTAzMDdlYmEz\nMGJmMTU5Y2ZiYTQ5NiIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAOkmGgXoMrBbiaqMmSzsWpAgO1WbogjYF0rtW1xYLDywAiBpJsRnCRkZ\n/NyG+Gl2OyK1vXlU9acpFpVVfIS3wEjgog==\n-----END CERTIFICATE-----\n";
+
+    const chainCodeName = "klp-def571-cc";
+
+    // const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
+    // const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
+    // const cert =  "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUVbc/NXhJDtDBk//bDucP9pYKAE8wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAyMjE1MjMwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDBiODc5NzA0\nMzNiMjI0OTRmYWZmMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAAQBmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeX\ncWZuz58HRipultAwG3u7XDrjsDXgQNe/4Ljwo4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiMGI4Nzk3MDQzM2IyMjQ5NGZhZmYxY2M3YTgx\nOWU3MWJkZGM3ODgwYyIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAJhNjbzg+C4ZKZurtOXwCMdx7avwgB+MU5UK6x6aGie7AiADkAw5jXNg\n+DuJ3vGoci9SW8gS9hvpEFvCXVG1bzGKDg==\n-----END CERTIFICATE-----";
+    // const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7880c";
+
+    // const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
+    // const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
+    // const cert = "-----BEGIN CERTIFICATE-----\nMIIDYjCCAwigAwIBAgIUeNWXXy34IUrkrF6bNT1+OcYi7bMwCgYIKoZIzj0EAwIw\ngbIxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxGjAYBgNVBAMTEW1haWxhYnMtaW50LWFkbWluMB4XDTI0MDQwMzEy\nNDYwMFoXDTI1MTIxNjE2MzUwMFowgb0xCzAJBgNVBAYTAklOMRYwFAYDVQQIEw1Z\nb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYDVQQKExFZ\nb3VyIE9yZ2FuaXphdGlvbjEvMA0GA1UECxMGY2xpZW50MA4GA1UECxMHY2xpZW50\nczAOBgNVBAsTB21haWxhYnMxMTAvBgNVBAMTKDBiODc5NzA0MzNiMjI0OTRmYWZm\nMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQB\nmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeXcWZuz58HRipultAw\nG3u7XDrjsDXgQNe/4Ljwo4HuMIHrMA4GA1UdDwEB/wQEAwIHgDAMBgNVHRMBAf8E\nAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAfBgNVHSMEGDAWgBQL\nV8Mle4nas0fsRK5Am2uPqDP0EjCBigYIKgMEBQYHCAEEfnsiYXR0cnMiOnsiaGYu\nQWZmaWxpYXRpb24iOiJtYWlsYWJzLmNsaWVudHMiLCJoZi5FbnJvbGxtZW50SUQi\nOiIwYjg3OTcwNDMzYjIyNDk0ZmFmZjFjYzdhODE5ZTcxYmRkYzc4ODBjIiwiaGYu\nVHlwZSI6ImNsaWVudCJ9fTAKBggqhkjOPQQDAgNIADBFAiEAinj+oWyE/Ykw/nvA\ngyYHXztATLfxK/+dObVMLdjcyj4CIFkqUuqBf+EOc1H5SpD/yGJeNqi2qj5g703Y\nZyTCCiMR\n-----END CERTIFICATE-----\n"
+    // const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7880c";
+
+    //info that is provided by Dapp user
+    const channelName = "kalp";
+
+    // const transactionName = "GetTotalClaims";
+    // const transactionParams = [
+    //     "0b87970433b22494faff1cc7a819e71bddc7880c"
+    //   ];
+    
+      // const transactionName = "GetTotalClaims";
+      const transactionName = "GetAllocationsForAllVestings";
+      const transactionParams = [`${enrollmentId}`]
+
+    // const transactionName = "BalanceOf";
+    // const transactionParams = [
+    //   "5863bef590632fb525b1a8c569d221be2244e16f"
+    // ];
+    
+      // const transactionParams = [
+      //   "158b98085326d21fc488f6abd1c1c38334cb4346"
+      // ]
+
+      // const transactionParams = [
+      //   "b0f04e1e701011bc117605a1d979c5cc8e312d3a"
+      // ]
+      // const transactionParams = [
+      //   "klp-def571-cc"
       // ]
       // const transactionName = "GetAllocationsForAllVestings";
       // const transactionParams = [
@@ -1247,8 +1714,8 @@ export default function Test() {
     // const enrollmentId = `9fd43276b97ec3667350307eba30bf159cfba496`;
     // const cert = "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUeHgGi77tqBbKj72mYeW+QhpGy68wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAwOTA3MzIwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDlmZDQzMjc2\nYjk3ZWMzNjY3MzUwMzA3ZWJhMzBiZjE1OWNmYmE0OTYwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAATbL7QjKOBwyoxZG+cr2WAlq0arxN229L0hYC//TK43p4ADPAwp\nz7NPcr4MFxY0a6yto7uI6Lpm+hyTJYr3+QN2o4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBSgN9HeNJa82pGggyUaQmmyMXUkvDAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiOWZkNDMyNzZiOTdlYzM2NjczNTAzMDdlYmEz\nMGJmMTU5Y2ZiYTQ5NiIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAOkmGgXoMrBbiaqMmSzsWpAgO1WbogjYF0rtW1xYLDywAiBpJsRnCRkZ\n/NyG+Gl2OyK1vXlU9acpFpVVfIS3wEjgog==\n-----END CERTIFICATE-----\n";
 
-    const chainCodeName = "klp-abc123-cc";
-
+    const chainCodeName = "klp-abca103-cc";
+    
     const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
     const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
     const cert =  "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUVbc/NXhJDtDBk//bDucP9pYKAE8wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAyMjE1MjMwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDBiODc5NzA0\nMzNiMjI0OTRmYWZmMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAAQBmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeX\ncWZuz58HRipultAwG3u7XDrjsDXgQNe/4Ljwo4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiMGI4Nzk3MDQzM2IyMjQ5NGZhZmYxY2M3YTgx\nOWU3MWJkZGM3ODgwYyIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAJhNjbzg+C4ZKZurtOXwCMdx7avwgB+MU5UK6x6aGie7AiADkAw5jXNg\n+DuJ3vGoci9SW8gS9hvpEFvCXVG1bzGKDg==\n-----END CERTIFICATE-----";
@@ -1271,20 +1738,24 @@ export default function Test() {
       // const transactionName = "GetTotalSUMUTXO";
       // const transactionParams = []
 
-    const transactionName = "BalanceOf";
-    const transactionParams = [
-      "b92406d3699952051d0ad501515dd894cbacf32d"
-    ];
+    // const transactionName = "GetEvent";
+    // const transactionParams = [
+    //   `${localStorage.getItem("enrollmentId")}`
+    // ];
     
       // const transactionParams = [
-      //   "158b98085326d21fc488f6abd1c1c38334cb4346"
+      //   "FailedWithPendingRetries"
       // ]
 
+    const transactionName = "BalanceOf";
+      const transactionParams = [
+        "e1b1932dfbd7e4404b03659d9432d2042a5ac061"
+        // "8bcbf446c779ef999ab92d7136402addf546f28b",
+        // "7aaf07011bf81043918b214b3b592ed067dd6f21"
+        // "ed7690127b2156b3c6c09ba9b557b3de394bc0ef"
+      ]
       // const transactionParams = [
-      //   "b0f04e1e701011bc117605a1d979c5cc8e312d3a"
-      // ]
-      // const transactionParams = [
-      //   "klp-def567-cc"
+      //   "klp-def571-cc"
       // ]
       // const transactionName = "GetAllocationsForAllVestings";
       // const transactionParams = [
@@ -1338,18 +1809,8 @@ export default function Test() {
   }
   };
 
-  const handleClickEvaluateFoundation = async () => {
-    // const privateKeyString = localStorage.getItem("privateKey");
-    // const publicKeyString = localStorage.getItem("publicKey");
-    // const enrollmentId = localStorage.getItem("enrollmentId");
-    // const cert = localStorage.getItem("cert");
-
-    // const privateKeyString = `-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgYyRzHIVimm27q36ET6nKAQMyi1qBsgnze9zb9+nVlfyhRANCAAS2CAArj9tm1NNRO3tkeIc8WlkW065k7H5jftiDfVBH9BYCcDfiyLnl3hl2Inv/544bWSfCHkge0LL58CUVbwVW\n-----END PRIVATE KEY-----`;
-    // const publicKeyString = localStorage.getItem("publicKey");
-    // const enrollmentId = `9fd43276b97ec3667350307eba30bf159cfba496`;
-    // const cert = "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUeHgGi77tqBbKj72mYeW+QhpGy68wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAwOTA3MzIwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDlmZDQzMjc2\nYjk3ZWMzNjY3MzUwMzA3ZWJhMzBiZjE1OWNmYmE0OTYwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAATbL7QjKOBwyoxZG+cr2WAlq0arxN229L0hYC//TK43p4ADPAwp\nz7NPcr4MFxY0a6yto7uI6Lpm+hyTJYr3+QN2o4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBSgN9HeNJa82pGggyUaQmmyMXUkvDAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiOWZkNDMyNzZiOTdlYzM2NjczNTAzMDdlYmEz\nMGJmMTU5Y2ZiYTQ5NiIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAOkmGgXoMrBbiaqMmSzsWpAgO1WbogjYF0rtW1xYLDywAiBpJsRnCRkZ\n/NyG+Gl2OyK1vXlU9acpFpVVfIS3wEjgog==\n-----END CERTIFICATE-----\n";
-
-    const chainCodeName = "klp-abc123-cc";
+  const handleClickGetBalanceOfBridgeCOntract = async () => {
+    const chainCodeName = "klp-abca103-cc";
 
     const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
     const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
@@ -1383,7 +1844,71 @@ export default function Test() {
       //   "b0f04e1e701011bc117605a1d979c5cc8e312d3a"
       // ]
       // const transactionParams = [
-      //   "klp-def567-cc"
+      //   "klp-def571-cc"
+      // ]
+      // const transactionName = "GetAllocationsForAllVestings";
+      const transactionParams = [
+        "klp-abcb102-cc"
+      ]
+      
+    console.log("enrollmentID", enrollmentId);
+    console.log("transactionParams", transactionParams);
+    console.log("privateKeyString", privateKeyString);
+    console.log("publicKeyString", publicKeyString);
+    console.log("Cert", cert);
+
+    try{
+    const balance = await evaluateTransaction(
+      Network.Stagenet,
+      enrollmentId,
+      privateKeyString,
+      cert,
+      channelName,
+      chainCodeName,
+      transactionName,
+      transactionParams
+    );
+    console.log(`final response forevaluateTransaction :${balance}`);
+  }catch(error){
+    console.log(`error happenned while evaluating transaction`,error)
+  }
+  };
+  const handleClickEvaluateFoundation = async () => {
+    const chainCodeName = "klp-abca103-cc";
+
+    const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
+    const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
+    const cert =  "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUVbc/NXhJDtDBk//bDucP9pYKAE8wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAyMjE1MjMwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDBiODc5NzA0\nMzNiMjI0OTRmYWZmMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAAQBmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeX\ncWZuz58HRipultAwG3u7XDrjsDXgQNe/4Ljwo4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiMGI4Nzk3MDQzM2IyMjQ5NGZhZmYxY2M3YTgx\nOWU3MWJkZGM3ODgwYyIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAJhNjbzg+C4ZKZurtOXwCMdx7avwgB+MU5UK6x6aGie7AiADkAw5jXNg\n+DuJ3vGoci9SW8gS9hvpEFvCXVG1bzGKDg==\n-----END CERTIFICATE-----";
+    const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7880c";
+
+    // const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
+    // const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
+    // const cert = "-----BEGIN CERTIFICATE-----\nMIIDYjCCAwigAwIBAgIUeNWXXy34IUrkrF6bNT1+OcYi7bMwCgYIKoZIzj0EAwIw\ngbIxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxGjAYBgNVBAMTEW1haWxhYnMtaW50LWFkbWluMB4XDTI0MDQwMzEy\nNDYwMFoXDTI1MTIxNjE2MzUwMFowgb0xCzAJBgNVBAYTAklOMRYwFAYDVQQIEw1Z\nb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYDVQQKExFZ\nb3VyIE9yZ2FuaXphdGlvbjEvMA0GA1UECxMGY2xpZW50MA4GA1UECxMHY2xpZW50\nczAOBgNVBAsTB21haWxhYnMxMTAvBgNVBAMTKDBiODc5NzA0MzNiMjI0OTRmYWZm\nMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQB\nmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeXcWZuz58HRipultAw\nG3u7XDrjsDXgQNe/4Ljwo4HuMIHrMA4GA1UdDwEB/wQEAwIHgDAMBgNVHRMBAf8E\nAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAfBgNVHSMEGDAWgBQL\nV8Mle4nas0fsRK5Am2uPqDP0EjCBigYIKgMEBQYHCAEEfnsiYXR0cnMiOnsiaGYu\nQWZmaWxpYXRpb24iOiJtYWlsYWJzLmNsaWVudHMiLCJoZi5FbnJvbGxtZW50SUQi\nOiIwYjg3OTcwNDMzYjIyNDk0ZmFmZjFjYzdhODE5ZTcxYmRkYzc4ODBjIiwiaGYu\nVHlwZSI6ImNsaWVudCJ9fTAKBggqhkjOPQQDAgNIADBFAiEAinj+oWyE/Ykw/nvA\ngyYHXztATLfxK/+dObVMLdjcyj4CIFkqUuqBf+EOc1H5SpD/yGJeNqi2qj5g703Y\nZyTCCiMR\n-----END CERTIFICATE-----\n"
+    // const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7880c";
+
+    //info that is provided by Dapp user
+    const channelName = "kalp";
+
+    // const transactionName = "GetTotalClaims";
+    // const transactionParams = [
+    //     "0b87970433b22494faff1cc7a819e71bddc7880c"
+    //   ];
+    
+      // const transactionName = "GetTotalClaims";
+      // const transactionName = "GetTotalSUMUTXO";
+      // const transactionParams = []
+
+    const transactionName = "BalanceOf";
+    
+      // const transactionParams = [
+      //   "158b98085326d21fc488f6abd1c1c38334cb4346"
+      // ]
+
+      // const transactionParams = [
+      //   "b0f04e1e701011bc117605a1d979c5cc8e312d3a"
+      // ]
+      // const transactionParams = [
+      //   "klp-def571-cc"
       // ]
       // const transactionName = "GetAllocationsForAllVestings";
       const transactionParams = [
@@ -1447,7 +1972,7 @@ export default function Test() {
     // const enrollmentId = `9fd43276b97ec3667350307eba30bf159cfba496`;
     // const cert = "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUeHgGi77tqBbKj72mYeW+QhpGy68wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAwOTA3MzIwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDlmZDQzMjc2\nYjk3ZWMzNjY3MzUwMzA3ZWJhMzBiZjE1OWNmYmE0OTYwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAATbL7QjKOBwyoxZG+cr2WAlq0arxN229L0hYC//TK43p4ADPAwp\nz7NPcr4MFxY0a6yto7uI6Lpm+hyTJYr3+QN2o4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBSgN9HeNJa82pGggyUaQmmyMXUkvDAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiOWZkNDMyNzZiOTdlYzM2NjczNTAzMDdlYmEz\nMGJmMTU5Y2ZiYTQ5NiIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAOkmGgXoMrBbiaqMmSzsWpAgO1WbogjYF0rtW1xYLDywAiBpJsRnCRkZ\n/NyG+Gl2OyK1vXlU9acpFpVVfIS3wEjgog==\n-----END CERTIFICATE-----\n";
 
-    const chainCodeName = "klp-abc123-cc";
+    const chainCodeName = "klp-abca103-cc";
 
     const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
     const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
@@ -1481,7 +2006,7 @@ export default function Test() {
       //   "b0f04e1e701011bc117605a1d979c5cc8e312d3a"
       // ]
       const transactionParams = [
-        "klp-def567-cc"
+        "klp-def571-cc"
       ]
       // const transactionName = "GetAllocationsForAllVestings";
       // const transactionParams = [
@@ -1621,6 +2146,7 @@ export default function Test() {
   };
   // Fetch data on component mount (optional)
   useEffect(() => {
+    
     //handleClick(); // If you want to automatically fetch data on mount
   }, []);
 
@@ -1640,12 +2166,17 @@ export default function Test() {
 
       <button onClick={handleClick}>Write Transaction!</button>
       <button onClick={handleClickEvaluate}>EvaluateData</button>
+      <button onClick={handleClickEvaluateGetTotalClaims}>Get Total Claims</button>
+      <button onClick={handleClickEvaluateGetAllocationAfterVesting}>Get Allocations for all vestings</button>
+
+      <button onClick={handleClickEvaluateAllowance}>Get Allowance</button>
       <button onClick={handleClickEvaluateGetTotalUTXO}>Get Total Sum UTXO</button>
       <button onClick={handleClickEvaluateFoundation}>Get balance of Contract admin</button>
       <button onClick={handleClickEvaluateVesting}>Get balance of Vesting contract</button>
       <button onClick={handleClickCreateKeys}>Create and Register keys</button>
       <button onClick={handleClickCreateRS}>Create R and S</button>
       <button onClick={handleClickGetBalance}>Get Balance</button>
+      <button onClick={handleClickGetBalanceOfBridgeCOntract}>Get Balance of bridge contract</button>
       <button onClick={createCsrhe}>createCsr</button>
 
       <p>{responseData}</p>
@@ -1653,6 +2184,5 @@ export default function Test() {
     </>
   );
 }
-
 
 
