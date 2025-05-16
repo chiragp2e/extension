@@ -55,8 +55,11 @@ export default function Test() {
   // const URL_CHANNEL_NAME = "kalpstagenet"; 
   // const NETWORK_GOVERNANCE_BASE_URL = "https://stg-userreg-gov.p2eppl.com/v1"
 
-  const URL_CHANNEL_NAME = "kalpchaintwo"; 
-  const NETWORK_GOVERNANCE_BASE_URL = "https://ngl-mumbai-userreg.kalp.network/v1"
+  // const URL_CHANNEL_NAME = "kalpchaintwo"; 
+  // const NETWORK_GOVERNANCE_BASE_URL = "https://ngl-mumbai-userreg.kalp.network/v1"
+
+  const NETWORK_GOVERNANCE_BASE_URL = "https://stg-userreg-gov.p2eppl.com/v1"
+  const URL_CHANNEL_NAME = "kalp-loadnet"
 
   const REGISTER_URL = "/pki/register";
   const ENROLL_CSR_URL = "/pki/enrollCsr";
@@ -74,9 +77,11 @@ export default function Test() {
   const BEGIN_PRIVATE_KEY = "-----BEGIN PRIVATE KEY-----";
   const END_PRIVATE_KEY = "-----END PRIVATE KEY-----";
   // const KALP_GATEWAY_BASE_URL = "https://rpc-mumbai-test.kalp.network/transaction/v1";
-  // const KALP_GATEWAY_BASE_URL = "http://localhost:4000/transaction/v1"
-  const KALP_GATEWAY_BASE_URL = "https://rpc-mumbai.kalp.network/transaction/v1"
-    // const KALP_GATEWAY_BASE_URL = "https://intmainnet-kalp-gateway.p2eppl.com/transaction/v1"
+  const KALP_GATEWAY_BASE_URL = "http://localhost:4000/transaction/v1"
+  // const KALP_GATEWAY_BASE_URL = "https://rpc-mumbai.kalp.network/transaction/v1"
+  // const KALP_GATEWAY_BASE_URL = "https://intmainnet-kalp-gateway.p2eppl.com/transaction/v1"
+  // const KALP_GATEWAY_BASE_URL = "https://dev-kalp-gateway.p2eppl.com/transaction/v1"
+  // const KALP_GATEWAY_BASE_URL = "https://loadnet-kalp-gateway.p2eppl.com/transaction/v1"
   
       /**
        * Environment variable for the network you need to connect .
@@ -361,10 +366,10 @@ export default function Test() {
         try {
           // console.log("hello transaction")
           // const domainName = "https://rpc-mumbai-test.kalp.network/transaction/v1";
-          // const domainName = "http://localhost:4000/transaction/v1";
-          const domainName = "https://rpc-mumbai.kalp.network/transaction/v1";
+          const domainName = "http://localhost:4000/transaction/v1";
+          // const domainName = "https://rpc-mumbai.kalp.network/transaction/v1";
           // const domainName = "https://intmainnet-kalp-gateway.p2eppl.com/transaction/v1"
-
+          // const domainName = "https://loadnet-kalp-gateway.p2eppl.com/transaction/v1"
           // console.log("hello transaction 1233", transaction)
       
           const proposalUrl = domainName + "/proposal";
@@ -990,7 +995,7 @@ export default function Test() {
     // const transactionParams =["Assetgaurav50951212121212121212121"]
     
     // const channelName = "intmainnet";
-    const channelName = "kalptwo";
+    const channelName = "kalp-loadnet";
 
     // const chainCodeName = "myipr";
     // const transactionName = "CreateNIU";
@@ -1013,7 +1018,7 @@ export default function Test() {
     // ];
 
     // const chainCodeName = "klp-f02611a93e-cc";
-    const chainCodeName = "klp-43f8f17fc4-cc";
+    const chainCodeName = "ee00755ff946bd22da25757208fb420cfd3219ac";
 
     // const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
     // const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
@@ -1063,10 +1068,22 @@ export default function Test() {
     //   formattedTimestamp
     // ];
 
-    const transactionName = "SetGiniToken";
-    const transactionParams = [
-      "klp-f02611a93e-cc"
-    ];
+    // const transactionName = "SetGiniToken";
+    // const transactionParams = [
+    //   "klp-f02611a93e-cc"
+    // ];
+
+    // const transactionName = "TriggerWorkflow";
+    // const transactionParams = [];
+
+    const transactionName = "Claim";
+    const transactionParams = [];
+
+    // const transactionName = "RecordActionResult";
+    // const transactionParams = ["push_notification", "PENDING"];
+
+    // const transactionName = "StartWorkflowIteration"
+    // const transactionParams = []
 
     // const transactionName = "AddBeneficiaries";
     // const transactionParams = [
@@ -1866,24 +1883,24 @@ export default function Test() {
   };
 
   const handleClickEvaluate = async () => {
-    // const privateKeyString = localStorage.getItem("privateKey");
-    // const publicKeyString = localStorage.getItem("publicKey");
-    // const enrollmentId = localStorage.getItem("enrollmentId");
-    // const cert = localStorage.getItem("cert");
+    const privateKeyString = localStorage.getItem("privateKey");
+    const publicKeyString = localStorage.getItem("publicKey");
+    const enrollmentId = localStorage.getItem("enrollmentId");
+    const cert = localStorage.getItem("cert");
 
     // const privateKeyString = `-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgYyRzHIVimm27q36ET6nKAQMyi1qBsgnze9zb9+nVlfyhRANCAAS2CAArj9tm1NNRO3tkeIc8WlkW065k7H5jftiDfVBH9BYCcDfiyLnl3hl2Inv/544bWSfCHkge0LL58CUVbwVW\n-----END PRIVATE KEY-----`;
     // const publicKeyString = localStorage.getItem("publicKey");
     // const enrollmentId = `9fd43276b97ec3667350307eba30bf159cfba496`;
     // const cert = "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUeHgGi77tqBbKj72mYeW+QhpGy68wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAwOTA3MzIwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDlmZDQzMjc2\nYjk3ZWMzNjY3MzUwMzA3ZWJhMzBiZjE1OWNmYmE0OTYwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAATbL7QjKOBwyoxZG+cr2WAlq0arxN229L0hYC//TK43p4ADPAwp\nz7NPcr4MFxY0a6yto7uI6Lpm+hyTJYr3+QN2o4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBSgN9HeNJa82pGggyUaQmmyMXUkvDAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiOWZkNDMyNzZiOTdlYzM2NjczNTAzMDdlYmEz\nMGJmMTU5Y2ZiYTQ5NiIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAOkmGgXoMrBbiaqMmSzsWpAgO1WbogjYF0rtW1xYLDywAiBpJsRnCRkZ\n/NyG+Gl2OyK1vXlU9acpFpVVfIS3wEjgog==\n-----END CERTIFICATE-----\n";
 
-    const chainCodeName = "klp-f02611a93e-cc";
+    const chainCodeName = "ee00755ff946bd22da25757208fb420cfd3219ac";
     // const chainCodeName = "newcc";
 
     
-    const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
-    const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
-    const cert =  "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUVbc/NXhJDtDBk//bDucP9pYKAE8wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAyMjE1MjMwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDBiODc5NzA0\nMzNiMjI0OTRmYWZmMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAAQBmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeX\ncWZuz58HRipultAwG3u7XDrjsDXgQNe/4Ljwo4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiMGI4Nzk3MDQzM2IyMjQ5NGZhZmYxY2M3YTgx\nOWU3MWJkZGM3ODgwYyIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAJhNjbzg+C4ZKZurtOXwCMdx7avwgB+MU5UK6x6aGie7AiADkAw5jXNg\n+DuJ3vGoci9SW8gS9hvpEFvCXVG1bzGKDg==\n-----END CERTIFICATE-----";
-    const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7880c";
+    // const privateKeyString = "-----BEGIN PRIVATE KEY-----\r\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi\/V\r\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\r\n-----END PRIVATE KEY-----"
+    // const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
+    // const cert =  "-----BEGIN CERTIFICATE-----\nMIIDdTCCAxugAwIBAgIUVbc/NXhJDtDBk//bDucP9pYKAE8wCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MTAyMjE1MjMwMFowgcMxCzAJBgNVBAYTAklOMRYwFAYD\nVQQIEw1Zb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYD\nVQQKExFZb3VyIE9yZ2FuaXphdGlvbjE1MA0GA1UECxMGY2xpZW50MA4GA1UECxMH\nY2xpZW50czAUBgNVBAsTDWthbHBzdGFnZW5ldDExMTAvBgNVBAMTKDBiODc5NzA0\nMzNiMjI0OTRmYWZmMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAAQBmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeX\ncWZuz58HRipultAwG3u7XDrjsDXgQNe/4Ljwo4H1MIHyMA4GA1UdDwEB/wQEAwIH\ngDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAf\nBgNVHSMEGDAWgBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzCBkQYIKgMEBQYHCAEEgYR7\nImF0dHJzIjp7ImhmLkFmZmlsaWF0aW9uIjoia2FscHN0YWdlbmV0MS5jbGllbnRz\nIiwiaGYuRW5yb2xsbWVudElEIjoiMGI4Nzk3MDQzM2IyMjQ5NGZhZmYxY2M3YTgx\nOWU3MWJkZGM3ODgwYyIsImhmLlR5cGUiOiJjbGllbnQifX0wCgYIKoZIzj0EAwID\nSAAwRQIhAJhNjbzg+C4ZKZurtOXwCMdx7avwgB+MU5UK6x6aGie7AiADkAw5jXNg\n+DuJ3vGoci9SW8gS9hvpEFvCXVG1bzGKDg==\n-----END CERTIFICATE-----";
+    // const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7880c";
 
     // const privateKeyString = "-----BEGIN PRIVATE KEY-----\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCfT4cOgAMixovrMi/V\n2ZunH6Iqhw9IvCqZh+aBgWDFkQ==\n-----END PRIVATE KEY-----"
     // const publicKeyString = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\n-----END PUBLIC KEY-----";
@@ -1894,14 +1911,13 @@ export default function Test() {
     // const publicKeyString = "-----BEGIN PUBLIC KEY-----\\r\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAZi+5+qulPAr0XJ8SpB9DNYhYgaqK1t0GwH7GauB+r1CiGlXl3Fmbs+fB0YqbpbQMBt7u1w647A14EDXv+C48A==\\r\\n-----END PUBLIC KEY-----";
     // const cert = "-----BEGIN CERTIFICATE-----\nMIIDYjCCAwigAwIBAgIUeNWXXy34IUrkrF6bNT1+OcYi7bMwCgYIKoZIzj0EAwIw\ngbIxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxGjAYBgNVBAMTEW1haWxhYnMtaW50LWFkbWluMB4XDTI0MDQwMzEy\nNDYwMFoXDTI1MTIxNjE2MzUwMFowgb0xCzAJBgNVBAYTAklOMRYwFAYDVQQIEw1Z\nb3VyIFByb3ZpbmNlMRYwFAYDVQQHEw1Zb3VyIExvY2FsaXR5MRowGAYDVQQKExFZ\nb3VyIE9yZ2FuaXphdGlvbjEvMA0GA1UECxMGY2xpZW50MA4GA1UECxMHY2xpZW50\nczAOBgNVBAsTB21haWxhYnMxMTAvBgNVBAMTKDBiODc5NzA0MzNiMjI0OTRmYWZm\nMWNjN2E4MTllNzFiZGRjNzg4MGMwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQB\nmL7n6q6U8CvRcnxKkH0M1iFiBqorW3QbAfsZq4H6vUKIaVeXcWZuz58HRipultAw\nG3u7XDrjsDXgQNe/4Ljwo4HuMIHrMA4GA1UdDwEB/wQEAwIHgDAMBgNVHRMBAf8E\nAjAAMB0GA1UdDgQWBBQDx8fcPvIryA01y4HwbN6wMveZ+jAfBgNVHSMEGDAWgBQL\nV8Mle4nas0fsRK5Am2uPqDP0EjCBigYIKgMEBQYHCAEEfnsiYXR0cnMiOnsiaGYu\nQWZmaWxpYXRpb24iOiJtYWlsYWJzLmNsaWVudHMiLCJoZi5FbnJvbGxtZW50SUQi\nOiIwYjg3OTcwNDMzYjIyNDk0ZmFmZjFjYzdhODE5ZTcxYmRkYzc4ODBjIiwiaGYu\nVHlwZSI6ImNsaWVudCJ9fTAKBggqhkjOPQQDAgNIADBFAiEAinj+oWyE/Ykw/nvA\ngyYHXztATLfxK/+dObVMLdjcyj4CIFkqUuqBf+EOc1H5SpD/yGJeNqi2qj5g703Y\nZyTCCiMR\n-----END CERTIFICATE-----\n"
     // const enrollmentId = "0b87970433b22494faff1cc7a819e71bddc7880c";
-
+    
     //info that is provided by Dapp user
-    const channelName = "kalp";
+    const channelName = "kalp-loadnet";
 
-    // const transactionName = "GetTotalClaims";
-    // const transactionParams = [
-    //     "0b87970433b22494faff1cc7a819e71bddc7880c"
-    //   ];
+    const transactionName = "GetWorkflow";
+    const transactionParams = [
+      ];
     
       // const transactionName = "GetTotalClaims";
       // const transactionName = "GetTotalSUMUTXO";
@@ -1916,14 +1932,14 @@ export default function Test() {
       //   "FailedWithPendingRetries"
       // ]
       
-    const transactionName = "BalanceOf";
-      const transactionParams = [
-        // "f8763ef1e28e3f36b86b5f7988232f88d28a6fcd"
-        "0abefaf6f140a1f6d491f946665e7ca722cc4e90"
-        // "ec1da2da62bc319bfdcc3c6169c4028ff9ee2fdc",
-        // "7aaf07011bf81043918b214b3b592ed067dd6f21"
-        // "klp-519fe60d6e-cc"
-      ]
+    // const transactionName = "BalanceOf";
+    //   const transactionParams = [
+    //     // "f8763ef1e28e3f36b86b5f7988232f88d28a6fcd"
+    //     "0abefaf6f140a1f6d491f946665e7ca722cc4e90"
+    //     // "ec1da2da62bc319bfdcc3c6169c4028ff9ee2fdc",
+    //     // "7aaf07011bf81043918b214b3b592ed067dd6f21"
+    //     // "klp-519fe60d6e-cc"
+    //   ]
       // 560002000006000000000000000
       
       // const transactionParams = [
@@ -2412,8 +2428,8 @@ export default function Test() {
   };
 
   const handleClickCreateKeys = async () => {
-    // const seed = await getSeedPhrase();
-    const seed = "";
+    const seed = await getSeedPhrase();
+    // const seed = "";
     console.log(`seed is ${seed}`);
     const { pemPublicKey, pemPrivateKey } = await getKeyPairFromSeedPhrase(seed);
     // const { pemPublicKey, pemPrivateKey } = await getKeyPair();
@@ -2423,8 +2439,7 @@ export default function Test() {
     // const pemPrivateKey = "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgVc2oc5pW7mejdQlY\nchLukxn+KgxDV1bMehrKkXGt37ChRANCAATm5xxYD9r5pp9IXvd5OWDiKe++eH6k\n+P0+mkp0OKIQSfX4WClMeExQ8fF9rvG4nNe37QGJ0tA1/iySxWjfJfIw\n-----END PRIVATE KEY-----\n"
     // const pemPublicKey = "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE5uccWA/a+aafSF73eTlg4invvnh+\npPj9PppKdDiiEEn1+FgpTHhMUPHxfa7xuJzXt+0BidLQNf4sksVo3yXyMA==\n-----END PUBLIC KEY-----\n";
     // const enrollmentId = "78b8bb4998813f39a582c0a29be132f24a653832";
-    // const cert =  "-----BEGIN CERTIFICATE-----\nMIIDazCCAxGgAwIBAgIUZGvFgQwqM4glZ1u7Puo4eTnTMdEwCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MDQwMzA3NDgwMFowgboxCzAJBgNVBAYTAlVTMREwDwYD\nVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJFIExBQlMgTExDICAxMDA3IE4gT3Jh\nbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIgV2lsbWluZ3RvbiBVLlMgMTk4MDEx\nETAPBgNVBAoTCE1BSSBMYWJzMQ4wDAYDVQQLEwVhZG1pbjEjMCEGA1UEAwwaa2Fs\ncF9zdGFnZW5ldDEtc3VwZXItYWRtaW4wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNC\nAATm5xxYD9r5pp9IXvd5OWDiKe++eH6k+P0+mkp0OKIQSfX4WClMeExQ8fF9rvG4\nnNe37QGJ0tA1/iySxWjfJfIwo4H0MIHxMA4GA1UdDwEB/wQEAwIHgDAMBgNVHRMB\nAf8EAjAAMB0GA1UdDgQWBBSnnyxRvy7HMHHluNJwuhfiTHC/DjAfBgNVHSMEGDAW\ngBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzAUBgNVHREEDTALgglsb2NhbGhvc3QwewYI\nKgMEBQYHCAEEb3siYXR0cnMiOnsiYWRtaW4iOiJ0cnVlIiwiaGYuQWZmaWxpYXRp\nb24iOiIiLCJoZi5FbnJvbGxtZW50SUQiOiJrYWxwX3N0YWdlbmV0MS1zdXBlci1h\nZG1pbiIsImhmLlR5cGUiOiJhZG1pbiJ9fTAKBggqhkjOPQQDAgNIADBFAiEAjrW9\nFNkmc06bd7rIi1N56OHnpeZCwoMB6pIoAEtyJyUCIDxYp7fB/KqoRCimOtIgsKtd\nmuMi4I/EeXuukHBuNWeB\n-----END CERTIFICATE-----\n";
- 
+    // const cert =  "-----BEGIN CERTIFICATE-----\nMIIDazCCAxGgAwIBAgIUZGvFgQwqM4glZ1u7Puo4eTnTMdEwCgYIKoZIzj0EAwIw\ngbgxCzAJBgNVBAYTAlVTMREwDwYDVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJF\nIExBQlMgTExDICAxMDA3IE4gT3JhbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIg\nV2lsbWluZ3RvbiBVLlMgMTk4MDExETAPBgNVBAoTCE1BSSBMYWJzMQ8wDQYDVQQL\nEwZjbGllbnQxIDAeBgNVBAMTF2thbHBzdGFnZW5ldDEtaW50LWFkbWluMB4XDTI0\nMDQwMzA3NDIwMFoXDTI1MDQwMzA3NDgwMFowgboxCzAJBgNVBAYTAlVTMREwDwYD\nVQQIEwhEZWxhd2FyZTFQME4GA1UEBxNHUDJFIExBQlMgTExDICAxMDA3IE4gT3Jh\nbmdlIFN0LiA0dGggRmxvb3IgU3RlIDEzODIgV2lsbWluZ3RvbiBVLlMgMTk4MDEx\nETAPBgNVBAoTCE1BSSBMYWJzMQ4wDAYDVQQLEwVhZG1pbjEjMCEGA1UEAwwaa2Fs\ncF9zdGFnZW5ldDEtc3VwZXItYWRtaW4wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNC\nAATm5xxYD9r5pp9IXvd5OWDiKe++eH6k+P0+mkp0OKIQSfX4WClMeExQ8fF9rvG4\nnNe37QGJ0tA1/iySxWjfJfIwo4H0MIHxMA4GA1UdDwEB/wQEAwIHgDAMBgNVHRMB\nAf8EAjAAMB0GA1UdDgQWBBSnnyxRvy7HMHHluNJwuhfiTHC/DjAfBgNVHSMEGDAW\ngBRcR4QSSVDgTfN5sy2w8Rp4bYOjVzAUBgNVHREEDTALgglsb2NhbGhvc3QwewYI\nKgMEBQYHCAEEb3siYXR0cnMiOnsiYWRtaW4iOiJ0cnVlIiwiaGYuQWZmaWxpYXRp\nb24iOiIiLCJoZi5FbnJvbGxtZW50SUQiOiJrYWxwX3N0YWdlbmV0MS1zdXBlci1h\nZG1pbiIsImhmLlR5cGUiOiJhZG1pbiJ9fTAKBggqhkjOPQQDAgNIADBFAiEAjrW9\nFNkmc06bd7rIi1N56OHnpeZCwoMB6pIoAEtyJyUCIDxYp7fB/KqoRCimOtIgsKtd\nmuMi4I/EeXuukHBuNWeB\n-----END CERTIFICATE-----\n"
  
     console.log(`public is ${pemPublicKey}`);
     console.log(`private is ${pemPrivateKey}`);
@@ -2442,18 +2457,18 @@ export default function Test() {
       const createCSRKey = localStorage.getItem("csr");
       console.log(`enrollment id is :${enrollmentID} and csr:${createCSRKey}`);
       const encryptedWord = await getSecret(enrollmentID);
-      // const certificate = await registerAndEnrollUser(
-      //   Network.Stagenet,
-      //   enrollmentID,
-      //   createCSRKey
-      // );
-
-      const certificate = await enrollCsr(
+      const certificate = await registerAndEnrollUser(
         Network.Stagenet,
         enrollmentID,
-        encryptedWord,
         createCSRKey
       );
+
+      // const certificate = await enrollCsr(
+      //   Network.Stagenet,
+      //   enrollmentID,
+      //   encryptedWord,
+      //   createCSRKey
+      // );
       console.log(`register data :${certificate}`);
       localStorage.setItem("cert", certificate);
     } catch (error) {
@@ -2505,6 +2520,56 @@ export default function Test() {
     console.log(`got the error while fetching balance`,error)
   }
   };
+
+  const [workflowSpec, setWorkflowSpec] = useState("");
+
+  const handleWorkflowFileUpload = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setWorkflowSpec(e.target.result);
+      };
+      reader.readAsText(file);
+    }
+  };
+
+  const handleDeployWorkflow = async () => {
+    const privateKeyString = localStorage.getItem("privateKey");
+    const publicKeyString = localStorage.getItem("publicKey");
+    const cert = localStorage.getItem("cert");
+    const enrollmentId = localStorage.getItem("enrollmentId");
+
+ 
+    const channelName = "kalp-loadnet";
+    const chainCodeName = "kalp-workflow-contract-store-1"
+    const transactionName = "StoreContractByteCode"
+    const transactionParams =[workflowSpec]
+
+    console.log("enrollmentID", enrollmentId);
+    console.log("transactionParams", transactionParams);
+    console.log("privateKeyString", privateKeyString);
+    console.log("publicKeyString", publicKeyString);
+    console.log("Cert", cert);
+ 
+   
+    try {
+      const makeTransaction = await submitTransaction(
+        Network.Stagenet,
+        enrollmentId,
+        privateKeyString,
+        cert,
+        channelName,
+        chainCodeName,
+        transactionName,
+        transactionParams
+      );
+      const result = JSON.stringify(makeTransaction);
+      console.log(`transaction data2: ${makeTransaction}`);
+    } catch (error) {
+      console.log(`error happenned while submitting transaction`,error)
+    }
+  };
   // Fetch data on component mount (optional)
   useEffect(() => {
     
@@ -2543,6 +2608,17 @@ export default function Test() {
       <button onClick={createCsrhe}>createCsr</button>
       <input type="file" onChange={handleRechargeFromFile} className="mb-4" /> 
       <p>{responseData}</p>
+
+
+      <div className="mt-4">
+  <input 
+    type="file" 
+    onChange={handleWorkflowFileUpload} 
+    accept=".txt,.json,.yaml,.yml"
+    className="mb-2"
+  />
+  <button onClick={handleDeployWorkflow}>Deploy Workflow</button>
+</div>
     </div>
     </>
   );
