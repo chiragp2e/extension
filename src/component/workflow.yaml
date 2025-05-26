@@ -1,0 +1,37 @@
+Actions:
+    - APIEndpoint: http://localhost:8000/push_notification
+      APIPayload:
+        key: EventEmitted
+      Bytecode: NA
+      ChainID: "80002"
+      EncodedABI: NA
+      Metadata: NA
+      Name: push_notification
+      RetriesUntilSuccess: 5
+      TargetContract: 0xA1B2C3D4E5F60718293A4BCD5E6F7890ABCD1234
+      TargetFunction: NA
+      TargetParams:
+      TokenStandard: NA
+      Type: post
+Config:
+    "80002": https://mainnet.infura.io/v3/your-project-id
+Execution:
+    Mode: parallel
+Name: rubaroo_notification66
+Trigger:
+    ActionStatusNotificationPOSTURL: http://localhost:6000/action_status_notification
+    ExecuteAfter: event
+    ExpiresIn: 1750696603
+    Meta: NA
+    RecurringChainID: "80002"
+    RecurringEventFilter:
+        regex: hello12323
+    RecurringEventName: PushNotification
+    RecurringSourceContract: 0xA1B2C3D4E5F60718293A4BCD5E6F7890ABCD1234
+    RepeatEvery: event
+    TriggerChainID: "80002"
+    TriggerEventFilter:
+        regex: hello123233456yuio
+    TriggerEventSignature: PushNotification
+    TriggerSourceContract: 0xA1B2C3D4E5F60718293A4BCD5E6F7890ABCD1234
+    WorkflowGasLimit: NA
