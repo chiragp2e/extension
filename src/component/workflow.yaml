@@ -1,7 +1,7 @@
 Actions:
-    - APIEndpoint: http://localhost:8000/push_notification
+    - APIEndpoint: http://localhost:8001/push_notification
       APIPayload:
-        key: EventEmitted
+        key: re.event()
       Bytecode: NA
       ChainID: "80002"
       EncodedABI: NA
@@ -17,7 +17,7 @@ Config:
     "80002": https://mainnet.infura.io/v3/your-project-id
 Execution:
     Mode: parallel
-Name: rubaroo_notification66
+Name: rubaroo_notification_13
 Trigger:
     ActionStatusNotificationPOSTURL: http://localhost:6000/action_status_notification
     ExecuteAfter: event
