@@ -1017,11 +1017,11 @@ export default function Test() {
     //   "1000000000000000"
     // ];
 
-    // const chainCodeName = "klp-f02611a93e-cc";
-    // const transactionName = "Transfer";
-    // const transactionParams = [
-    //  "f8763ef1e28e3f36b86b5f7988232f88d28a6fcd", "2000000000000000"
-    // ]; 
+    const chainCodeName = "klp-f02611a93e-cc";
+    const transactionName = "Transfer";
+    const transactionParams = [
+     "f8763ef1e28e3f36b86b5f7988232f88d28a6fcd", "2000000000000000"
+    ]; 
 
     // const chainCodeName = "dynamic-nft";
     // const transactionName = "AddPoints";
@@ -1041,9 +1041,9 @@ export default function Test() {
 
 
 
-    const chainCodeName = "2b93bf69fbf2c30c963c91ab4d663dfadde26ec7";
-    const transactionName = "TriggerWorkflow";
-    const transactionParams = [];
+    // const chainCodeName = "6b72989fc72457ed964765be44db942c2ce64003";
+    // const transactionName = "TriggerWorkflow";
+    // const transactionParams = [];
 
 
     // const chainCodeName = "7e977aed2025a098d0b118b6f03ed85f97d0dd87";
@@ -2608,18 +2608,17 @@ export default function Test() {
 
   return (
     <>
-    <div className="flex">
-       <input 
+    
+
+    <div className="mt-4 flex">
+
+    <input 
         type="text" 
         value={inputValue} 
         onChange={handleInputChange} 
         placeholder="Enter your KYC details" 
       />
       <button className="mt-2" onClick={handleClickKYC}>Get KYC</button>
-      </div>
-
-    <div className="mt-4 flex">
-
       <button onClick={handleClick}>Write Transaction!</button>
       <button onClick={handleClickEvaluate}>EvaluateData</button>
       <button onClick={handleClickEvaluate1}>EvaluateData1</button>
