@@ -17,7 +17,7 @@ Config:
     "80000": https://kalp_airflow_url/v3/your-project-id
 Execution:
     Mode: parallel
-Name: Gini_Notification_Transfer_111
+Name: Gini_Notification_Transfer_112
 Trigger:
     ActionStatusNotificationPOSTURL: http://localhost:6000/action_status_notification
     ExecuteAfter: event
